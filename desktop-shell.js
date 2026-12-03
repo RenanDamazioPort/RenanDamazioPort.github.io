@@ -13,7 +13,6 @@
     return href ? `<a class="tool" aria-label="${label}" href="${href}" target="_blank" rel="noopener noreferrer">${inner}</a>` : `<button class="tool" aria-label="${label}" data-desktop-action="${action}">${inner}</button>`;
   };
   const dock = `<nav class="tools-dock" aria-label="Ferramentas de criação e atalhos">${[
-    dockItem('After Effects', '23690.svg', 'adobe', 'tools'),
     dockItem('Photoshop', '3a7ee.svg', 'adobe', 'tools'),
     dockItem('Illustrator', 'a0924.svg', 'adobe', 'tools'),
     dockItem('Notas · O que eu faço', 'cd7de.svg', 'wide', 'notes'),
