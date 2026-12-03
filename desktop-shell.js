@@ -1,0 +1,151 @@
+/* Presentation layer: existing case markup, URLs and media remain the source of truth. */
+(() => {
+  'use strict';
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+  const home = !!$('#work');
+  document.body.classList.add('desktop-theme', home ? 'desktop-home' : 'desktop-detail');
+  const A = '/assets/desktop/';
+  const img = (file, cls = '') => `<img class="${cls}" src="${A}${file}" alt="" draggable="false">`;
+  const folder = `<span class="glass-folder" aria-hidden="true">${img('e3f14.svg', 'folder-rear')}${img('8044c.svg', 'folder-document')}${img('61e32.svg', 'folder-front')}</span>`;
+  const dockItem = (label, file, cls, action, href) => {
+    const inner = `<span class="tool-stage ${cls}">${img(file, 'tool-art')}${cls !== 'figma' ? img('c9a0c.svg', 'tool-shine') : ''}</span><span class="tool-tip">${label}</span>`;
+    return href ? `<a class="tool" aria-label="${label}" href="${href}" target="_blank" rel="noopener noreferrer">${inner}</a>` : `<button class="tool" aria-label="${label}" data-desktop-action="${action}">${inner}</button>`;
+  };
+  const dock = `<nav class="tools-dock" aria-label="Ferramentas de criação e atalhos">${[
+    dockItem('After Effects', '23690.svg', 'adobe', 'tools'),
+    dockItem('Photoshop', '3a7ee.svg', 'adobe', 'tools'),
+    dockItem('Illustrator', 'a0924.svg', 'adobe', 'tools'),
+    dockItem('Notas · O que eu faço', 'cd7de.svg', 'wide', 'notes'),
+    dockItem('Claude', '36f24.svg', 'claude', 'tools'),
+    dockItem('ChatGPT', 'd457f.svg', 'chatgpt', 'tools'),
+    dockItem('Instagram', '9bff4.svg', 'wide', '', 'https://www.instagram.com/nan.damazio/'),
+    dockItem('Contato', '4adf4.svg', 'wide', 'contact'),
+    dockItem('Jogos', '9074c.svg', 'game', 'games'),
+    dockItem('Figma', '5c52a.svg', 'figma', 'tools')
+  ].join('')}</nav>`;
+  const menu = `<div class="desktop-menu"><a href="/" class="menu-finder">Finder</a><button data-desktop-action="projects">Arquivo</button><button data-desktop-action="notes">Editar</button><button data-desktop-action="photos">Visualizar</button><span class="menu-name">Renan Damazio / Portfólio</span><time id="desktop-clock"></time></div>`;
+  const nav = `<nav class="explorer-nav" aria-label="Navegação do portfólio"><a href="/#work" data-desktop-action="projects"><span aria-hidden="true">▣</span> Projetos</a><a href="/sobre/" data-desktop-action="about"><span aria-hidden="true">▣</span> Sobre mim</a><button data-desktop-action="photos"><span aria-hidden="true">▧</span> Fotos</button><a href="/#contact" data-desktop-action="contact"><span aria-hidden="true">✉</span> Contato</a><button data-desktop-action="social">Redes</button></nav>`;
+  document.body.insertAdjacentHTML('afterbegin', menu);
+  document.body.insertAdjacentHTML('beforeend', dock);
+  function clock() { const el = $('#desktop-clock'); el.textContent = new Date().toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'}); el.dateTime = new Date().toISOString(); }
+  clock(); setInterval(clock, 30000);
+
+  const closeMedia = root => $$('video', root).forEach(v => v.pause());
+  function imageViewer(src, alt) {
+    const dialog = document.createElement('dialog'); dialog.className = 'desktop-lightbox';
+    const close = document.createElement('button'); close.textContent = 'Fechar ×'; close.className = 'lightbox-close';
+    const image = document.createElement('img'); image.src = src; image.alt = alt;
+    dialog.append(close, image); document.body.append(dialog);
+    close.onclick = () => dialog.close(); dialog.onclick = e => { if(e.target === dialog) dialog.close(); };
+    dialog.onclose = () => dialog.remove(); dialog.showModal();
+  }
+  function decorateMedia(root) {
+    $$('video', root).forEach(v => { v.controls = true; v.removeAttribute('autoplay'); v.pause(); });
+    $$('img', root).forEach(im => {
+      if(im.dataset.desktopZoom || im.closest('a,button,.desktop-lightbox,.keune-case')) return;
+      im.dataset.desktopZoom = 'true'; im.tabIndex = 0; im.setAttribute('role','button');
+      im.setAttribute('aria-label', `Ampliar: ${im.alt || 'peça do projeto'}`);
+      im.addEventListener('click', () => imageViewer(im.currentSrc || im.src, im.alt));
+      im.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); im.click(); } });
+    });
+  }
+
+  if(home) {
+    const main = $('main'); main.classList.add('desktop-original');
+    const projects = $('.projects');
+    const summer = $('button[data-id="verao"]', projects);
+    const winter = summer.cloneNode(true); winter.dataset.desktopWinter = 'true'; winter.setAttribute('aria-label','Inverno Premiado — ver case');
+    $('.visual img', winter).src = '/assets/verao-premiado/case/inverno-kv.jpg'; $('.visual img',winter).alt = 'Inverno Premiado';
+    $('.project-title', winter).textContent = 'Inverno Premiado';
+    $('.project-desc', winter).textContent = 'A reformulação não parou no verão: também redesenhei o Inverno Premiado.';
+    const fortnite = $('[data-id="fortnite"]', projects);
+    $('.visual img', fortnite).src = A + 'kv-principal-horizontal.png';
+    const ordered = [$('.project[href="/nubank/"]', projects), summer, $('[data-id="keune"]', projects), $('.project[href="/vans-rpg/"]', projects), winter, fortnite];
+    ordered.forEach(p => { $('.visual img', p).loading = 'eager'; projects.append(p); });
+    $$('.project-title', projects).forEach(t => t.insertAdjacentHTML('beforeend','<span class="file-extension">.jpg</span>'));
+    const explorer = document.createElement('section'); explorer.id = 'desktop-explorer'; explorer.className = 'desktop-explorer'; explorer.hidden = true;
+    explorer.setAttribute('aria-label','Explorador do portfólio');
+    explorer.innerHTML = `<div class="explorer-toolbar"><div class="explorer-path"><button class="path-back" data-desktop-action="home" aria-label="Voltar para a área de trabalho">‹</button><button data-desktop-action="projects" aria-label="Abrir projetos">↑</button><span class="computer-name">Este Computador</span><span class="path-divider">›</span><button data-desktop-action="projects">Portfólio</button><span>›</span><strong id="desktop-path">Projetos</strong></div><label class="explorer-search"><span aria-hidden="true">⌕</span><input type="search" id="project-search" placeholder="Pesquisar em Projetos" aria-label="Pesquisar projetos"></label><button class="window-close" data-desktop-action="home" aria-label="Fechar janela">×</button></div><div class="explorer-layout"><aside class="explorer-sidebar">${nav}</aside><div class="explorer-scroll" id="desktop-content"><section data-desktop-panel="projects"><h1 class="explorer-title" tabindex="-1">Projetos</h1><p class="explorer-subtitle">Campanhas, identidades e projetos criativos · arquivos visuais</p><div id="files-slot"></div><p id="no-results" hidden>Nenhum projeto encontrado.</p></section><section data-desktop-panel="about" hidden><h1 class="explorer-title">Sobre mim</h1><div id="about-full"></div></section><section data-desktop-panel="contact" hidden></section><section data-desktop-panel="social" hidden><h1 class="explorer-title">Redes</h1><div class="desktop-social"></div></section><section data-desktop-panel="photos" hidden><h1 class="explorer-title">Fotos</h1><div class="desktop-gallery"></div></section><section data-desktop-panel="notes" hidden></section><section data-desktop-panel="tools" hidden><h1 class="explorer-title">Ferramentas</h1><div id="tools-copy"></div></section></div></div>`;
+    main.after(explorer); $('#files-slot',explorer).append(projects);
+    const launcher = document.createElement('button'); launcher.className = 'portfolio-launcher'; launcher.dataset.desktopAction = 'projects';
+    launcher.innerHTML = `${folder}<strong>Portfólio Renan Damazio</strong><span>portfólio / projetos / contatos</span>`; explorer.before(launcher);
+    const contact = $('#contact'); $('[data-desktop-panel="contact"]').append(contact);
+    $('[data-desktop-panel="notes"]').append($('#faco'));
+    const teaser = $('#about'); $('#about-full').append(teaser);
+    $$('.contact-links a',contact).forEach(a => $('.desktop-social').append(a.cloneNode(true)));
+    ordered.forEach(p => { const b = document.createElement('button'); b.className = 'gallery-item'; const im = $('.visual img',p).cloneNode(); im.removeAttribute('loading'); const caption = document.createElement('span'); caption.textContent = $('.project-title',p).textContent; b.append(im,caption); b.onclick = () => imageViewer(im.src, im.alt); $('.desktop-gallery').append(b); });
+    let current = 'projects', opener = null, aboutPromise;
+    const panels = $$('[data-desktop-panel]');
+    const labels = {projects:'Projetos',about:'Sobre mim',contact:'Contato',social:'Redes',photos:'Fotos',notes:'O que eu faço',tools:'Ferramentas'};
+    function loadAbout() {
+      if(aboutPromise) return aboutPromise;
+      aboutPromise = fetch('/sobre/').then(r => { if(!r.ok) throw Error('Sobre indisponível'); return r.text(); }).then(text => {
+        const doc = new DOMParser().parseFromString(text,'text/html');
+        const intro = $('.intro',doc), details = $('.details',doc);
+        if(!intro || !details) throw Error('Conteúdo indisponível');
+        $('#about-full').replaceChildren(intro,details);
+        const portrait = $('#portrait'); portrait.src = '/assets/desktop/renan-original.jpg'; portrait.loading = 'eager';
+        $('#tools-copy').replaceChildren($('.tools',details).cloneNode(true));
+      }).catch(() => { aboutPromise = null; });
+      return aboutPromise;
+    }
+    function show(view, focus = true) {
+      current = view; opener = document.activeElement;
+      explorer.hidden = false; launcher.hidden = true;
+      panels.forEach(p => p.hidden = p.dataset.desktopPanel !== view);
+      $('#desktop-path').textContent = labels[view];
+      $$('.explorer-nav [data-desktop-action]').forEach(a => a.setAttribute('aria-current',a.dataset.desktopAction === view ? 'page' : 'false'));
+      $('.explorer-search').hidden = view !== 'projects'; $('#desktop-content').scrollTop = 0;
+      if(view === 'about' || view === 'tools') loadAbout();
+      if(focus) ($('.explorer-title', $(`[data-desktop-panel="${view}"]`)) || $('#desktop-content')).focus({preventScroll:true});
+    }
+    function desktop() { explorer.hidden = true; launcher.hidden = false; closeMedia(explorer); launcher.focus(); }
+    document.addEventListener('click', e => {
+      const action = e.target.closest('[data-desktop-action]'); if(!action) return;
+      const v = action.dataset.desktopAction;
+      if(v === 'games') { e.preventDefault(); document.dispatchEvent(new CustomEvent('portfolio:open-game')); return; }
+      e.preventDefault(); if($('#modal.open')) $('#close').click(); if(v === 'home') { desktop(); history.replaceState(null,'',location.pathname); } else { show(v); history.replaceState(null,'',v==='projects'?'#work':v==='contact'?'#contact':'#'+v); }
+    });
+    $('#project-search').addEventListener('input', e => { const q = e.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); let n=0; ordered.forEach(p => { p.hidden = !p.textContent.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q); if(!p.hidden) n++; }); $('#no-results').hidden = n>0; });
+    const modal = $('#modal'); modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true'); modal.setAttribute('aria-label','Projeto aberto'); modal.tabIndex = -1;
+    let winterRequested = false;
+    winter.addEventListener('click', () => { winterRequested=true; });
+    new MutationObserver(() => {
+      if(modal.classList.contains('open')) {
+        decorateMedia(modal); explorer.inert=true; launcher.inert=true; modal.focus({preventScroll:true});
+        if(winterRequested){ winterRequested=false; requestAnimationFrame(()=>$('.vp-inverno',modal)?.scrollIntoView({block:'start'})); }
+      } else { closeMedia(modal); $$('iframe',modal).forEach(f=>{ const s=f.src; f.src=s; }); explorer.inert=false; launcher.inert=false; opener?.focus?.(); }
+    }).observe(modal,{attributes:true,attributeFilter:['class']});
+    projects.addEventListener('click', e => { const p=e.target.closest('.project'); if(p) opener=p; });
+    fortnite.addEventListener('click', () => {
+      $('#modalNum').textContent='PROJETO / FORTNITE';
+      $('#modalContent').innerHTML = `<h2>${$('.project-title',fortnite).textContent.replace('.jpg','')}</h2><div class="modal-meta">FORTNITE / CONCEITO AUTORAL · 2026</div><p class="case-description"></p><img class="standalone-kv" src="${A}kv-principal-horizontal.png" alt="Adote um nível avançado — KV principal"><p>Projeto em construção.</p>`;
+      $('.case-description',modal).textContent=$('.project-desc',fortnite).textContent; modal.classList.add('open');
+    });
+    window.addEventListener('hashchange',()=>{ const hash=location.hash; if(hash==='#work')show('projects',false); else if(hash==='#contact'||hash==='#contato')show('contact',false); });
+    const initial = location.hash.slice(1); if(initial)show(({work:'projects',contact:'contact',contato:'contact',faco:'notes',about:'about',photos:'photos'})[initial]||'projects',false);
+    if(initial==='games')window.addEventListener('load',()=>document.dispatchEvent(new CustomEvent('portfolio:open-game')),{once:true});
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!modal.classList.contains('open')&&!$('dialog[open]')&&!$('#easterOverlay.open'))desktop(); });
+  } else {
+    const main = $('main');
+    if(!main) return;
+    const isAbout = location.pathname.startsWith('/sobre');
+    const title = isAbout ? 'Sobre mim' : $('h1')?.textContent?.trim() || document.title;
+    const win = document.createElement('section'); win.className = 'detail-window';
+    win.innerHTML = `<div class="detail-toolbar"><a class="detail-back" href="/#work">← Projetos</a><span>Portfólio Renan Damazio / ${title}</span></div><div class="detail-scroll"></div>`;
+    main.before(win);
+    const scroll = $('.detail-scroll',win);
+    if(!isAbout) {
+      const hero=$('section.hero'); if(hero)scroll.append(hero);
+      const meta=$('.meta-wrap'); if(meta)scroll.append(meta);
+      const chapters=$('.cnav'); if(chapters)scroll.append(chapters);
+    }
+    scroll.append(main);
+    if(isAbout){ win.classList.add('about-window'); const side=document.createElement('aside');side.className='about-sidebar';side.innerHTML=`<div class="traffic-lights"><i></i><i></i><i></i></div><strong>Renan Damazio</strong><small>Diretor de Arte · São Paulo</small>${nav}`;win.prepend(side); const heading=$('main > h1');if(heading)heading.textContent='Sobre mim'; const portrait=$('#portrait');if(portrait)portrait.src='/assets/desktop/renan-original.jpg'; }
+    $$('body > header, body > footer, .home-glitch-bg').forEach(el=>el.hidden=true);
+    document.addEventListener('click',e=>{const a=e.target.closest('[data-desktop-action]');if(!a)return;const action=a.dataset.desktopAction;e.preventDefault();if(action==='contact')location.href='/#contact';else if(action==='about'||action==='tools')location.href='/sobre/';else if(action==='games')location.href='/#games';else location.href=action==='notes'?'/#faco':action==='photos'?'/#photos':'/#work';});
+    decorateMedia(scroll);
+    document.body.classList.toggle('desktop-about',isAbout);
+  }
+})();

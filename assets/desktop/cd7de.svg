@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="62" height="62" viewBox="0 0 62 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Notas / &#195;&#141;cone vetorial" filter="url(#filter0_d_0_115)">
+<g clip-path="url(#clip0_0_115)">
+<path id="Vector" d="M45.875 1H16.125C8.87626 1 3 6.87626 3 14.125V43.875C3 51.1237 8.87626 57 16.125 57H45.875C53.1237 57 59 51.1237 59 43.875V14.125C59 6.87626 53.1237 1 45.875 1Z" fill="#FCFCF8"/>
+<path id="Vector_2" d="M3 14.125C3 5.375 7.375 1 16.125 1H45.875C54.625 1 59 5.375 59 14.125V20.25H3V14.125Z" fill="#FFD84D"/>
+<g id="Vector_3">
+<path d="M3 19.375H59Z" fill="black"/>
+<path d="M3 19.375H59" stroke="#E6B92E"/>
+</g>
+<g id="Vector_4">
+<path d="M14.375 29.875H47.625ZM14.375 37.75H47.625ZM14.375 45.625H38Z" fill="black"/>
+<path d="M14.375 29.875H47.625M14.375 37.75H47.625M14.375 45.625H38" stroke-width="2" stroke="#CECFC9"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_115" x="0" y="0" width="62" height="62" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2"/>
+<feGaussianBlur stdDeviation="1.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_115"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_115" result="shape"/>
+</filter>
+<clipPath id="clip0_0_115">
+<rect width="56" height="56" fill="white" transform="translate(3 1)"/>
+</clipPath>
+</defs>
+</svg>

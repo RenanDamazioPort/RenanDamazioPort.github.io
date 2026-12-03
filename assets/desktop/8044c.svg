@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="86.5075" height="78.0384" viewBox="0 0 86.5075 78.0384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="frosted-document">
+<path id="Vector" d="M5.50746 8.03836C5.50746 4.70503 7.50746 3.3717 11.5075 4.03836L80.5075 11.0384C84.5075 11.705 86.5075 14.0384 86.5075 18.0384L84.5075 78.0384L4.50746 71.0384L5.50746 8.03836Z" fill="#2373C6" fill-opacity="0.18"/>
+<path id="Vector_2" d="M1.50746 6.03837C1.50746 2.03837 3.50746 0.205033 7.50746 0.538366L75.5075 7.53837C79.5075 7.8717 81.5075 10.0384 81.5075 14.0384L79.5075 75.0384L0.507463 67.0384L1.50746 6.03837Z" fill="url(#paint0_linear_0_138)" stroke="white" stroke-opacity="0.8"/>
+<path id="Vector_3" d="M5.50746 14.0384V7.03837C5.50746 5.3717 6.50746 4.70503 8.50746 5.03837L71.5075 11.5384" stroke-width="1.3" stroke-linecap="round" stroke="white" stroke-opacity="0.7"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_138" x1="12.5075" y1="2.03837" x2="70.5075" y2="73.0384" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFFFF5" stop-opacity="0.98"/>
+<stop offset="0.58" stop-color="#F5FAEE" stop-opacity="0.9"/>
+<stop offset="1" stop-color="#D6F1F3" stop-opacity="0.66"/>
+</linearGradient>
+</defs>
+</svg>

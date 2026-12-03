@@ -1,8 +1,8 @@
 (()=>{
   const layer=document.querySelector('.hero-emoji-layer');
-  if(!layer)return;
-  const allItems=[...layer.querySelectorAll('.hero-emoji')];
-  if(allItems.length<4)return;
+  const allItems=layer?[...layer.querySelectorAll('.hero-emoji')]:[];
+  document.addEventListener('portfolio:open-game',openPortal);
+  if(!layer&&!document.body.classList.contains('desktop-theme'))return;
 
   let activated=false;
   let checkTimer=null;
