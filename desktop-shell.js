@@ -16,7 +16,7 @@
   const dock = `<nav class="tools-dock" aria-label="Ferramentas de criação e atalhos">${[
     dockItem('Photoshop', '3a7ee.svg', 'adobe', 'photoshop'),
     dockItem('Illustrator', 'a0924.svg', 'adobe', 'illustrator'),
-    dockItem('Notas · O que eu faço', 'cd7de.svg', 'wide', 'notes'),
+    dockItem('Notas · Sobre mim', 'cd7de.svg', 'wide', 'notes'),
     dockItem('Claude', '36f24.svg', 'claude', 'tools'),
     dockItem('ChatGPT', 'd457f.svg', 'chatgpt', 'tools'),
     dockItem('Instagram', '9bff4.svg', 'wide', '', 'https://www.instagram.com/nan.damazio/'),
@@ -145,6 +145,9 @@
     new ResizeObserver(()=>{shortcuts.forEach((el,i)=>{const key=ordered[i].getAttribute('href')||ordered[i].dataset.desktopWinter&&'inverno'||ordered[i].dataset.id;if(savedPositions[key])placeShortcut(el,savedPositions[key]);});}).observe($('.desktop-files',stage));
     const contact = $('#contact'); $('[data-desktop-panel="contact"]').append(contact);
     $('[data-desktop-panel="notes"]').append($('#faco'));
+    const notesIntro=document.createElement('div');notesIntro.id='notes-about';
+    const notesTitle=document.createElement('h1');notesTitle.className='explorer-title';notesTitle.tabIndex=-1;notesTitle.textContent='Sobre mim';
+    $('[data-desktop-panel="notes"]').prepend(notesTitle,notesIntro);
     const teaser = $('#about'); $('#about-full').append(teaser);
     $$('.contact-links a',contact).forEach(a => $('.desktop-social').append(a.cloneNode(true)));
     const photos = [
@@ -161,7 +164,7 @@
     });
     let current = 'projects', opener = null, aboutPromise;
     const panels = $$('[data-desktop-panel]');
-    const labels = {projects:'Projetos',about:'Sobre mim',contact:'Contato',social:'Redes',photos:'Fotos',notes:'O que eu faço',tools:'Ferramentas'};
+    const labels = {projects:'Projetos',about:'Sobre mim',contact:'Contato',social:'Redes',photos:'Fotos',notes:'Notas',tools:'Ferramentas'};
     function loadAbout() {
       if(aboutPromise) return aboutPromise;
       aboutPromise = fetch('/sobre/').then(r => { if(!r.ok) throw Error('Sobre indisponível'); return r.text(); }).then(text => {
@@ -178,10 +181,13 @@
       current = view; opener = document.activeElement;
       explorer.hidden = false; stage.hidden = true; launcher.hidden = true;
       panels.forEach(p => p.hidden = p.dataset.desktopPanel !== view);
+      explorer.classList.toggle('notes-window',view==='notes');
+      if(view==='notes')$('#notes-about').append($('#about-full'));
+      else if(view==='about')$('[data-desktop-panel="about"]').append($('#about-full'));
       $('#desktop-path').textContent = labels[view];
       $$('.explorer-nav [data-desktop-action]').forEach(a => a.setAttribute('aria-current',a.dataset.desktopAction === view ? 'page' : 'false'));
       $('.explorer-search').hidden = view !== 'projects'; $('#desktop-content').scrollTop = 0;
-      if(view === 'about' || view === 'tools') loadAbout();
+      if(view === 'about' || view === 'tools' || view === 'notes') loadAbout().then(()=>{if(current===view)$('#desktop-content').scrollTop=0;});
       if(focus) ($('.explorer-title', $(`[data-desktop-panel="${view}"]`)) || $('#desktop-content')).focus({preventScroll:true});
     }
     function desktop() { explorer.hidden = true; stage.hidden = false; launcher.hidden = false; closeMedia(explorer); launcher.focus(); }
@@ -209,7 +215,7 @@
       $('.case-description',modal).textContent=$('.project-desc',fortnite).textContent; modal.classList.add('open');
     });
     window.addEventListener('hashchange',()=>{ const hash=location.hash; if(hash==='#work')show('projects',false); else if(hash==='#contact'||hash==='#contato')show('contact',false); });
-    const initial = location.hash.slice(1); if(initial)show(({work:'projects',contact:'contact',contato:'contact',faco:'notes',about:'about',photos:'photos'})[initial]||'projects',false);
+    const initial = location.hash.slice(1); if(initial==='faco')history.replaceState(null,'','#notes'); if(initial)show(({work:'projects',contact:'contact',contato:'contact',faco:'notes',notes:'notes',about:'about',photos:'photos'})[initial]||'projects',false);
     if(initial==='games')window.addEventListener('load',()=>document.dispatchEvent(new CustomEvent('portfolio:open-game')),{once:true});
     document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!modal.classList.contains('open')&&!$('dialog[open]')&&!$('#easterOverlay.open'))desktop(); });
   } else {
