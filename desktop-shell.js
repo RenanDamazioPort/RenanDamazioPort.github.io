@@ -97,7 +97,7 @@
       shortcut.setAttribute('aria-label',`Abrir projeto: ${title}`);
       if(project.tagName==='A')shortcut.href=project.getAttribute('href'); else shortcut.addEventListener('click',()=>{project.click();opener=shortcut;});
       const preview=document.createElement('img'); preview.src=$('.visual img',project).src; preview.alt=''; preview.draggable=false;
-      const label=document.createElement('span'); label.textContent=title; shortcut.append(preview,label); $('.desktop-files',stage).append(shortcut);
+      const label=document.createElement('span'); label.textContent=title+'.jpg'; shortcut.append(preview,label); $('.desktop-files',stage).append(shortcut);
     });
     const photoShortcut=document.createElement('button'); photoShortcut.className='desktop-folder'; photoShortcut.dataset.desktopAction='photos'; photoShortcut.innerHTML=`${folder}<strong>Fotos</strong><small>Um pouco além do trabalho</small>`; stage.append(photoShortcut);
     explorer.before(stage); stage.append(launcher);
