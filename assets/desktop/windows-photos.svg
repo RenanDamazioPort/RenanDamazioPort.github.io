@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none">
+<defs>
+<linearGradient id="tile" x1="8" y1="2" x2="52" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#70DFFF"/><stop offset=".5" stop-color="#168AF5"/><stop offset="1" stop-color="#1554C5"/></linearGradient>
+<linearGradient id="sky" x1="16" y1="16" x2="43" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#9CEAFF"/><stop offset="1" stop-color="#DBF7FF"/></linearGradient>
+<linearGradient id="mountain" x1="18" y1="29" x2="42" y2="45" gradientUnits="userSpaceOnUse"><stop stop-color="#138CDA"/><stop offset="1" stop-color="#0754B8"/></linearGradient>
+<clipPath id="photo"><rect x="12" y="15" width="37" height="32" rx="3"/></clipPath>
+</defs>
+<rect x="2" y="2" width="56" height="56" rx="13" fill="url(#tile)"/>
+<rect x="2.5" y="2.5" width="55" height="55" rx="12.5" stroke="white" stroke-opacity=".4"/>
+<rect x="8" y="11" width="41" height="36" rx="5" transform="rotate(-9 8 11)" fill="#B5EBFF" fill-opacity=".7"/>
+<rect x="10" y="13" width="41" height="36" rx="5" fill="white"/>
+<g clip-path="url(#photo)"><rect x="12" y="15" width="37" height="32" fill="url(#sky)"/><circle cx="39" cy="23" r="4" fill="#FFD267"/><path d="M8 47L23 27L39 47Z" fill="url(#mountain)"/><path d="M26 47L41 32L54 47Z" fill="#21B6D7"/></g>
+</svg>

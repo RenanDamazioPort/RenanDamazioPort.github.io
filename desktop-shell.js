@@ -18,7 +18,7 @@
     dockItem('Illustrator', 'a0924.svg', 'adobe', 'illustrator'),
     dockItem('Notas · Sobre mim', 'cd7de.svg', 'wide', 'notes'),
     dockItem('Claude', '36f24.svg', 'claude', 'tools'),
-    dockItem('ChatGPT', 'd457f.svg', 'chatgpt', 'tools'),
+    dockItem('Fotos', 'windows-photos.svg', 'photos', 'photos'),
     dockItem('Instagram', '9bff4.svg', 'wide', '', 'https://www.instagram.com/nan.damazio/'),
     dockItem('Contato', '4adf4.svg', 'wide', 'contact'),
     dockItem('Jogos', '9074c.svg', 'game', 'games'),
@@ -103,7 +103,6 @@
       const preview=document.createElement('img'); preview.src=$('.visual img',project).src; preview.alt=''; preview.draggable=false;
       const label=document.createElement('span'); label.textContent=title+'.jpg'; shortcut.append(preview,label); $('.desktop-files',stage).append(shortcut);
     });
-    const photoShortcut=document.createElement('button'); photoShortcut.className='desktop-folder'; photoShortcut.dataset.desktopAction='photos'; photoShortcut.innerHTML=`${folder}<strong>Fotos</strong><small>Um pouco além do trabalho</small>`; stage.append(photoShortcut);
     explorer.before(stage); stage.append(launcher);
     const positionKey='renan-portfolio-desktop-positions-v1';
     let savedPositions={};try{savedPositions=JSON.parse(localStorage.getItem(positionKey)||'{}')||{};}catch{}
