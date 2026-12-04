@@ -173,8 +173,9 @@ body.desktop-theme{margin:0!important;min-height:100dvh;color-scheme:light;backg
 .desktop-gallery .gallery-item{display:block;width:100%}
 .desktop-gallery .gallery-item img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:10px;background:transparent}
 /* Artwork shortcuts on a personal desktop, inspired by the supplied reference. */
-body.desktop-theme{--desktop-wallpaper:linear-gradient(125deg,#142a43 0%,#274b68 30%,#305b62 55%,#3c3e65 80%,#1b2d49 100%) 0% 50%/250% 250% fixed;animation:desktop-wallpaper-drift 36s ease-in-out infinite alternate}
-@keyframes desktop-wallpaper-drift{from{background-position:0% 50%}to{background-position:100% 50%}}
+body.desktop-theme{--desktop-wallpaper:linear-gradient(135deg,#142b72,#62498b 60%,#b86e88);isolation:isolate}
+.desktop-wallpaper{position:fixed;inset:-12%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 65% 75% at 92% 6%,#ffbd9c 0%,#ef8d9c 28%,transparent 66%),radial-gradient(ellipse 75% 90% at 12% 94%,#5074df 0%,#5462c6 35%,transparent 70%),radial-gradient(ellipse 55% 75% at 70% 83%,#8f72d1 0%,#7252a8 38%,transparent 75%),linear-gradient(125deg,#132b70 12%,#41408f 45%,#b7648b 85%);animation:desktop-wallpaper-drift 28s ease-in-out infinite alternate;will-change:transform}
+@keyframes desktop-wallpaper-drift{0%{transform:translate3d(-2%,-1%,0) scale(1.02) rotate(-2deg)}50%{transform:translate3d(1%,2%,0) scale(1.06) rotate(0deg)}100%{transform:translate3d(3%,-2%,0) scale(1.03) rotate(2deg)}}
 .desktop-menu{background:#f5f8ffe8;box-shadow:0 4px 24px #00000012}
 .desktop-stage{position:fixed;inset:76px 0 112px;isolation:isolate}
 .desktop-intro{position:absolute;top:3%;left:5%;color:#fff;max-width:390px;pointer-events:none}
@@ -182,10 +183,11 @@ body.desktop-theme{--desktop-wallpaper:linear-gradient(125deg,#142a43 0%,#274b68
 .desktop-intro h1{font:500 clamp(30px,3.2vw,48px)/1.08 var(--desktop-font);letter-spacing:-.05em;margin:14px 0}
 .desktop-intro p{font:400 12px/1.6 var(--desktop-font);color:#e1e7ef}
 .desktop-files{position:absolute;inset:0}
-.desktop-file{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;width:132px;padding:8px;border:1px solid transparent;border-radius:8px;background:transparent;color:#fff!important;text-align:center;text-shadow:0 1px 8px #000b;transition:transform .2s,background .2s,border-color .2s}
+.desktop-file{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;width:132px;padding:8px;border:1px solid transparent;border-radius:8px;background:transparent;color:#fff!important;text-align:center;text-shadow:0 1px 3px #0009,0 2px 10px #0008;transition:background .2s,border-color .2s;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .desktop-file img{display:block;width:92px;height:64px;object-fit:contain;filter:drop-shadow(0 4px 7px #0004);border-radius:1px}
 .desktop-file span{font:500 12px/1.35 var(--desktop-font);max-width:100%;letter-spacing:0;overflow-wrap:anywhere}
-.desktop-file:hover,.desktop-file:focus-visible{background:#ffffff1a;border-color:#ffffff55;transform:translateY(-5px);backdrop-filter:blur(12px)}
+.desktop-file:hover,.desktop-file:focus-visible{background:#ffffff1a;border-color:#ffffff55;backdrop-filter:blur(12px)}
+.desktop-file.is-dragging{cursor:grabbing;z-index:10;background:#ffffff25;border-color:#ffffff80;box-shadow:0 10px 28px #0002}
 .desktop-file:nth-child(1){left:8%;top:38%}.desktop-file:nth-child(2){left:31%;top:23%}.desktop-file:nth-child(3){left:72%;top:5%}.desktop-file:nth-child(4){left:66%;top:48%}.desktop-file:nth-child(5){left:28%;top:67%}.desktop-file:nth-child(6){left:48%;top:4%}
 .desktop-stage .portfolio-launcher,.desktop-folder{position:absolute;display:flex;flex-direction:column;align-items:center;width:155px;gap:5px;border:1px solid transparent;border-radius:12px;padding:6px;background:none;color:#fff;text-align:center;text-shadow:0 1px 8px #000b;transform:none}
 .desktop-stage .portfolio-launcher{left:auto;right:5%;top:auto;bottom:0}
@@ -200,13 +202,14 @@ body.desktop-theme{--desktop-wallpaper:linear-gradient(125deg,#142a43 0%,#274b68
 @media(max-height:760px) and (min-width:701px){.desktop-stage{bottom:90px}.desktop-intro{top:0}.desktop-intro h1{font-size:32px}.desktop-file:nth-child(1){top:39%}.desktop-file:nth-child(5){top:67%}.desktop-file:nth-child(4){top:45%}.desktop-stage .portfolio-launcher,.desktop-folder{bottom:-3px}}
 @media(max-width:700px){
  body.desktop-home{overflow:auto!important;background-attachment:fixed!important}
- .desktop-stage{position:relative;inset:auto;min-height:calc(100svh - 80px);padding:86px 18px 130px}
+ .desktop-stage{position:fixed;inset:76px 0 96px;min-height:0;padding:0}
  .desktop-intro{position:static;padding:0 6px 26px;max-width:none}.desktop-intro h1{font-size:35px;margin:12px 0}.desktop-intro p{font-size:12px;margin-bottom:0}
- .desktop-files{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 4px;align-items:start}
- .desktop-file{position:static!important;width:100%;padding:8px 2px;gap:8px;background:transparent;border-color:transparent}
+ .desktop-files{position:absolute;inset:0;display:block}
+ .desktop-file{position:absolute;width:100px;padding:8px 2px;gap:8px;background:transparent;border-color:transparent}
+ .desktop-file:nth-child(1){left:4%;top:8%}.desktop-file:nth-child(2){left:35%;top:29%}.desktop-file:nth-child(3){left:66%;top:4%}.desktop-file:nth-child(4){left:5%;top:51%}.desktop-file:nth-child(5){left:65%;top:60%}.desktop-file:nth-child(6){left:34%;top:62%}
  .desktop-file img{width:min(80px,100%);height:60px;object-fit:contain}.desktop-file span{font-size:11px;min-height:30px}
- .desktop-stage .portfolio-launcher,.desktop-folder{position:relative;inset:auto;display:inline-flex;vertical-align:top;width:48%;margin:22px 0 0;padding:8px 0}
- .desktop-stage .portfolio-launcher{float:right}.desktop-folder{float:left}.desktop-hint{display:none}
+ .desktop-stage .portfolio-launcher,.desktop-folder{position:absolute;top:auto;bottom:0;display:flex;width:45%;margin:0;padding:8px 0}
+ .desktop-stage .portfolio-launcher{left:auto;right:2%}.desktop-folder{left:2%;right:auto}.desktop-hint{display:none}
  .desktop-explorer{z-index:65}.desktop-menu{gap:12px}.desktop-menu .menu-finder{font-size:11px}.desktop-menu time{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){body.desktop-theme,.desktop-theme *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

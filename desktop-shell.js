@@ -5,6 +5,7 @@
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const home = !!$('#work');
   document.body.classList.add('desktop-theme', home ? 'desktop-home' : 'desktop-detail');
+  const wallpaper=document.createElement('div');wallpaper.className='desktop-wallpaper';wallpaper.setAttribute('aria-hidden','true');document.body.prepend(wallpaper);
   const A = '/assets/desktop/';
   const img = (file, cls = '') => `<img class="${cls}" src="${A}${file}" alt="" draggable="false">`;
   const folder = `<span class="glass-folder" aria-hidden="true">${img('e3f14.svg', 'folder-rear')}${img('8044c.svg', 'folder-document')}${img('61e32.svg', 'folder-front')}</span>`;
@@ -93,7 +94,7 @@
     const launcher = document.createElement('button'); launcher.className = 'portfolio-launcher'; launcher.dataset.desktopAction = 'projects';
     launcher.innerHTML = `${folder}<strong>Todos os projetos</strong><span>Portfólio Renan Damazio</span>`; explorer.before(launcher);
     const stage=document.createElement('section'); stage.className='desktop-stage'; stage.setAttribute('aria-label','Área de trabalho · projetos selecionados');
-    stage.innerHTML='<div class="desktop-intro"><span>PORTFÓLIO / RENAN DAMAZIO</span><h1>Ideias na rua.<br>Trabalho na tela.</h1><p>Direção de arte, campanhas e identidade visual.</p></div><div class="desktop-files"></div><div class="desktop-hint">Abra um projeto para explorar ↗</div>';
+    stage.innerHTML='<div class="desktop-files"></div><div class="desktop-hint">Arraste para organizar · Clique para abrir ↗</div>';
     ordered.forEach((project,i)=>{
       const shortcut=document.createElement(project.tagName==='A'?'a':'button'); shortcut.className='desktop-file'; shortcut.style.setProperty('--file-index',i);
       const title=$('.project-title',project).textContent.replace('.jpg','');
@@ -104,6 +105,44 @@
     });
     const photoShortcut=document.createElement('button'); photoShortcut.className='desktop-folder'; photoShortcut.dataset.desktopAction='photos'; photoShortcut.innerHTML=`${folder}<strong>Fotos</strong><small>Um pouco além do trabalho</small>`; stage.append(photoShortcut);
     explorer.before(stage); stage.append(launcher);
+    const positionKey='renan-portfolio-desktop-positions-v1';
+    let savedPositions={};try{savedPositions=JSON.parse(localStorage.getItem(positionKey)||'{}')||{};}catch{}
+    const shortcuts=$$('.desktop-file',stage);
+    function placeShortcut(el,position){
+      const area=$('.desktop-files',stage);
+      const x=Math.max(0,Math.min(1,Number(position.x)||0)),y=Math.max(0,Math.min(1,Number(position.y)||0));
+      el.style.left=x*Math.max(0,area.clientWidth-el.offsetWidth)+'px';el.style.top=y*Math.max(0,area.clientHeight-el.offsetHeight)+'px';
+    }
+    shortcuts.forEach((el,i)=>{
+      const key=ordered[i].getAttribute('href')||ordered[i].dataset.desktopWinter&&'inverno'||ordered[i].dataset.id;
+      if(savedPositions[key])placeShortcut(el,savedPositions[key]);
+      let drag=null,suppressClick=false;
+      el.addEventListener('pointerdown',e=>{
+        if(e.button!==0||!e.isPrimary)return;
+        const box=el.getBoundingClientRect();
+        drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:el.offsetLeft,top:el.offsetTop,width:box.width,height:box.height,moved:false};
+        el.setPointerCapture(e.pointerId);
+      });
+      el.addEventListener('pointermove',e=>{
+        if(!drag||e.pointerId!==drag.id)return;
+        const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+        if(!drag.moved&&Math.hypot(dx,dy)<6)return;
+        if(!drag.moved){drag.moved=true;el.setPointerCapture(e.pointerId);el.classList.add('is-dragging');}
+        e.preventDefault();suppressClick=true;
+        const area=$('.desktop-files',stage);
+        el.style.left=Math.max(0,Math.min(area.clientWidth-drag.width,drag.left+dx))+'px';
+        el.style.top=Math.max(0,Math.min(area.clientHeight-drag.height,drag.top+dy))+'px';
+      });
+      const finishDrag=e=>{
+        if(!drag||e.pointerId!==drag.id)return;
+        if(drag.moved){const area=$('.desktop-files',stage);savedPositions[key]={x:el.offsetLeft/Math.max(1,area.clientWidth-el.offsetWidth),y:el.offsetTop/Math.max(1,area.clientHeight-el.offsetHeight)};try{localStorage.setItem(positionKey,JSON.stringify(savedPositions));}catch{} }
+        el.classList.remove('is-dragging');if(el.hasPointerCapture(e.pointerId))el.releasePointerCapture(e.pointerId);drag=null;
+        setTimeout(()=>{suppressClick=false;},0);
+      };
+      el.addEventListener('pointerup',finishDrag);el.addEventListener('pointercancel',finishDrag);
+      el.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopImmediatePropagation();suppressClick=false;}},true);
+    });
+    new ResizeObserver(()=>{shortcuts.forEach((el,i)=>{const key=ordered[i].getAttribute('href')||ordered[i].dataset.desktopWinter&&'inverno'||ordered[i].dataset.id;if(savedPositions[key])placeShortcut(el,savedPositions[key]);});}).observe($('.desktop-files',stage));
     const contact = $('#contact'); $('[data-desktop-panel="contact"]').append(contact);
     $('[data-desktop-panel="notes"]').append($('#faco'));
     const teaser = $('#about'); $('#about-full').append(teaser);
