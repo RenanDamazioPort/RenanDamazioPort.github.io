@@ -88,6 +88,12 @@
     explorer.setAttribute('aria-label','Explorador do portfólio');
     explorer.innerHTML = `<div class="explorer-toolbar"><div class="explorer-path"><button class="path-back" data-desktop-action="home" aria-label="Voltar para a área de trabalho">‹</button><button data-desktop-action="projects" aria-label="Abrir projetos">↑</button><span class="computer-name">Este Computador</span><span class="path-divider">›</span><button data-desktop-action="projects">Portfólio</button><span>›</span><strong id="desktop-path">Projetos</strong></div><label class="explorer-search"><span aria-hidden="true">⌕</span><input type="search" id="project-search" placeholder="Pesquisar em Projetos" aria-label="Pesquisar projetos"></label><button class="window-close" data-desktop-action="home" aria-label="Fechar janela">×</button></div><div class="explorer-layout"><aside class="explorer-sidebar">${nav}</aside><div class="explorer-scroll" id="desktop-content"><section data-desktop-panel="projects"><h1 class="explorer-title" tabindex="-1">Projetos</h1><p class="explorer-subtitle">Campanhas, identidades e projetos criativos · arquivos visuais</p><div id="files-slot"></div><p id="no-results" hidden>Nenhum projeto encontrado.</p></section><section data-desktop-panel="about" hidden><h1 class="explorer-title">Sobre mim</h1><div id="about-full"></div></section><section data-desktop-panel="contact" hidden></section><section data-desktop-panel="social" hidden><h1 class="explorer-title">Redes</h1><div class="desktop-social"></div></section><section data-desktop-panel="photos" hidden><h1 class="explorer-title">Fotos</h1><div class="desktop-gallery"></div></section><section data-desktop-panel="notes" hidden></section><section data-desktop-panel="tools" hidden><h1 class="explorer-title">Ferramentas</h1><div id="tools-copy"></div></section></div></div>`;
     main.after(explorer); $('#files-slot',explorer).append(projects);
+    const galleryBar=document.createElement('div');galleryBar.className='photos-titlebar';
+    galleryBar.innerHTML='<span class="photos-window-controls"><button data-desktop-action="home" aria-label="Fechar Fotos"></button><i aria-hidden="true"></i><i aria-hidden="true"></i></span><strong>Fotos — Renan Damazio</strong>';
+    explorer.prepend(galleryBar);
+    const photosPanel=$('[data-desktop-panel="photos"]',explorer);
+    $('.explorer-title',photosPanel).remove();
+    photosPanel.insertAdjacentHTML('afterbegin',`<div class="photos-info">${img('windows-photos.svg')}<div><h1 class="explorer-title" tabindex="-1">Fotos</h1><p>Um pouco além do trabalho</p></div></div><p class="photos-preview-label">⌄ Prévia:</p>`);
     const photoFolder = document.createElement('button'); photoFolder.className='photos-folder'; photoFolder.dataset.desktopAction='photos';
     photoFolder.innerHTML=`<span class="folder-preview">${folder}</span><span><strong>Fotos</strong><small>7 fotos pessoais</small></span>`;
     $('#files-slot').before(photoFolder);
@@ -178,9 +184,10 @@
     }
     function show(view, focus = true) {
       current = view; opener = document.activeElement;
-      explorer.hidden = false; stage.hidden = true; launcher.hidden = true;
+      explorer.hidden = false; stage.hidden = view!=='photos'; launcher.hidden = true;
       panels.forEach(p => p.hidden = p.dataset.desktopPanel !== view);
       explorer.classList.toggle('notes-window',view==='notes');
+      explorer.classList.toggle('photos-window',view==='photos');
       if(view==='notes')$('#notes-about').append($('#about-full'));
       else if(view==='about')$('[data-desktop-panel="about"]').append($('#about-full'));
       $('#desktop-path').textContent = labels[view];
