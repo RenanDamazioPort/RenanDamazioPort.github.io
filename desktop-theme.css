@@ -79,6 +79,7 @@ body.desktop-theme{margin:0!important;min-height:100dvh;color-scheme:light;backg
 .desktop-theme .faco .section-head{font-size:13px;margin:0 0 28px;padding:0;gap:20px;flex-wrap:wrap}
 .desktop-theme .faco-lista{list-style:none;margin:0;padding:0}.desktop-theme .faco-lista li{display:grid;grid-template-columns:35px 1fr;gap:16px;margin:0 0 24px;padding:20px 0;border-bottom:1px solid #e1e6ed}.desktop-theme .faco-lista h3{font-size:24px;margin:0}.desktop-theme .faco-lista p{grid-column:2;font-size:17px;line-height:1.6;color:var(--desktop-muted);margin:0}
 .desktop-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.gallery-item{border:0;background:none;padding:0;text-align:left;display:grid;gap:10px;font-size:12px}.gallery-item img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:8px;background:#f6f8fb}
+.gallery-item>span{display:none}
 /* The original case HTML is styled inside the new desktop viewer. */
 .desktop-theme .modal{inset:76px max(28px,calc((100vw - 1272px)/2)) 124px;background:#fff;border-radius:24px;box-shadow:0 18px 45px #29406629;overflow:auto;color:var(--desktop-ink);z-index:100;scrollbar-width:thin}
 .desktop-theme .modal-top{position:sticky;top:0;z-index:5;height:72px;padding:0 28px;align-items:center;background:#f7f9fff2;backdrop-filter:blur(20px);border-bottom:1px solid #e7eaf0;font:500 13px var(--desktop-font);color:var(--desktop-muted)}
@@ -161,7 +162,8 @@ body.desktop-theme{margin:0!important;min-height:100dvh;color-scheme:light;backg
 }
 @media(max-width:370px){.tools-dock{gap:4px;padding:12px 9px}.explorer-nav a,.explorer-nav button{font-size:9px;padding-inline:6px}}
 /* Artwork shortcuts on a personal desktop, inspired by the supplied reference. */
-body.desktop-theme{--desktop-wallpaper:linear-gradient(110deg,rgba(12,22,34,.8),rgba(16,26,38,.18) 57%,rgba(12,22,34,.65)),url('/assets/desktop/renan-original.jpg') center 25%/cover no-repeat #263746}
+body.desktop-theme{--desktop-wallpaper:linear-gradient(125deg,#142a43 0%,#274b68 30%,#305b62 55%,#3c3e65 80%,#1b2d49 100%) 0% 50%/250% 250% fixed;animation:desktop-wallpaper-drift 36s ease-in-out infinite alternate}
+@keyframes desktop-wallpaper-drift{from{background-position:0% 50%}to{background-position:100% 50%}}
 .desktop-menu{background:#f5f8ffe8;box-shadow:0 4px 24px #00000012}
 .desktop-stage{position:fixed;inset:76px 0 112px;isolation:isolate}
 .desktop-intro{position:absolute;top:3%;left:5%;color:#fff;max-width:390px;pointer-events:none}
@@ -197,4 +199,4 @@ body.desktop-theme{--desktop-wallpaper:linear-gradient(110deg,rgba(12,22,34,.8),
  .desktop-stage .portfolio-launcher{float:right}.desktop-folder{float:left}.desktop-hint{display:none}
  .desktop-explorer{z-index:65}.desktop-menu{gap:12px}.desktop-menu .menu-finder{font-size:11px}.desktop-menu time{font-size:10px}
 }
-@media(prefers-reduced-motion:reduce){.desktop-theme *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){body.desktop-theme,.desktop-theme *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
