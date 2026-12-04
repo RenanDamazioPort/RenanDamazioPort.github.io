@@ -35,17 +35,20 @@
     illustrator:['Adobe Illustrator','Entre amor e ódio a gente vai levando.'],
     figma:['Figma','Minha nova paixão. Aqui organizo minhas ideias, meus projetos e, às vezes, até minha vida. Só falta o Auto Layout organizar meus boletos.']
   };
+  let toolWindowOrder=130;
   function toolDialog(tool){
-    const previous=$('.tool-dialog'); if(previous)previous.close();
+    const previous=$(`.tool-dialog-${tool}`); if(previous){previous.style.zIndex=++toolWindowOrder;$('button',previous).focus();return;}
     const [title,message]=toolMessages[tool];
     const dialog=document.createElement('dialog');dialog.className=`tool-dialog tool-dialog-${tool}`;
-    dialog.setAttribute('aria-labelledby','tool-dialog-title');dialog.setAttribute('aria-describedby','tool-dialog-message');
-    const heading=document.createElement('h2');heading.id='tool-dialog-title';heading.textContent=title;
+    dialog.setAttribute('aria-labelledby',`tool-dialog-title-${tool}`);dialog.setAttribute('aria-describedby',`tool-dialog-message-${tool}`);
+    const heading=document.createElement('h2');heading.id=`tool-dialog-title-${tool}`;heading.textContent=title;
     const body=document.createElement('div');body.className='tool-dialog-body';
-    const copy=document.createElement('p');copy.id='tool-dialog-message';copy.textContent=message;
+    const icon=document.createElement('img');icon.src=A+({photoshop:'3a7ee.svg',illustrator:'a0924.svg',figma:'figma-correct.svg'})[tool];icon.alt='';icon.className='tool-dialog-icon';
+    const copy=document.createElement('p');copy.id=`tool-dialog-message-${tool}`;copy.textContent=message;
     const ok=document.createElement('button');ok.textContent='OK';ok.onclick=()=>dialog.close();
-    body.append(copy,ok);dialog.append(heading,body);document.body.append(dialog);
-    dialog.onclose=()=>dialog.remove();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});dialog.showModal();
+    body.append(icon,copy,ok);dialog.append(heading,body);document.body.append(dialog);
+    dialog.style.zIndex=++toolWindowOrder;dialog.addEventListener('pointerdown',()=>dialog.style.zIndex=++toolWindowOrder);
+    dialog.onclose=()=>dialog.remove();dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();dialog.close();}});dialog.show();
   }
   const closeMedia = root => $$('video', root).forEach(v => v.pause());
   function imageViewer(src, alt) {
@@ -113,7 +116,7 @@
     ];
     photos.forEach(([file,label]) => {
       const b=document.createElement('button'); b.className='gallery-item'; b.setAttribute('aria-label',`Ampliar foto: ${label}`);
-      const im=document.createElement('img'); im.src='/assets/photos/'+file.split('.')[0]+'-thumb.webp'; im.alt=label; im.loading='lazy'; im.decoding='async';
+      const im=document.createElement('img'); im.src='/assets/photos/'+file; im.alt=label; im.loading='lazy'; im.decoding='async';
       const caption=document.createElement('span'); caption.textContent=label; b.append(im,caption);
       b.onclick=()=>imageViewer('/assets/photos/'+file,label); $('.desktop-gallery').append(b);
     });
