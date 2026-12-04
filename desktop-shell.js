@@ -13,15 +13,15 @@
     return href ? `<a class="tool" aria-label="${label}" href="${href}" target="_blank" rel="noopener noreferrer">${inner}</a>` : `<button class="tool" aria-label="${label}" data-desktop-action="${action}">${inner}</button>`;
   };
   const dock = `<nav class="tools-dock" aria-label="Ferramentas de criação e atalhos">${[
-    dockItem('Photoshop', '3a7ee.svg', 'adobe', 'tools'),
-    dockItem('Illustrator', 'a0924.svg', 'adobe', 'tools'),
+    dockItem('Photoshop', '3a7ee.svg', 'adobe', 'photoshop'),
+    dockItem('Illustrator', 'a0924.svg', 'adobe', 'illustrator'),
     dockItem('Notas · O que eu faço', 'cd7de.svg', 'wide', 'notes'),
     dockItem('Claude', '36f24.svg', 'claude', 'tools'),
     dockItem('ChatGPT', 'd457f.svg', 'chatgpt', 'tools'),
     dockItem('Instagram', '9bff4.svg', 'wide', '', 'https://www.instagram.com/nan.damazio/'),
     dockItem('Contato', '4adf4.svg', 'wide', 'contact'),
     dockItem('Jogos', '9074c.svg', 'game', 'games'),
-    dockItem('Figma', '5c52a.svg', 'figma', 'tools')
+    dockItem('Figma', 'figma-correct.svg', 'figma', 'figma')
   ].join('')}</nav>`;
   const menu = `<div class="desktop-menu"><a href="/" class="menu-finder">Renan Damazio</a><button data-desktop-action="projects">Projetos</button><button data-desktop-action="about">Sobre mim</button><button data-desktop-action="photos">Fotos</button><span class="menu-name">Direção de arte · Portfólio</span><time id="desktop-clock"></time></div>`;
   const nav = `<nav class="explorer-nav" aria-label="Navegação do portfólio"><a href="/#work" data-desktop-action="projects"><span aria-hidden="true">▣</span> Projetos</a><a href="/sobre/" data-desktop-action="about"><span aria-hidden="true">▣</span> Sobre mim</a><button data-desktop-action="photos"><span aria-hidden="true">▧</span> Fotos</button><a href="/#contact" data-desktop-action="contact"><span aria-hidden="true">✉</span> Contato</a><button data-desktop-action="social">Redes</button></nav>`;
@@ -30,6 +30,23 @@
   function clock() { const el = $('#desktop-clock'); el.textContent = new Date().toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'}); el.dateTime = new Date().toISOString(); }
   clock(); setInterval(clock, 30000);
 
+  const toolMessages={
+    photoshop:['Adobe Photoshop','Minha ferramenta favorita. O que eu mais uso nela é o Ctrl+Z.'],
+    illustrator:['Adobe Illustrator','Entre amor e ódio a gente vai levando.'],
+    figma:['Figma','Minha nova paixão. Aqui organizo minhas ideias, meus projetos e, às vezes, até minha vida. Só falta o Auto Layout organizar meus boletos.']
+  };
+  function toolDialog(tool){
+    const previous=$('.tool-dialog'); if(previous)previous.close();
+    const [title,message]=toolMessages[tool];
+    const dialog=document.createElement('dialog');dialog.className=`tool-dialog tool-dialog-${tool}`;
+    dialog.setAttribute('aria-labelledby','tool-dialog-title');dialog.setAttribute('aria-describedby','tool-dialog-message');
+    const heading=document.createElement('h2');heading.id='tool-dialog-title';heading.textContent=title;
+    const body=document.createElement('div');body.className='tool-dialog-body';
+    const copy=document.createElement('p');copy.id='tool-dialog-message';copy.textContent=message;
+    const ok=document.createElement('button');ok.textContent='OK';ok.onclick=()=>dialog.close();
+    body.append(copy,ok);dialog.append(heading,body);document.body.append(dialog);
+    dialog.onclose=()=>dialog.remove();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});dialog.showModal();
+  }
   const closeMedia = root => $$('video', root).forEach(v => v.pause());
   function imageViewer(src, alt) {
     const dialog = document.createElement('dialog'); dialog.className = 'desktop-lightbox';
@@ -129,6 +146,7 @@
     document.addEventListener('click', e => {
       const action = e.target.closest('[data-desktop-action]'); if(!action) return;
       const v = action.dataset.desktopAction;
+      if(toolMessages[v]){e.preventDefault();toolDialog(v);return;}
       if(v === 'games') { e.preventDefault(); document.dispatchEvent(new CustomEvent('portfolio:open-game')); return; }
       e.preventDefault(); if($('#modal.open')) $('#close').click(); if(v === 'home') { desktop(); history.replaceState(null,'',location.pathname); } else { show(v); history.replaceState(null,'',v==='projects'?'#work':v==='contact'?'#contact':'#'+v); }
     });
@@ -169,7 +187,7 @@
     scroll.append(main);
     if(isAbout){ win.classList.add('about-window'); const side=document.createElement('aside');side.className='about-sidebar';side.innerHTML=`<div class="traffic-lights"><i></i><i></i><i></i></div><strong>Renan Damazio</strong><small>Diretor de Arte · São Paulo</small>${nav}`;win.prepend(side); const heading=$('main > h1');if(heading)heading.textContent='Sobre mim'; const portrait=$('#portrait');if(portrait)portrait.src='/assets/desktop/renan-original.jpg'; }
     $$('body > header, body > footer, .home-glitch-bg').forEach(el=>el.hidden=true);
-    document.addEventListener('click',e=>{const a=e.target.closest('[data-desktop-action]');if(!a)return;const action=a.dataset.desktopAction;e.preventDefault();if(action==='contact')location.href='/#contact';else if(action==='about'||action==='tools')location.href='/sobre/';else if(action==='games')location.href='/#games';else location.href=action==='notes'?'/#faco':action==='photos'?'/#photos':'/#work';});
+    document.addEventListener('click',e=>{const a=e.target.closest('[data-desktop-action]');if(!a)return;const action=a.dataset.desktopAction;e.preventDefault();if(toolMessages[action]){toolDialog(action);return;}if(action==='contact')location.href='/#contact';else if(action==='about'||action==='tools')location.href='/sobre/';else if(action==='games')location.href='/#games';else location.href=action==='notes'?'/#faco':action==='photos'?'/#photos':'/#work';});
     decorateMedia(scroll);
     document.body.classList.toggle('desktop-about',isAbout);
   }
