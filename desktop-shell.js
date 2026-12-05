@@ -6,20 +6,103 @@
   const home = !!$('#work');
   document.body.classList.add('desktop-theme', home ? 'desktop-home' : 'desktop-detail');
   const wallpaper=document.createElement('div');wallpaper.className='desktop-wallpaper';wallpaper.setAttribute('aria-hidden','true');wallpaper.innerHTML='<canvas class="desktop-wallpaper-canvas"></canvas><div class="apple-vignette"></div>';document.body.prepend(wallpaper);
+  const WALLPAPER_THEMES = {
+    obsidian: {
+      label: 'Obsidian Pro',
+      swatch: 'linear-gradient(135deg,#0f172a,#2563eb)',
+      dark: true,
+      bg: ['#090b12', '#0d1324', '#11182c'],
+      orb: ['rgba(56,189,248,0.42)', 'rgba(99,102,241,0.22)'],
+      ripple: '56,189,248',
+      blobs: [
+        { bx: 0.18, by: 0.22, r: 0.56, c1: 'rgba(37,99,235,0.62)', c2: 'rgba(37,99,235,0.18)', sx: 0.00031, sy: 0.00023, px: 0.2, py: 1.1, pull: 0.20 },
+        { bx: 0.82, by: 0.24, r: 0.52, c1: 'rgba(79,70,229,0.56)', c2: 'rgba(99,102,241,0.16)', sx: 0.00027, sy: 0.00034, px: 2.1, py: 0.4, pull: 0.16 },
+        { bx: 0.48, by: 0.86, r: 0.54, c1: 'rgba(14,165,233,0.48)', c2: 'rgba(56,189,248,0.14)', sx: 0.00022, sy: 0.00029, px: 4.0, py: 2.6, pull: 0.18 },
+        { bx: 0.74, by: 0.78, r: 0.44, c1: 'rgba(139,92,246,0.40)', c2: 'rgba(139,92,246,0.10)', sx: 0.00035, sy: 0.00021, px: 1.5, py: 3.8, pull: 0.15 }
+      ]
+    },
+    mono: {
+      label: 'Studio Mono',
+      swatch: 'linear-gradient(135deg,#f4f3ef,#cbd5e1)',
+      dark: false,
+      bg: ['#f5f4f0', '#ecebe6', '#e6e8ec'],
+      orb: ['rgba(148,163,184,0.40)', 'rgba(203,213,225,0.22)'],
+      ripple: '100,116,139',
+      blobs: [
+        { bx: 0.20, by: 0.20, r: 0.54, c1: 'rgba(203,213,225,0.68)', c2: 'rgba(226,232,240,0.24)', sx: 0.00029, sy: 0.00021, px: 0.4, py: 1.0, pull: 0.18 },
+        { bx: 0.80, by: 0.24, r: 0.50, c1: 'rgba(214,211,209,0.65)', c2: 'rgba(231,229,228,0.22)', sx: 0.00025, sy: 0.00031, px: 2.0, py: 0.6, pull: 0.15 },
+        { bx: 0.45, by: 0.84, r: 0.56, c1: 'rgba(186,198,214,0.58)', c2: 'rgba(219,227,237,0.20)', sx: 0.00021, sy: 0.00027, px: 3.8, py: 2.4, pull: 0.16 },
+        { bx: 0.72, by: 0.76, r: 0.44, c1: 'rgba(229,224,216,0.60)', c2: 'rgba(245,243,239,0.20)', sx: 0.00033, sy: 0.00019, px: 1.2, py: 3.5, pull: 0.14 }
+      ]
+    },
+    emerald: {
+      label: 'Sonoma Verde',
+      swatch: 'linear-gradient(135deg,#064e3b,#10b981)',
+      dark: true,
+      bg: ['#061210', '#0a1f1b', '#0d2626'],
+      orb: ['rgba(52,211,153,0.38)', 'rgba(45,212,191,0.18)'],
+      ripple: '52,211,153',
+      blobs: [
+        { bx: 0.18, by: 0.20, r: 0.56, c1: 'rgba(16,185,129,0.52)', c2: 'rgba(16,185,129,0.14)', sx: 0.00031, sy: 0.00023, px: 0.2, py: 1.1, pull: 0.20 },
+        { bx: 0.82, by: 0.22, r: 0.50, c1: 'rgba(20,184,166,0.50)', c2: 'rgba(45,212,191,0.14)', sx: 0.00027, sy: 0.00034, px: 2.1, py: 0.4, pull: 0.16 },
+        { bx: 0.48, by: 0.84, r: 0.54, c1: 'rgba(14,116,144,0.54)', c2: 'rgba(6,182,212,0.16)', sx: 0.00022, sy: 0.00029, px: 4.0, py: 2.6, pull: 0.18 },
+        { bx: 0.72, by: 0.78, r: 0.44, c1: 'rgba(110,231,183,0.34)', c2: 'rgba(110,231,183,0.08)', sx: 0.00035, sy: 0.00021, px: 1.5, py: 3.8, pull: 0.15 }
+      ]
+    },
+    sunset: {
+      label: 'Warm Amber',
+      swatch: 'linear-gradient(135deg,#7c2d12,#f59e0b)',
+      dark: true,
+      bg: ['#160d0b', '#221412', '#1c1520'],
+      orb: ['rgba(251,146,60,0.42)', 'rgba(244,63,94,0.20)'],
+      ripple: '251,146,60',
+      blobs: [
+        { bx: 0.18, by: 0.22, r: 0.56, c1: 'rgba(234,88,12,0.56)', c2: 'rgba(251,146,60,0.16)', sx: 0.00031, sy: 0.00023, px: 0.2, py: 1.1, pull: 0.20 },
+        { bx: 0.82, by: 0.20, r: 0.52, c1: 'rgba(225,29,72,0.50)', c2: 'rgba(244,63,94,0.16)', sx: 0.00027, sy: 0.00034, px: 2.1, py: 0.4, pull: 0.16 },
+        { bx: 0.46, by: 0.84, r: 0.54, c1: 'rgba(217,119,6,0.48)', c2: 'rgba(245,158,11,0.14)', sx: 0.00022, sy: 0.00029, px: 4.0, py: 2.6, pull: 0.18 },
+        { bx: 0.74, by: 0.78, r: 0.44, c1: 'rgba(147,51,234,0.40)', c2: 'rgba(168,85,247,0.10)', sx: 0.00035, sy: 0.00021, px: 1.5, py: 3.8, pull: 0.15 }
+      ]
+    },
+    iridescent: {
+      label: 'Pastel Light',
+      swatch: 'linear-gradient(135deg,#93c5fd,#f9a8d4)',
+      dark: false,
+      bg: ['#eef4ff', '#f2f3fb', '#f7f0fa'],
+      orb: ['rgba(130,196,255,0.52)', 'rgba(244,168,224,0.24)'],
+      ripple: '124,184,255',
+      blobs: [
+        { bx: 0.16, by: 0.18, r: 0.52, c1: 'rgba(116,184,255,0.72)', c2: 'rgba(168,208,255,0.28)', sx: 0.00031, sy: 0.00023, px: 0.2, py: 1.1, pull: 0.18 },
+        { bx: 0.84, by: 0.20, r: 0.50, c1: 'rgba(249,168,212,0.70)', c2: 'rgba(251,207,232,0.26)', sx: 0.00027, sy: 0.00034, px: 2.1, py: 0.4, pull: 0.14 },
+        { bx: 0.46, by: 0.84, r: 0.54, c1: 'rgba(165,180,252,0.72)', c2: 'rgba(196,181,253,0.28)', sx: 0.00022, sy: 0.00029, px: 4.0, py: 2.6, pull: 0.16 },
+        { bx: 0.72, by: 0.78, r: 0.44, c1: 'rgba(153,246,228,0.62)', c2: 'rgba(190,242,229,0.22)', sx: 0.00035, sy: 0.00021, px: 1.5, py: 3.8, pull: 0.15 }
+      ]
+    }
+  };
+  let activeThemeKey = 'obsidian';
+  try {
+    const savedTheme = localStorage.getItem('renan-wallpaper-theme');
+    if (savedTheme && WALLPAPER_THEMES[savedTheme]) activeThemeKey = savedTheme;
+  } catch {}
+  function applyWallpaperTheme(key) {
+    if (!WALLPAPER_THEMES[key]) return;
+    activeThemeKey = key;
+    document.body.classList.toggle('desktop-wallpaper-dark', !!WALLPAPER_THEMES[key].dark);
+    try { localStorage.setItem('renan-wallpaper-theme', key); } catch {}
+    $$('.wp-swatch').forEach(btn => {
+      const on = btn.dataset.wpTheme === key;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+  }
+  document.body.classList.toggle('desktop-wallpaper-dark', !!WALLPAPER_THEMES[activeThemeKey].dark);
   (() => {
     const canvas = wallpaper.querySelector('.desktop-wallpaper-canvas');
     const ctx = canvas && canvas.getContext('2d');
     if (!ctx) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let w = 0, h = 0, raf = 0;
-    const pointer = { x: 0.5, y: 0.45, tx: 0.5, ty: 0.45, vx: 0, vy: 0, active: false };
+    const pointer = { x: 0.5, y: 0.45, tx: 0.5, ty: 0.45, vx: 0, vy: 0 };
     const ripples = [];
-    const blobs = [
-      { bx: 0.16, by: 0.18, r: 0.52, c1: 'rgba(116,184,255,0.72)', c2: 'rgba(168,208,255,0.28)', sx: 0.00031, sy: 0.00023, px: 0.2, py: 1.1, pull: 0.18 },
-      { bx: 0.84, by: 0.20, r: 0.50, c1: 'rgba(249,168,212,0.70)', c2: 'rgba(251,207,232,0.26)', sx: 0.00027, sy: 0.00034, px: 2.1, py: 0.4, pull: 0.14 },
-      { bx: 0.46, by: 0.84, r: 0.54, c1: 'rgba(165,180,252,0.72)', c2: 'rgba(196,181,253,0.28)', sx: 0.00022, sy: 0.00029, px: 4.0, py: 2.6, pull: 0.16 },
-      { bx: 0.72, by: 0.78, r: 0.44, c1: 'rgba(153,246,228,0.62)', c2: 'rgba(190,242,229,0.22)', sx: 0.00035, sy: 0.00021, px: 1.5, py: 3.8, pull: 0.15 }
-    ];
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = window.innerWidth; h = window.innerHeight;
@@ -28,21 +111,21 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     function draw(t) {
-      // Smooth spring-like pointer easing
+      const theme = WALLPAPER_THEMES[activeThemeKey] || WALLPAPER_THEMES.obsidian;
       const dx = pointer.tx - pointer.x, dy = pointer.ty - pointer.y;
       pointer.vx = pointer.vx * 0.78 + dx * 0.09;
       pointer.vy = pointer.vy * 0.78 + dy * 0.09;
       pointer.x += pointer.vx; pointer.y += pointer.vy;
 
       const bg = ctx.createLinearGradient(0, 0, w, h);
-      bg.addColorStop(0, '#eef4ff');
-      bg.addColorStop(0.5, '#f2f3fb');
-      bg.addColorStop(1, '#f7f0fa');
+      bg.addColorStop(0, theme.bg[0]);
+      bg.addColorStop(0.5, theme.bg[1]);
+      bg.addColorStop(1, theme.bg[2]);
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
       const dim = Math.max(w, h);
-      for (const b of blobs) {
+      for (const b of theme.blobs) {
         const ox = Math.sin(t * b.sx + b.px) * 0.09;
         const oy = Math.cos(t * b.sy + b.py) * 0.09;
         const pullX = (pointer.x - 0.5) * b.pull;
@@ -53,37 +136,35 @@
         const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
         g.addColorStop(0, b.c1);
         g.addColorStop(0.5, b.c2);
-        g.addColorStop(1, 'rgba(255,255,255,0)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(cx, cy, rad, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Liquid cursor highlight orb stretched by velocity
       const speed = Math.min(1.6, Math.hypot(pointer.vx, pointer.vy) * 18);
       const px = pointer.x * w, py = pointer.y * h;
       const orbR = dim * (0.24 + speed * 0.05);
       const orb = ctx.createRadialGradient(px, py, 0, px, py, orbR);
-      orb.addColorStop(0, 'rgba(130, 196, 255, 0.52)');
-      orb.addColorStop(0.42, 'rgba(244, 168, 224, 0.24)');
-      orb.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      orb.addColorStop(0, theme.orb[0]);
+      orb.addColorStop(0.42, theme.orb[1]);
+      orb.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = orb;
       ctx.beginPath();
       ctx.arc(px, py, orbR, 0, Math.PI * 2);
       ctx.fill();
 
-      // Click / drag liquid ripples
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i];
         const age = (t - rp.start) / 1100;
         if (age >= 1) { ripples.splice(i, 1); continue; }
         const rr = dim * (0.04 + age * 0.34);
-        const alpha = (1 - age) * 0.32;
+        const alpha = (1 - age) * 0.34;
         const rg = ctx.createRadialGradient(rp.x, rp.y, rr * 0.35, rp.x, rp.y, rr);
-        rg.addColorStop(0, 'rgba(255,255,255,0)');
-        rg.addColorStop(0.65, `rgba(124,184,255,${alpha.toFixed(3)})`);
-        rg.addColorStop(1, 'rgba(255,255,255,0)');
+        rg.addColorStop(0, 'rgba(0,0,0,0)');
+        rg.addColorStop(0.65, `rgba(${theme.ripple},${alpha.toFixed(3)})`);
+        rg.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = rg;
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rr, 0, Math.PI * 2);
@@ -101,7 +182,6 @@
         if (!w || !h) return;
         pointer.tx = e.clientX / w;
         pointer.ty = e.clientY / h;
-        pointer.active = true;
       }, { passive: true });
       window.addEventListener('pointerdown', (e) => {
         ripples.push({ x: e.clientX, y: e.clientY, start: performance.now() });
@@ -111,6 +191,7 @@
     } else {
       draw(0);
     }
+    window.__redrawDesktopWallpaper = () => draw(performance.now());
   })();
   const A = '/assets/desktop/';
   const img = (file, cls = '') => `<img class="${cls}" src="${A}${file}" alt="" draggable="false">`;
@@ -130,10 +211,19 @@
     dockItem('Jogos', '9074c.svg', 'game', 'games'),
     dockItem('Figma', 'figma-correct.svg', 'figma', 'figma')
   ].join('')}</nav>`;
-  const menu = `<div class="desktop-menu"><a href="/" class="menu-finder">Renan Damazio</a><button data-desktop-action="projects">Projetos</button><button data-desktop-action="about">Sobre mim</button><button data-desktop-action="photos">Fotos</button><span class="menu-name">Direção de arte · Portfólio</span><time id="desktop-clock"></time></div>`;
+  const swatches = Object.entries(WALLPAPER_THEMES).map(([k, t]) =>
+    `<button type="button" class="wp-swatch${k === activeThemeKey ? ' is-active' : ''}" data-wp-theme="${k}" aria-label="Fundo: ${t.label}" aria-pressed="${k === activeThemeKey}" title="${t.label}" style="--sw:${t.swatch}"></button>`
+  ).join('');
+  const menu = `<div class="desktop-menu"><a href="/" class="menu-finder">Renan Damazio</a><button data-desktop-action="projects">Projetos</button><button data-desktop-action="about">Sobre mim</button><button data-desktop-action="photos">Fotos</button><span class="menu-name">Direção de arte · Portfólio</span><div class="wp-picker" role="group" aria-label="Cores do fundo">${swatches}</div><time id="desktop-clock"></time></div>`;
   const nav = `<nav class="explorer-nav" aria-label="Navegação do portfólio"><a href="/#work" data-desktop-action="projects">${img('nav-folder.svg','nav-icon')} Projetos</a><a href="/sobre/" data-desktop-action="about">${img('nav-profile.svg','nav-icon')} Sobre mim</a><button data-desktop-action="photos">${img('windows-photos.svg','nav-icon')} Fotos</button><a href="/#contact" data-desktop-action="contact">${img('4adf4.svg','nav-icon')} Contato</a><button data-desktop-action="social">${img('nav-network.svg','nav-icon')} Redes</button></nav>`;
   document.body.insertAdjacentHTML('afterbegin', menu);
   document.body.insertAdjacentHTML('beforeend', dock);
+  $('.desktop-menu').addEventListener('click', (e) => {
+    const sw = e.target.closest('.wp-swatch');
+    if (!sw) return;
+    applyWallpaperTheme(sw.dataset.wpTheme);
+    window.__redrawDesktopWallpaper?.();
+  });
   function clock() { const el = $('#desktop-clock'); el.textContent = new Date().toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'}); el.dateTime = new Date().toISOString(); }
   clock(); setInterval(clock, 30000);
 
