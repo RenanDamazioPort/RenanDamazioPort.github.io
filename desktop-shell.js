@@ -97,19 +97,19 @@
     const photoFolder = document.createElement('button'); photoFolder.className='photos-folder'; photoFolder.dataset.desktopAction='photos';
     photoFolder.innerHTML=`<span class="folder-preview">${folder}</span><span><strong>Fotos</strong><small>7 fotos pessoais</small></span>`;
     $('#files-slot').before(photoFolder);
-    const launcher = document.createElement('button'); launcher.className = 'portfolio-launcher'; launcher.dataset.desktopAction = 'projects';
-    launcher.innerHTML = `${folder}<strong>Todos os projetos</strong><span>Portfólio Renan Damazio</span>`; explorer.before(launcher);
     const stage=document.createElement('section'); stage.className='desktop-stage'; stage.setAttribute('aria-label','Área de trabalho · projetos selecionados');
     stage.innerHTML='<div class="desktop-files"></div><div class="desktop-hint">Arraste para organizar · Clique para abrir ↗</div>';
     ordered.forEach((project,i)=>{
       const shortcut=document.createElement(project.tagName==='A'?'a':'button'); shortcut.className='desktop-file'; shortcut.style.setProperty('--file-index',i);
+      shortcut.draggable=false;
+      shortcut.addEventListener('dragstart',e=>e.preventDefault());
       const title=$('.project-title',project).textContent.replace('.jpg','');
       shortcut.setAttribute('aria-label',`Abrir projeto: ${title}`);
       if(project.tagName==='A')shortcut.href=project.getAttribute('href'); else shortcut.addEventListener('click',()=>{project.click();opener=shortcut;});
       const preview=document.createElement('img'); preview.src=$('.visual img',project).src; preview.alt=''; preview.draggable=false;
       const label=document.createElement('span'); label.textContent=title+'.jpg'; shortcut.append(preview,label); $('.desktop-files',stage).append(shortcut);
     });
-    explorer.before(stage); stage.append(launcher);
+    explorer.before(stage);
     const positionKey='renan-portfolio-desktop-positions-v1';
     let savedPositions={};try{savedPositions=JSON.parse(localStorage.getItem(positionKey)||'{}')||{};}catch{}
     const shortcuts=$$('.desktop-file',stage);
@@ -124,6 +124,7 @@
       let drag=null,suppressClick=false;
       el.addEventListener('pointerdown',e=>{
         if(e.button!==0||!e.isPrimary)return;
+        e.preventDefault();suppressClick=false;el.focus({preventScroll:true});
         const box=el.getBoundingClientRect();
         drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:el.offsetLeft,top:el.offsetTop,width:box.width,height:box.height,moved:false};
         el.setPointerCapture(e.pointerId);
@@ -142,7 +143,7 @@
         if(!drag||e.pointerId!==drag.id)return;
         if(drag.moved){const area=$('.desktop-files',stage);savedPositions[key]={x:el.offsetLeft/Math.max(1,area.clientWidth-el.offsetWidth),y:el.offsetTop/Math.max(1,area.clientHeight-el.offsetHeight)};try{localStorage.setItem(positionKey,JSON.stringify(savedPositions));}catch{} }
         el.classList.remove('is-dragging');if(el.hasPointerCapture(e.pointerId))el.releasePointerCapture(e.pointerId);drag=null;
-        setTimeout(()=>{suppressClick=false;},0);
+        if(e.type==='pointercancel')suppressClick=false;
       };
       el.addEventListener('pointerup',finishDrag);el.addEventListener('pointercancel',finishDrag);
       el.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopImmediatePropagation();suppressClick=false;}},true);
@@ -184,7 +185,7 @@
     }
     function show(view, focus = true) {
       current = view; opener = document.activeElement;
-      explorer.hidden = false; stage.hidden = view!=='photos'; launcher.hidden = true;
+      explorer.hidden = false; stage.hidden = view!=='photos';
       panels.forEach(p => p.hidden = p.dataset.desktopPanel !== view);
       explorer.classList.toggle('notes-window',view==='notes');
       explorer.classList.toggle('photos-window',view==='photos');
@@ -196,7 +197,7 @@
       if(view === 'about' || view === 'tools' || view === 'notes') loadAbout().then(()=>{if(current===view)$('#desktop-content').scrollTop=0;});
       if(focus) ($('.explorer-title', $(`[data-desktop-panel="${view}"]`)) || $('#desktop-content')).focus({preventScroll:true});
     }
-    function desktop() { explorer.hidden = true; stage.hidden = false; launcher.hidden = false; closeMedia(explorer); launcher.focus(); }
+    function desktop() { explorer.hidden = true; stage.hidden = false; closeMedia(explorer); shortcuts[0]?.focus({preventScroll:true}); }
     document.addEventListener('click', e => {
       const action = e.target.closest('[data-desktop-action]'); if(!action) return;
       const v = action.dataset.desktopAction;
@@ -210,9 +211,9 @@
     winter.addEventListener('click', () => { winterRequested=true; });
     new MutationObserver(() => {
       if(modal.classList.contains('open')) {
-        decorateMedia(modal); explorer.inert=true; stage.inert=true; launcher.inert=true; modal.focus({preventScroll:true});
+        decorateMedia(modal); explorer.inert=true; stage.inert=true; modal.focus({preventScroll:true});
         if(winterRequested){ winterRequested=false; requestAnimationFrame(()=>$('.vp-inverno',modal)?.scrollIntoView({block:'start'})); }
-      } else { closeMedia(modal); $$('iframe',modal).forEach(f=>{ const s=f.src; f.src=s; }); explorer.inert=false; stage.inert=false; launcher.inert=false; opener?.focus?.(); }
+      } else { closeMedia(modal); $$('iframe',modal).forEach(f=>{ const s=f.src; f.src=s; }); explorer.inert=false; stage.inert=false; opener?.focus?.(); }
     }).observe(modal,{attributes:true,attributeFilter:['class']});
     projects.addEventListener('click', e => { const p=e.target.closest('.project'); if(p) opener=p; });
     fortnite.addEventListener('click', () => {

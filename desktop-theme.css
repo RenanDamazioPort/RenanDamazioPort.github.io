@@ -211,6 +211,8 @@ body.desktop-theme{--desktop-wallpaper:linear-gradient(135deg,#142b72,#62498b 60
 .desktop-file span{font:500 12px/1.35 var(--desktop-font);max-width:100%;letter-spacing:0;overflow-wrap:anywhere}
 .desktop-file:hover,.desktop-file:focus-visible{background:#ffffff1a;border-color:#ffffff55;backdrop-filter:blur(12px)}
 .desktop-file.is-dragging{cursor:grabbing;z-index:10;background:#ffffff25;border-color:#ffffff80;box-shadow:0 10px 28px #0002}
+.desktop-file>*{pointer-events:none;-webkit-user-drag:none}
+.desktop-hint{pointer-events:none}
 .desktop-file:nth-child(1){left:8%;top:38%}.desktop-file:nth-child(2){left:31%;top:23%}.desktop-file:nth-child(3){left:72%;top:5%}.desktop-file:nth-child(4){left:66%;top:48%}.desktop-file:nth-child(5){left:28%;top:67%}.desktop-file:nth-child(6){left:48%;top:4%}
 .desktop-stage .portfolio-launcher,.desktop-folder{position:absolute;display:flex;flex-direction:column;align-items:center;width:155px;gap:5px;border:1px solid transparent;border-radius:12px;padding:6px;background:none;color:#fff;text-align:center;text-shadow:0 1px 8px #000b;transform:none}
 .desktop-stage .portfolio-launcher{left:auto;right:5%;top:auto;bottom:0}
