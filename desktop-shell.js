@@ -5,7 +5,7 @@
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const home = !!$('#work');
   document.body.classList.add('desktop-theme', home ? 'desktop-home' : 'desktop-detail');
-  const wallpaper=document.createElement('div');wallpaper.className='desktop-wallpaper';wallpaper.setAttribute('aria-hidden','true');wallpaper.innerHTML='<img class="desktop-wallpaper-img" src="/assets/desktop/renan-original.jpg" alt="" fetchpriority="high" decoding="async"><div class="desktop-wallpaper-vignette"></div>';document.body.prepend(wallpaper);
+  const wallpaper=document.createElement('div');wallpaper.className='desktop-wallpaper';wallpaper.setAttribute('aria-hidden','true');wallpaper.innerHTML='<span class="apple-blob blob-1"></span><span class="apple-blob blob-2"></span><span class="apple-blob blob-3"></span><span class="apple-blob blob-4"></span><span class="apple-vignette"></span>';document.body.prepend(wallpaper);
   const A = '/assets/desktop/';
   const img = (file, cls = '') => `<img class="${cls}" src="${A}${file}" alt="" draggable="false">`;
   const folder = `<span class="glass-folder" aria-hidden="true">${img('e3f14.svg', 'folder-rear')}${img('8044c.svg', 'folder-document')}${img('61e32.svg', 'folder-front')}</span>`;
