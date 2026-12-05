@@ -5,7 +5,113 @@
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const home = !!$('#work');
   document.body.classList.add('desktop-theme', home ? 'desktop-home' : 'desktop-detail');
-  const wallpaper=document.createElement('div');wallpaper.className='desktop-wallpaper';wallpaper.setAttribute('aria-hidden','true');wallpaper.innerHTML='<span class="apple-blob blob-1"></span><span class="apple-blob blob-2"></span><span class="apple-blob blob-3"></span><span class="apple-blob blob-4"></span><span class="apple-vignette"></span>';document.body.prepend(wallpaper);
+  const wallpaper=document.createElement('div');wallpaper.className='desktop-wallpaper';wallpaper.setAttribute('aria-hidden','true');wallpaper.innerHTML='<canvas class="desktop-wallpaper-canvas"></canvas><div class="apple-vignette"></div>';document.body.prepend(wallpaper);
+  (() => {
+    const canvas = wallpaper.querySelector('.desktop-wallpaper-canvas');
+    const ctx = canvas && canvas.getContext('2d');
+    if (!ctx) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = 0, h = 0, raf = 0;
+    const pointer = { x: 0.5, y: 0.45, tx: 0.5, ty: 0.45, vx: 0, vy: 0, active: false };
+    const ripples = [];
+    const blobs = [
+      { bx: 0.16, by: 0.18, r: 0.52, c1: 'rgba(116,184,255,0.72)', c2: 'rgba(168,208,255,0.28)', sx: 0.00031, sy: 0.00023, px: 0.2, py: 1.1, pull: 0.18 },
+      { bx: 0.84, by: 0.20, r: 0.50, c1: 'rgba(249,168,212,0.70)', c2: 'rgba(251,207,232,0.26)', sx: 0.00027, sy: 0.00034, px: 2.1, py: 0.4, pull: 0.14 },
+      { bx: 0.46, by: 0.84, r: 0.54, c1: 'rgba(165,180,252,0.72)', c2: 'rgba(196,181,253,0.28)', sx: 0.00022, sy: 0.00029, px: 4.0, py: 2.6, pull: 0.16 },
+      { bx: 0.72, by: 0.78, r: 0.44, c1: 'rgba(153,246,228,0.62)', c2: 'rgba(190,242,229,0.22)', sx: 0.00035, sy: 0.00021, px: 1.5, py: 3.8, pull: 0.15 }
+    ];
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function draw(t) {
+      // Smooth spring-like pointer easing
+      const dx = pointer.tx - pointer.x, dy = pointer.ty - pointer.y;
+      pointer.vx = pointer.vx * 0.78 + dx * 0.09;
+      pointer.vy = pointer.vy * 0.78 + dy * 0.09;
+      pointer.x += pointer.vx; pointer.y += pointer.vy;
+
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#eef4ff');
+      bg.addColorStop(0.5, '#f2f3fb');
+      bg.addColorStop(1, '#f7f0fa');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const dim = Math.max(w, h);
+      for (const b of blobs) {
+        const ox = Math.sin(t * b.sx + b.px) * 0.09;
+        const oy = Math.cos(t * b.sy + b.py) * 0.09;
+        const pullX = (pointer.x - 0.5) * b.pull;
+        const pullY = (pointer.y - 0.5) * b.pull;
+        const cx = (b.bx + ox + pullX) * w;
+        const cy = (b.by + oy + pullY) * h;
+        const rad = b.r * dim;
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+        g.addColorStop(0, b.c1);
+        g.addColorStop(0.5, b.c2);
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Liquid cursor highlight orb stretched by velocity
+      const speed = Math.min(1.6, Math.hypot(pointer.vx, pointer.vy) * 18);
+      const px = pointer.x * w, py = pointer.y * h;
+      const orbR = dim * (0.24 + speed * 0.05);
+      const orb = ctx.createRadialGradient(px, py, 0, px, py, orbR);
+      orb.addColorStop(0, 'rgba(130, 196, 255, 0.52)');
+      orb.addColorStop(0.42, 'rgba(244, 168, 224, 0.24)');
+      orb.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = orb;
+      ctx.beginPath();
+      ctx.arc(px, py, orbR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Click / drag liquid ripples
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        const age = (t - rp.start) / 1100;
+        if (age >= 1) { ripples.splice(i, 1); continue; }
+        const rr = dim * (0.04 + age * 0.34);
+        const alpha = (1 - age) * 0.32;
+        const rg = ctx.createRadialGradient(rp.x, rp.y, rr * 0.35, rp.x, rp.y, rr);
+        rg.addColorStop(0, 'rgba(255,255,255,0)');
+        rg.addColorStop(0.65, `rgba(124,184,255,${alpha.toFixed(3)})`);
+        rg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    function loop(t) {
+      if (!document.hidden) draw(t);
+      raf = requestAnimationFrame(loop);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    if (!reduced) {
+      window.addEventListener('pointermove', (e) => {
+        if (!w || !h) return;
+        pointer.tx = e.clientX / w;
+        pointer.ty = e.clientY / h;
+        pointer.active = true;
+      }, { passive: true });
+      window.addEventListener('pointerdown', (e) => {
+        ripples.push({ x: e.clientX, y: e.clientY, start: performance.now() });
+        if (ripples.length > 5) ripples.shift();
+      }, { passive: true });
+      raf = requestAnimationFrame(loop);
+    } else {
+      draw(0);
+    }
+  })();
   const A = '/assets/desktop/';
   const img = (file, cls = '') => `<img class="${cls}" src="${A}${file}" alt="" draggable="false">`;
   const folder = `<span class="glass-folder" aria-hidden="true">${img('e3f14.svg', 'folder-rear')}${img('8044c.svg', 'folder-document')}${img('61e32.svg', 'folder-front')}</span>`;
