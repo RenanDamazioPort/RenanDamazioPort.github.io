@@ -49,6 +49,26 @@
     const ok=document.createElement('button');ok.textContent='OK';ok.onclick=()=>dialog.close();
     body.append(icon,copy,ok);dialog.append(heading,body);document.body.append(dialog);
     dialog.style.zIndex=++toolWindowOrder;dialog.addEventListener('pointerdown',()=>dialog.style.zIndex=++toolWindowOrder);
+    let windowDrag=null;
+    heading.addEventListener('pointerdown',e=>{
+      if(e.button!==0||!e.isPrimary)return;
+      e.preventDefault();
+      const rect=dialog.getBoundingClientRect();
+      windowDrag={id:e.pointerId,x:e.clientX,y:e.clientY,left:rect.left,top:rect.top};
+      heading.setPointerCapture(e.pointerId);dialog.classList.add('is-dragging');
+    });
+    heading.addEventListener('pointermove',e=>{
+      if(!windowDrag||e.pointerId!==windowDrag.id)return;
+      e.preventDefault();
+      dialog.style.left=Math.max(8,Math.min(Math.max(8,innerWidth-dialog.offsetWidth-8),windowDrag.left+e.clientX-windowDrag.x))+'px';
+      dialog.style.top=Math.max(8,Math.min(Math.max(8,innerHeight-dialog.offsetHeight-8),windowDrag.top+e.clientY-windowDrag.y))+'px';
+    });
+    const stopWindowDrag=e=>{
+      if(!windowDrag||e.pointerId!==windowDrag.id)return;
+      windowDrag=null;dialog.classList.remove('is-dragging');
+      if(heading.hasPointerCapture(e.pointerId))heading.releasePointerCapture(e.pointerId);
+    };
+    heading.addEventListener('pointerup',stopWindowDrag);heading.addEventListener('pointercancel',stopWindowDrag);
     dialog.onclose=()=>dialog.remove();dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();dialog.close();}});dialog.show();
   }
   const closeMedia = root => $$('video', root).forEach(v => v.pause());
