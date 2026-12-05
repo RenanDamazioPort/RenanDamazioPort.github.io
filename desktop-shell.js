@@ -16,11 +16,11 @@
   const dock = `<nav class="tools-dock" aria-label="Ferramentas de criação e atalhos">${[
     dockItem('Photoshop', '3a7ee.svg', 'adobe', 'photoshop'),
     dockItem('Illustrator', 'a0924.svg', 'adobe', 'illustrator'),
-    dockItem('Notas · Sobre mim', 'cd7de.svg', 'wide', 'notes'),
+    dockItem('Notas · Sobre mim', 'cd7de.svg', 'dock-wide', 'notes'),
     dockItem('Claude', '36f24.svg', 'claude', 'tools'),
     dockItem('Fotos', 'windows-photos.svg', 'photos', 'photos'),
-    dockItem('Instagram', '9bff4.svg', 'wide', '', 'https://www.instagram.com/nan.damazio/'),
-    dockItem('Contato', '4adf4.svg', 'wide', 'contact'),
+    dockItem('Instagram', '9bff4.svg', 'dock-wide', '', 'https://www.instagram.com/nan.damazio/'),
+    dockItem('Contato', '4adf4.svg', 'dock-wide', 'contact'),
     dockItem('Jogos', '9074c.svg', 'game', 'games'),
     dockItem('Figma', 'figma-correct.svg', 'figma', 'figma')
   ].join('')}</nav>`;

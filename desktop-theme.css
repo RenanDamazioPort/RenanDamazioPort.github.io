@@ -30,7 +30,7 @@ body.desktop-theme{margin:0!important;min-height:100dvh;color-scheme:light;backg
 .tool-stage{position:absolute;width:60px;height:60px;inset:0;display:block;transform:scale(.8);transform-origin:top left}
 .tool-art{position:absolute;display:block;max-width:none}
 .tool-stage.adobe .tool-art{left:2px;top:2px;filter:drop-shadow(0 2px 2px #0004)}
-.tool-stage.wide .tool-art{left:-1px;top:1px}
+.tool-stage.dock-wide .tool-art{left:-1px;top:1px}
 .tool-shine{position:absolute;left:2px;top:2px;pointer-events:none}
 .tool-stage.claude::before,.tool-stage.chatgpt::before,.tool-stage.game::before{content:'';position:absolute;inset:2px;border-radius:13px;border:1px solid #fff6;box-shadow:0 2px 3px #0004;background:#faf3eb}
 .tool-stage.claude .tool-art{left:12px;top:12px}
@@ -112,6 +112,10 @@ body.desktop-theme{margin:0!important;min-height:100dvh;color-scheme:light;backg
 .desktop-theme .keune-case{width:100%;max-width:none;margin:0}.desktop-theme .keune-piece-label{color:var(--desktop-muted);background:#f6f8fb;border-color:#e0e5ed}
 .desktop-theme .ze-section{color:var(--desktop-ink)}.desktop-theme .ze-head h3{font:600 clamp(30px,4vw,52px)/1.1 var(--desktop-font);letter-spacing:-1px;color:var(--desktop-ink)}
 .desktop-theme .ze-result,.desktop-theme .stats{background:#e7f1ff;border:0;border-radius:16px;padding:24px;color:var(--desktop-ink)}.desktop-theme .ze-result p,.desktop-theme .ze-stats strong,.desktop-theme .ze-stats span{color:var(--desktop-ink)}
+.desktop-theme .ze-stats>div{background:#fff;border:1px solid #cbdcf0;box-shadow:0 2px 8px #204b7b08}
+.desktop-theme .ze-stats strong{color:#123d70;overflow-wrap:break-word}
+.desktop-theme .ze-stats span{color:#46505f;font-size:12px;line-height:1.4;letter-spacing:.04em}
+@media(max-width:700px){.desktop-theme .ze-stats.inverno-stats{grid-template-columns:1fr}}
 .desktop-theme .ze-pillars li{border-color:#dce2eb;color:var(--desktop-muted)}.desktop-theme .ze-pillars strong{color:var(--desktop-ink)}.desktop-theme .ze-pose-img{background:#f1f6fc}.desktop-theme .ze-pose figcaption{color:var(--desktop-muted)}
 .desktop-theme .vp-talk,.desktop-theme .vp-next{border-color:#dce2eb;color:var(--desktop-ink)}
 .desktop-theme .vp-inverno{scroll-margin-top:90px}.desktop-theme .keune-lightbox{z-index:200}
@@ -129,6 +133,13 @@ body.desktop-theme{margin:0!important;min-height:100dvh;color-scheme:light;backg
 .desktop-theme .detail-scroll>.hero .hero-bg{z-index:0;animation:none;transform:none}.desktop-theme .detail-scroll>.hero::before{display:none}.desktop-theme .detail-scroll>.hero>*:not(.hero-bg){position:relative;z-index:1}.desktop-theme .detail-scroll>.hero .title{font-family:var(--desktop-font);font-size:clamp(44px,6vw,90px)}
 .desktop-theme .detail-scroll .meta-wrap{padding:24px 48px 0}.desktop-theme .detail-scroll .cnav{position:sticky;top:0;background:#fffef5;backdrop-filter:blur(15px);padding:16px 48px;color:var(--desktop-muted);border-color:#e0e5ed;z-index:3;overflow:auto}
 .desktop-theme .detail-scroll .chap-h,.desktop-theme .detail-scroll .sub,.desktop-theme .detail-scroll .copy,.desktop-theme .detail-scroll .decis,.desktop-theme .detail-scroll .refs,.desktop-theme .detail-scroll .lang,.desktop-theme .detail-scroll .type-row,.desktop-theme .detail-scroll .step,.desktop-theme .detail-scroll .gal-t,.desktop-theme .detail-scroll .ficha{color:var(--desktop-ink)}
+.desktop-theme .detail-scroll{--red:#bb1630}
+.desktop-theme .detail-scroll main .chap{padding-top:72px;scroll-margin-top:76px}
+.desktop-theme .detail-scroll main .chap:first-child{padding-top:0}
+.desktop-theme .detail-scroll .film-play-icon{background:#bb1630}
+.desktop-theme .detail-scroll .talk a:first-child{color:#fff}
+.desktop-theme .detail-scroll>.hero .subtitle{color:#ff4962}
+@media(max-width:700px){.desktop-theme .detail-scroll main .chap{padding-top:48px}}
 .desktop-theme .detail-scroll .chap-h h2,.desktop-theme .detail-scroll .sub{font-family:var(--desktop-font);letter-spacing:-1px}
 .desktop-theme .detail-scroll .chap-h p,.desktop-theme .detail-scroll .dec p,.desktop-theme .detail-scroll .step p,.desktop-theme .detail-scroll .gal-t p,.desktop-theme .detail-scroll .ficha p,.desktop-theme .detail-scroll .refs p{color:var(--desktop-muted)}
 .desktop-theme .detail-scroll .shot,.desktop-theme .detail-scroll .sheet,.desktop-theme .detail-scroll .vis-i,.desktop-theme .detail-scroll .type-box,.desktop-theme .detail-scroll .hero-card{background:#f6f8fc;border-color:#e0e5ed;border-radius:12px;overflow:hidden}
