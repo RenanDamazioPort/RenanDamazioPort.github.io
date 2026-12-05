@@ -4,7 +4,7 @@
 
 .keune-case{margin:18px auto 0;max-width:100%}
 .keune-piece{margin:0;min-width:0}
-.keune-piece-label{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 9px;font:9px "Courier New",monospace;letter-spacing:.1em;color:#8d8d87;text-transform:uppercase}
+.keune-piece-label{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 9px;font:11px/1.45 "Courier New",monospace;letter-spacing:.08em;color:#8d8d87;text-transform:uppercase}
 
 /* Every artwork lives inside a controlled frame so tall/large source files never dominate the case. */
 .keune-piece img{

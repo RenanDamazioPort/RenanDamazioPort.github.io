@@ -5,7 +5,7 @@
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const home = !!$('#work');
   document.body.classList.add('desktop-theme', home ? 'desktop-home' : 'desktop-detail');
-  const wallpaper=document.createElement('div');wallpaper.className='desktop-wallpaper';wallpaper.setAttribute('aria-hidden','true');document.body.prepend(wallpaper);
+  const wallpaper=document.createElement('div');wallpaper.className='desktop-wallpaper';wallpaper.setAttribute('aria-hidden','true');wallpaper.innerHTML='<img class="desktop-wallpaper-img" src="/assets/desktop/renan-original.jpg" alt="" fetchpriority="high" decoding="async"><div class="desktop-wallpaper-vignette"></div>';document.body.prepend(wallpaper);
   const A = '/assets/desktop/';
   const img = (file, cls = '') => `<img class="${cls}" src="${A}${file}" alt="" draggable="false">`;
   const folder = `<span class="glass-folder" aria-hidden="true">${img('e3f14.svg', 'folder-rear')}${img('8044c.svg', 'folder-document')}${img('61e32.svg', 'folder-front')}</span>`;
@@ -17,7 +17,7 @@
     dockItem('Photoshop', '3a7ee.svg', 'adobe', 'photoshop'),
     dockItem('Illustrator', 'a0924.svg', 'adobe', 'illustrator'),
     dockItem('Notas · Sobre mim', 'cd7de.svg', 'dock-wide', 'notes'),
-    dockItem('Claude', '36f24.svg', 'claude', 'tools'),
+    dockItem('Claude', '36f24.svg', 'claude', 'claude'),
     dockItem('Fotos', 'windows-photos.svg', 'photos', 'photos'),
     dockItem('Instagram', '9bff4.svg', 'dock-wide', '', 'https://www.instagram.com/nan.damazio/'),
     dockItem('Contato', '4adf4.svg', 'dock-wide', 'contact'),
@@ -34,6 +34,7 @@
   const toolMessages={
     photoshop:['Adobe Photoshop','Minha ferramenta favorita. O que eu mais uso nela é o Ctrl+Z.'],
     illustrator:['Adobe Illustrator','Entre amor e ódio a gente vai levando.'],
+    claude:['Claude · IA na Criação','A IA entra como produção, nunca como atalho da ideia. Uso Gemini, ChatGPT, Claude, Freepik e Firefly no fluxo criativo.'],
     figma:['Figma','Minha nova paixão. Aqui organizo minhas ideias, meus projetos e, às vezes, até minha vida. Só falta o Auto Layout organizar meus boletos.']
   };
   let toolWindowOrder=130;
@@ -44,7 +45,7 @@
     dialog.setAttribute('aria-labelledby',`tool-dialog-title-${tool}`);dialog.setAttribute('aria-describedby',`tool-dialog-message-${tool}`);
     const heading=document.createElement('h2');heading.id=`tool-dialog-title-${tool}`;heading.textContent=title;
     const body=document.createElement('div');body.className='tool-dialog-body';
-    const icon=document.createElement('img');icon.src=A+({photoshop:'3a7ee.svg',illustrator:'a0924.svg',figma:'figma-correct.svg'})[tool];icon.alt='';icon.className='tool-dialog-icon';
+    const icon=document.createElement('img');icon.src=A+({photoshop:'3a7ee.svg',illustrator:'a0924.svg',claude:'36f24.svg',figma:'figma-correct.svg'})[tool];icon.alt='';icon.className='tool-dialog-icon';
     const copy=document.createElement('p');copy.id=`tool-dialog-message-${tool}`;copy.textContent=message;
     const ok=document.createElement('button');ok.textContent='OK';ok.onclick=()=>dialog.close();
     body.append(icon,copy,ok);dialog.append(heading,body);document.body.append(dialog);
@@ -184,10 +185,12 @@
     ];
     photos.forEach(([file,label]) => {
       const b=document.createElement('button'); b.className='gallery-item'; b.setAttribute('aria-label',`Ampliar foto: ${label}`);
-      const im=document.createElement('img'); im.src='/assets/photos/'+file; im.alt=label; im.loading='lazy'; im.decoding='async';
+      const im=document.createElement('img'); im.src='/assets/photos/'+file; im.alt=label; im.decoding='async';
       const caption=document.createElement('span'); caption.textContent=label; b.append(im,caption);
       b.onclick=()=>imageViewer('/assets/photos/'+file,label); $('.desktop-gallery').append(b);
     });
+    // Pre-fetch Sobre mim in idle time so opening it renders instantly without placeholder flash
+    if('requestIdleCallback' in window) requestIdleCallback(()=>loadAbout(),{timeout:1800}); else setTimeout(()=>loadAbout(),800);
     let current = 'projects', opener = null, aboutPromise;
     const panels = $$('[data-desktop-panel]');
     const labels = {projects:'Projetos',about:'Sobre mim',contact:'Contato',social:'Redes',photos:'Fotos',notes:'Notas',tools:'Ferramentas'};
@@ -205,7 +208,7 @@
     }
     function show(view, focus = true) {
       current = view; opener = document.activeElement;
-      explorer.hidden = false; stage.hidden = view!=='photos';
+      explorer.hidden = false; stage.hidden = true;
       panels.forEach(p => p.hidden = p.dataset.desktopPanel !== view);
       explorer.classList.toggle('notes-window',view==='notes');
       explorer.classList.toggle('photos-window',view==='photos');
@@ -220,6 +223,7 @@
     function desktop() { explorer.hidden = true; stage.hidden = false; closeMedia(explorer); shortcuts[0]?.focus({preventScroll:true}); }
     document.addEventListener('click', e => {
       const action = e.target.closest('[data-desktop-action]'); if(!action) return;
+      action.blur?.();
       const v = action.dataset.desktopAction;
       if(toolMessages[v]){e.preventDefault();toolDialog(v);return;}
       if(v === 'games') { e.preventDefault(); document.dispatchEvent(new CustomEvent('portfolio:open-game')); return; }
@@ -227,13 +231,26 @@
     });
     $('#project-search').addEventListener('input', e => { const q = e.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); let n=0; ordered.forEach(p => { p.hidden = !p.textContent.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q); if(!p.hidden) n++; }); $('#no-results').hidden = n>0; });
     const modal = $('#modal'); modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true'); modal.setAttribute('aria-label','Projeto aberto'); modal.tabIndex = -1;
+    const modalTop = $('.modal-top', modal);
+    if (modalTop && !$('.traffic-lights', modalTop)) {
+      const lights = document.createElement('span');
+      lights.className = 'traffic-lights';
+      lights.innerHTML = '<button type="button" class="tl-btn" aria-label="Fechar janela"></button><i aria-hidden="true"></i><i aria-hidden="true"></i>';
+      $('.tl-btn', lights).addEventListener('click', () => $('#close').click());
+      modalTop.prepend(lights);
+    }
     let winterRequested = false;
     winter.addEventListener('click', () => { winterRequested=true; });
     new MutationObserver(() => {
       if(modal.classList.contains('open')) {
+        document.body.classList.add('has-modal-open');
+        if(!explorer.hidden) explorer.hidden = true;
         decorateMedia(modal); explorer.inert=true; stage.inert=true; modal.focus({preventScroll:true});
         if(winterRequested){ winterRequested=false; requestAnimationFrame(()=>$('.vp-inverno',modal)?.scrollIntoView({block:'start'})); }
-      } else { closeMedia(modal); $$('iframe',modal).forEach(f=>{ const s=f.src; f.src=s; }); explorer.inert=false; stage.inert=false; opener?.focus?.(); }
+      } else {
+        document.body.classList.remove('has-modal-open');
+        closeMedia(modal); $$('iframe',modal).forEach(f=>{ const s=f.src; f.src=s; }); explorer.inert=false; stage.inert=false; opener?.focus?.();
+      }
     }).observe(modal,{attributes:true,attributeFilter:['class']});
     projects.addEventListener('click', e => { const p=e.target.closest('.project'); if(p) opener=p; });
     fortnite.addEventListener('click', () => {
