@@ -7,6 +7,12 @@
   document.body.classList.add('desktop-theme', home ? 'desktop-home' : 'desktop-detail');
   const wallpaper=document.createElement('div');wallpaper.className='desktop-wallpaper';wallpaper.setAttribute('aria-hidden','true');wallpaper.innerHTML='<canvas class="desktop-wallpaper-canvas"></canvas><div class="apple-vignette"></div>';document.body.prepend(wallpaper);
   const WALLPAPER_THEMES = {
+    braun: {
+      label: 'Grid Braun',
+      swatch: 'linear-gradient(135deg,#f2f1ed 56%,#ea4c1d 56%)',
+      dark: false,
+      mode: 'grid'
+    },
     obsidian: {
       label: 'Obsidian Pro',
       swatch: 'linear-gradient(135deg,#0f172a,#2563eb)',
@@ -78,7 +84,7 @@
       ]
     }
   };
-  let activeThemeKey = 'obsidian';
+  let activeThemeKey = 'braun';
   try {
     const savedTheme = localStorage.getItem('renan-wallpaper-theme');
     if (savedTheme && WALLPAPER_THEMES[savedTheme]) activeThemeKey = savedTheme;
@@ -110,8 +116,88 @@
       canvas.height = Math.max(1, Math.floor(h * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
+    function drawGrid(t) {
+      const dx = pointer.tx - pointer.x, dy = pointer.ty - pointer.y;
+      pointer.vx = pointer.vx * 0.76 + dx * 0.11;
+      pointer.vy = pointer.vy * 0.76 + dy * 0.11;
+      pointer.x += pointer.vx; pointer.y += pointer.vy;
+
+      const bg = ctx.createRadialGradient(w * 0.5, h * 0.45, 0, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+      bg.addColorStop(0, '#f8f7f3');
+      bg.addColorStop(1, '#eae8e1');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const step = 34;
+      const px = pointer.x * w, py = pointer.y * h;
+      const radius = 185;
+      const cols = Math.ceil(w / step) + 1;
+      const rows = Math.ceil(h / step) + 1;
+      const offsetX = (w - (cols - 1) * step) * 0.5;
+      const offsetY = (h - (rows - 1) * step) * 0.5;
+
+      // Clean expired ripples
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        if ((t - ripples[i].start) / 1000 >= 1) ripples.splice(i, 1);
+      }
+
+      ctx.lineCap = 'round';
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const gx = offsetX + c * step;
+          const gy = offsetY + r * step;
+          const vx = gx - px, vy = gy - py;
+          const dist = Math.hypot(vx, vy);
+
+          let shiftX = 0, shiftY = 0, force = 0;
+          if (dist < radius && dist > 0.001) {
+            const k = 1 - dist / radius;
+            force = k * k;
+            const push = force * 11;
+            shiftX = (vx / dist) * push;
+            shiftY = (vy / dist) * push;
+          }
+
+          let wave = 0;
+          for (const rp of ripples) {
+            const age = (t - rp.start) / 1000;
+            const rr = age * Math.max(w, h) * 0.48;
+            const d = Math.abs(Math.hypot(gx - rp.x, gy - rp.y) - rr);
+            if (d < 44) {
+              wave = Math.max(wave, (1 - d / 44) * (1 - age));
+            }
+          }
+
+          const energy = Math.min(1, force + wave * 0.9);
+          const x = gx + shiftX;
+          const y = gy + shiftY;
+          const half = 2.4 + energy * 2.4;
+          const angle = dist < radius ? Math.atan2(vy, vx) * energy * 0.65 : 0;
+
+          ctx.save();
+          ctx.translate(x, y);
+          if (angle) ctx.rotate(angle);
+          if (energy > 0.08) {
+            const rCol = Math.round(24 + (234 - 24) * energy);
+            const gCol = Math.round(24 + (76 - 24) * energy);
+            const bCol = Math.round(27 + (29 - 27) * energy);
+            ctx.strokeStyle = `rgba(${rCol},${gCol},${bCol},${(0.2 + energy * 0.72).toFixed(2)})`;
+            ctx.lineWidth = 1.1 + energy * 0.75;
+          } else {
+            ctx.strokeStyle = 'rgba(24,24,27,0.17)';
+            ctx.lineWidth = 1;
+          }
+          ctx.beginPath();
+          ctx.moveTo(-half, 0); ctx.lineTo(half, 0);
+          ctx.moveTo(0, -half); ctx.lineTo(0, half);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
     function draw(t) {
-      const theme = WALLPAPER_THEMES[activeThemeKey] || WALLPAPER_THEMES.obsidian;
+      const theme = WALLPAPER_THEMES[activeThemeKey] || WALLPAPER_THEMES.braun;
+      if (theme.mode === 'grid') { drawGrid(t); return; }
       const dx = pointer.tx - pointer.x, dy = pointer.ty - pointer.y;
       pointer.vx = pointer.vx * 0.78 + dx * 0.09;
       pointer.vy = pointer.vy * 0.78 + dy * 0.09;
