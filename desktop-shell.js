@@ -588,38 +588,46 @@
           <h2>Tercera Juventud</h2>
           <div class="modal-meta"><span>PROGRAMA — BLUEHOOK</span><span>LOCAL — LAS PALMAS DE GRAN CANARIA</span><span>ANO — 2026</span><span>ENTREGAS — BRANDING · KVS · OOH · POSTS</span></div>
           <div class="case-copy">
-            <p><strong>Criado no Bluehook.</strong> Em que momento ter 18 anos começou a parecer ter 81? De um lado, jovens presos em planos de sofá e 31h por semana no celular; do outro, idosos em Las Palmas cheios de energia e vontade de viver. O insight virou campanha: <em>la juventud es contagiosa</em> — basta trocar 1 hora da sua semana por um encontro real.</p>
+            <p><strong>Projeto desenvolvido no Bluehook para Las Palmas de Gran Canaria.</strong> <em>"¿En qué momento tener 18 se siente como tener 81?"</em> — De um lado, jovens presos no sofá entre bateria social zerada e 31 horas semanais de tela. Do outro, idosos cheios de vontade de viver o mundo, mas sem conexão. A pergunta que originou tudo foi simples: <strong>"¿Qué pasaría si los juntáramos?"</strong></p>
+            <p><strong>Insight:</strong> A juventude não é uma faixa etária — é uma forma de vivê-la. Não é assistencialismo, <strong>é intercâmbio</strong>: você dá 1 hora da sua semana; Carmen (84 anos) te ensina a pintar enquanto aprende a fazer stories.</p>
           </div>
           <div class="case-hero"><img src="/assets/tercera-juventud/kv-contagiosa.webp" alt="KV Principal — La juventud es contagiosa"></div>
-          <h3 class="case-label">01 / A HISTÓRIA &amp; O INSIGHT</h3>
+          <h3 class="case-label">01 / O PROBLEMA, ORIGEM &amp; STRATEGIC SPARK</h3>
+          <div class="case-copy"><p><em>"La juventud es una forma de vivirla."</em> Ao cruzar o tempo perdido no algoritmo com histórias reais que não existem no Google, o projeto transforma 1 hora livre em encontro intergeracional.</p></div>
           <div class="case-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
-            <figure style="margin:0"><img src="/assets/tercera-juventud/cover-bench.webp" alt="Contraste no banco da orla"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">O contraste que deu origem à ideia na orla de Las Palmas.</figcaption></figure>
-            <figure style="margin:0"><img src="/assets/tercera-juventud/screentime-carmen.webp" alt="31h no celular vs 1h com Carmen"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">Formato tempo de tela: "Tú das 1 hora. Ella, 84 años."</figcaption></figure>
+            <figure style="margin:0"><img src="/assets/tercera-juventud/cover-bench.webp" alt="Contraste no banco da orla"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">A ponte entre duas gerações na orla de Las Palmas.</figcaption></figure>
+            <figure style="margin:0"><img src="/assets/tercera-juventud/screentime-carmen.webp" alt="31h no celular vs 1h com Carmen"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">Screen Time Ads: "31h mirando el móvil · Tú das 1 hora. Ella, 84 años."</figcaption></figure>
           </div>
           <h3 class="case-label">02 / BRANDING &amp; IDENTIDADE VISUAL</h3>
-          <div class="case-copy"><p>Sistema visual solar com azul cobalto (#2658D3), amarelo (#FCD404), laranja (#FD8124) e verde (#1C987D), aplicado em boné, ecobag e camisetas oficiais.</p></div>
+          <div class="case-copy"><p><em>"Una nueva identidad para conectar dos generaciones."</em> Rebranding com símbolo de duas pessoas unidas em um círculo aberto, tipografia Barlow Condensed Bold + Open Sans + Kalam, e paleta solar/oceânica (#2658D3, #FCD404, #FD8124, #1C987D) aplicada em boné, ecobag e camisetas.</p></div>
           <div class="case-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
             <figure style="margin:0"><img src="/assets/tercera-juventud/bento-bag.webp" alt="Boné e ecobag Tercera Juventud"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">Boné e ecobag — "Para jóvenes entre 18 y 81 años".</figcaption></figure>
-            <figure style="margin:0"><img src="/assets/tercera-juventud/bento-camiseta.webp" alt="Camisetas Tercera Juventud"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">Vestuário com grafismo de ondas concêntricas.</figcaption></figure>
+            <figure style="margin:0"><img src="/assets/tercera-juventud/bento-camiseta.webp" alt="Camisetas Tercera Juventud"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">Vestuário oficial com grafismo de ondas concêntricas.</figcaption></figure>
           </div>
           <h3 class="case-label">03 / KEY VISUALS &amp; MÍDIA EXTERIOR (OOH)</h3>
+          <div class="case-copy"><p><em>"La juventud se contagia."</em> Três KVs que mostram a troca real em cenas cotidianas — da orla ao skate — desdobrados em abrigos de ônibus e pontos urbanos.</p></div>
           <div class="case-grid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
             <img src="/assets/tercera-juventud/kv-contagiosa.webp" alt="KV 01 — La juventud es contagiosa">
             <img src="/assets/tercera-juventud/kv-sentirse-joven.webp" alt="KV 02 — Ser joven es sentirse joven">
             <img src="/assets/tercera-juventud/kv-sigue-ahi.webp" alt="KV 03 — Tu juventud sigue ahí">
           </div>
           <div class="case-hero"><img src="/assets/tercera-juventud/ooh-marquesina.webp" alt="OOH Abrigo de ônibus — Entre 18 y 95 años"></div>
-          <h3 class="case-label">04 / ATIVAÇÃO DE RUA &amp; POSTS</h3>
+          <h3 class="case-label">04 / ATIVAÇÃO NO BAIRRO &amp; ECOSSISTEMA INSTAGRAM</h3>
+          <div class="case-copy"><p><em>"¿Y para hablar con los mayores?"</em> A campanha transforma a clássica recomendação médica de sair e socializar em ação de rua: lambe-lambes pelo bairro e displays de balcão em padarias e farmácias. No Instagram, o ecossistema de posts convida os jovens a trocar o feed por encontros reais.</p></div>
           <div class="case-grid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
             <figure style="margin:0"><img src="/assets/tercera-juventud/rua-carmen.webp" alt="Lambe-lambe ¿Has visto a Carmen?"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">Lambe-lambe de rua — "¿Has visto a Carmen?"</figcaption></figure>
             <figure style="margin:0"><img src="/assets/tercera-juventud/rua-padaria.webp" alt="Display de padaria"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">PDV de bairro em padaria.</figcaption></figure>
-            <figure style="margin:0"><img src="/assets/tercera-juventud/wpp-antonio.webp" alt="Mensagem no WhatsApp"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">WhatsApp — "¡Buenos días, Antonio!"</figcaption></figure>
+            <figure style="margin:0"><img src="/assets/tercera-juventud/rua-farmacia.webp" alt="Display de farmácia"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">PDV de bairro em farmácia.</figcaption></figure>
           </div>
           <div class="case-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px">
             <img src="/assets/tercera-juventud/post-01.webp" alt="Post 01 — Manifesto">
             <img src="/assets/tercera-juventud/post-03.webp" alt="Post 03 — Convite 1h/semana">
             <img src="/assets/tercera-juventud/post-06.webp" alt="Post 06 — Las Palmas">
             <img src="/assets/tercera-juventud/post-09.webp" alt="Post 09 — Carrossel Identidade">
+            <img src="/assets/tercera-juventud/post-05.webp" alt="Post 05 — Las Palmas comparte">
+            <img src="/assets/tercera-juventud/post-07.webp" alt="Post 07 — 18 a 95 anos">
+            <img src="/assets/tercera-juventud/post-11.webp" alt="Post 11 — Última hora">
+            <img src="/assets/tercera-juventud/post-13.webp" alt="Post 13 — Aquí todos somos jóvenes">
           </div>
         `;
         modal.classList.add('open');
