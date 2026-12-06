@@ -113,7 +113,7 @@ body.desktop-theme{margin:0!important;min-height:100dvh;color-scheme:light;backg
 .desktop-theme .standalone-kv{display:block;width:100%;border-radius:20px;margin:24px 0}
 .desktop-theme .case-hero img,.desktop-theme .case-grid img,.desktop-theme .compare-item img,.desktop-theme .compare-item video{width:100%;border:0;border-radius:12px;aspect-ratio:auto;object-fit:contain;background:#f6f8fb}
 .desktop-theme .vp-piece,.desktop-theme .keune-piece{border-color:#e0e5ed;background:#f8faff;border-radius:12px;overflow:hidden}
-.desktop-theme .vp-piece img,.desktop-theme .keune-piece img{object-fit:contain;height:auto}
+.desktop-theme .vp-piece img,.desktop-theme .keune-piece img{object-fit:contain;height:auto;background:transparent;border:0}
 .desktop-theme .keune-case{width:100%;max-width:none;margin:0}.desktop-theme .keune-piece-label{color:var(--desktop-muted);background:#f6f8fb;border-color:#e0e5ed;font-size:11px;line-height:1.45;padding:7px 10px;margin:0;overflow:visible;white-space:normal}
 .desktop-theme .ze-section{color:var(--desktop-ink)}.desktop-theme .ze-head h3{font:600 clamp(30px,4vw,52px)/1.1 var(--desktop-font);letter-spacing:-1px;color:var(--desktop-ink)}
 .desktop-theme .ze-result,.desktop-theme .stats{background:#e7f1ff;border:0;border-radius:16px;padding:24px;color:var(--desktop-ink)}.desktop-theme .ze-result p,.desktop-theme .ze-stats strong,.desktop-theme .ze-stats span{color:var(--desktop-ink)}

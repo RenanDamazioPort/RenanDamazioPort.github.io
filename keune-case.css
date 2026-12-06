@@ -1,6 +1,6 @@
 /* Keune case — presentation frames using the full modal width, like Verão Premiado. */
 .keune-intro{max-width:820px;margin:40px 0 44px}
-.keune-intro p{max-width:760px;font-size:clamp(18px,1.45vw,24px);line-height:1.4;color:#d7d5cd}
+.keune-intro p{max-width:760px;font-size:clamp(18px,1.45vw,24px);line-height:1.4;color:#4a5160}
 
 .keune-case{margin:18px auto 0;max-width:100%}
 .keune-piece{margin:0;min-width:0}
@@ -13,9 +13,9 @@
   height:360px;
   object-fit:contain;
   object-position:center;
-  padding:18px;
-  border:1px solid #272724;
-  background:#111;
+  padding:14px;
+  border:0;
+  background:transparent;
 }
 
 .keune-kv{max-width:100%;margin:0 auto 28px}
@@ -28,7 +28,7 @@
 .keune-mosaic .keune-piece img{height:290px;padding:14px}
 
 .keune-wide{max-width:100%;margin:30px auto 0}
-.keune-wide .keune-piece-label{border-top:1px solid #272724;padding-top:12px}
+.keune-wide .keune-piece-label{border-top:1px solid #e0e5ed;padding-top:12px}
 .keune-wide img{height:430px;padding:18px}
 
 /* Scale desktop artwork frames with the available case width. */
