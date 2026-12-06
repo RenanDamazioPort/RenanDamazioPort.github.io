@@ -423,7 +423,7 @@
     $('.project-desc', winter).textContent = 'A reformulação não parou no verão: também redesenhei o Inverno Premiado.';
     const fortnite = $('[data-id="fortnite"]', projects);
     $('.visual img', fortnite).src = A + 'kv-principal-horizontal.png';
-    const ordered = [$('.project[href="/nubank/"]', projects), summer, $('[data-id="keune"]', projects), $('.project[href="/vans-rpg/"]', projects), winter, fortnite];
+    const ordered = [$('.project[href="/nubank/"]', projects), summer, $('[data-id="keune"]', projects), $('.project[href="/vans-rpg/"]', projects), winter, fortnite, $('.project[href="/tercera-juventud/"]', projects)].filter(Boolean);
     ordered.forEach(p => { $('.visual img', p).loading = 'eager'; projects.append(p); });
     $$('.project-title', projects).forEach(t => t.insertAdjacentHTML('beforeend','<span class="file-extension">.jpg</span>'));
     const explorer = document.createElement('section'); explorer.id = 'desktop-explorer'; explorer.className = 'desktop-explorer'; explorer.hidden = true;
