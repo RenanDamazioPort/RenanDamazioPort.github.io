@@ -7,6 +7,20 @@
   document.body.classList.add('desktop-theme', home ? 'desktop-home' : 'desktop-detail');
   const wallpaper=document.createElement('div');wallpaper.className='desktop-wallpaper';wallpaper.setAttribute('aria-hidden','true');wallpaper.innerHTML='<canvas class="desktop-wallpaper-canvas"></canvas><div class="apple-vignette"></div><svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs><filter id="apple-liquid-glass" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise"/><feGaussianBlur in="noise" stdDeviation="2.2" result="softNoise"/><feDisplacementMap in="SourceGraphic" in2="softNoise" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>';document.body.prepend(wallpaper);
   const WALLPAPER_THEMES = {
+    ice: {
+      label: 'Gelo Moderno',
+      swatch: 'linear-gradient(135deg,#f8fafc 45%,#dbe6f2 100%)',
+      dark: false,
+      bg: ['#f3f6fa', '#ebf0f6', '#f7f9fc'],
+      orb: ['rgba(255,255,255,0.92)', 'rgba(186,206,230,0.28)'],
+      ripple: '148,163,184',
+      blobs: [
+        { bx: 0.18, by: 0.18, r: 0.56, c1: 'rgba(219,232,248,0.78)', c2: 'rgba(241,245,249,0.28)', sx: 0.00028, sy: 0.00020, px: 0.3, py: 1.1, pull: 0.16 },
+        { bx: 0.82, by: 0.22, r: 0.52, c1: 'rgba(203,218,236,0.68)', c2: 'rgba(226,232,240,0.24)', sx: 0.00024, sy: 0.00030, px: 2.0, py: 0.5, pull: 0.14 },
+        { bx: 0.48, by: 0.84, r: 0.58, c1: 'rgba(255,255,255,0.88)', c2: 'rgba(226,236,248,0.30)', sx: 0.00020, sy: 0.00026, px: 3.7, py: 2.3, pull: 0.15 },
+        { bx: 0.74, by: 0.76, r: 0.46, c1: 'rgba(196,214,234,0.52)', c2: 'rgba(241,245,249,0.20)', sx: 0.00032, sy: 0.00018, px: 1.4, py: 3.4, pull: 0.13 }
+      ]
+    },
     clouds: {
       label: 'Nuvens Halftone',
       swatch: 'radial-gradient(circle at 35% 35%,#ffffff 38%,#1469cc 42%)',
@@ -90,16 +104,16 @@
       ]
     }
   };
-  let activeThemeKey = 'clouds';
+  let activeThemeKey = 'ice';
   try {
-    const savedTheme = localStorage.getItem('renan-wallpaper-theme');
+    const savedTheme = localStorage.getItem('renan-wallpaper-theme-v2');
     if (savedTheme && WALLPAPER_THEMES[savedTheme]) activeThemeKey = savedTheme;
   } catch {}
   function applyWallpaperTheme(key) {
     if (!WALLPAPER_THEMES[key]) return;
     activeThemeKey = key;
     document.body.classList.toggle('desktop-wallpaper-dark', !!WALLPAPER_THEMES[key].dark);
-    try { localStorage.setItem('renan-wallpaper-theme', key); } catch {}
+    try { localStorage.setItem('renan-wallpaper-theme-v2', key); } catch {}
     $$('.wp-swatch').forEach(btn => {
       const on = btn.dataset.wpTheme === key;
       btn.classList.toggle('is-active', on);
