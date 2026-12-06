@@ -629,9 +629,9 @@
           <h3 class="case-label">04 / ATIVAÇÃO NO BAIRRO &amp; ECOSSISTEMA INSTAGRAM</h3>
           <div class="case-copy"><p><em>"¿Y para hablar con los mayores?"</em> A campanha transforma a clássica recomendação médica de sair e socializar em ação de rua: lambe-lambes pelo bairro e displays de balcão em padarias e farmácias. No Instagram, o ecossistema de posts convida os jovens a trocar o feed por encontros reais.</p></div>
           <div class="case-grid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
-            <figure style="margin:0"><img src="/assets/tercera-juventud/rua-carmen.webp" alt="Lambe-lambe ¿Has visto a Carmen?"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">Lambe-lambe de rua — "¿Has visto a Carmen?"</figcaption></figure>
-            <figure style="margin:0"><img src="/assets/tercera-juventud/rua-padaria.webp" alt="Display de padaria"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">PDV de bairro em padaria.</figcaption></figure>
-            <figure style="margin:0"><img src="/assets/tercera-juventud/rua-farmacia.webp" alt="Display de farmácia"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">PDV de bairro em farmácia.</figcaption></figure>
+            <figure style="margin:0"><img src="/assets/tercera-juventud/rua-carmen.webp" alt="Lambe-lambe ¿Has visto a Carmen?" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">Lambe-lambe de rua — "¿Has visto a Carmen?"</figcaption></figure>
+            <figure style="margin:0"><img src="/assets/tercera-juventud/rua-padaria.webp" alt="Display de padaria" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">PDV de bairro em padaria.</figcaption></figure>
+            <figure style="margin:0"><img src="/assets/tercera-juventud/rua-farmacia.webp" alt="Display de farmácia" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">PDV de bairro em farmácia.</figcaption></figure>
           </div>
           <div class="case-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px">
             <img src="/assets/tercera-juventud/post-01.webp" alt="Post 01 — Manifesto">
