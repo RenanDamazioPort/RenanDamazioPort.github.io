@@ -237,12 +237,6 @@
       const ox = (w - (cols - 1) * step) * 0.5;
       const oy = (h - (rows - 1) * step) * 0.5;
       const drift = t * 0.00014;
-      const px = pointer.x * w, py = pointer.y * h;
-      const pRadius = 150;
-
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        if ((t - ripples[i].start) / 1200 >= 1) ripples.splice(i, 1);
-      }
 
       for (let r = 0; r < rows; r++) {
         const y = oy + r * step;
@@ -251,20 +245,7 @@
           const x = ox + c * step;
           const nx = x * 0.0034 + drift;
           // Shape cloud bands with diagonal flow
-          let v = fbm(nx, ny + nx * 0.18);
-          // Interactive wind parting near cursor
-          const dist = Math.hypot(x - px, y - py);
-          if (dist < pRadius) {
-            const k = 1 - dist / pRadius;
-            v -= k * k * 0.18;
-          }
-          // Click ripple puff
-          for (const rp of ripples) {
-            const age = (t - rp.start) / 1200;
-            const rr = age * Math.max(w, h) * 0.45;
-            const d = Math.abs(Math.hypot(x - rp.x, y - rp.y) - rr);
-            if (d < 42) v += (1 - d / 42) * (1 - age) * 0.22;
-          }
+          const v = fbm(nx, ny + nx * 0.18);
           const density = (v - 0.44) / 0.34;
           if (density <= 0.03) continue;
           const clamped = Math.min(1, density);
@@ -302,10 +283,8 @@
       for (const b of theme.blobs) {
         const ox = Math.sin(t * b.sx + b.px) * 0.09;
         const oy = Math.cos(t * b.sy + b.py) * 0.09;
-        const pullX = (pointer.x - 0.5) * b.pull;
-        const pullY = (pointer.y - 0.5) * b.pull;
-        const cx = (b.bx + ox + pullX) * w;
-        const cy = (b.by + oy + pullY) * h;
+        const cx = (b.bx + ox) * w;
+        const cy = (b.by + oy) * h;
         const rad = b.r * dim;
         const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
         g.addColorStop(0, b.c1);
@@ -314,34 +293,6 @@
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      const speed = Math.min(1.6, Math.hypot(pointer.vx, pointer.vy) * 18);
-      const px = pointer.x * w, py = pointer.y * h;
-      const orbR = dim * (0.24 + speed * 0.05);
-      const orb = ctx.createRadialGradient(px, py, 0, px, py, orbR);
-      orb.addColorStop(0, theme.orb[0]);
-      orb.addColorStop(0.42, theme.orb[1]);
-      orb.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = orb;
-      ctx.beginPath();
-      ctx.arc(px, py, orbR, 0, Math.PI * 2);
-      ctx.fill();
-
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i];
-        const age = (t - rp.start) / 1100;
-        if (age >= 1) { ripples.splice(i, 1); continue; }
-        const rr = dim * (0.04 + age * 0.34);
-        const alpha = (1 - age) * 0.34;
-        const rg = ctx.createRadialGradient(rp.x, rp.y, rr * 0.35, rp.x, rp.y, rr);
-        rg.addColorStop(0, 'rgba(0,0,0,0)');
-        rg.addColorStop(0.65, `rgba(${theme.ripple},${alpha.toFixed(3)})`);
-        rg.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = rg;
-        ctx.beginPath();
-        ctx.arc(rp.x, rp.y, rr, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -581,6 +532,7 @@
       explorer.hidden = false; stage.hidden = true;
       panels.forEach(p => p.hidden = p.dataset.desktopPanel !== view);
       explorer.classList.toggle('notes-window',view==='notes');
+      explorer.classList.toggle('about-glass',view==='about'||view==='notes');
       explorer.classList.toggle('photos-window',view==='photos');
       if(view==='notes')$('#notes-about').append($('#about-full'));
       else if(view==='about')$('[data-desktop-panel="about"]').append($('#about-full'));
