@@ -423,7 +423,7 @@
     $('.project-desc', winter).textContent = 'A reformulação não parou no verão: também redesenhei o Inverno Premiado.';
     const fortnite = $('[data-id="fortnite"]', projects);
     $('.visual img', fortnite).src = A + 'kv-principal-horizontal.png';
-    const ordered = [$('.project[href="/nubank/"]', projects), summer, $('[data-id="keune"]', projects), $('.project[href="/vans-rpg/"]', projects), winter, fortnite, $('.project[href="/tercera-juventud/"]', projects)].filter(Boolean);
+    const ordered = [$('.project[href="/nubank/"]', projects), summer, $('[data-id="keune"]', projects), $('.project[href="/vans-rpg/"]', projects), winter, fortnite, $('[data-id="tercera-juventud"]', projects)].filter(Boolean);
     ordered.forEach(p => { $('.visual img', p).loading = 'eager'; projects.append(p); });
     $$('.project-title', projects).forEach(t => t.insertAdjacentHTML('beforeend','<span class="file-extension">.jpg</span>'));
     const explorer = document.createElement('section'); explorer.id = 'desktop-explorer'; explorer.className = 'desktop-explorer'; explorer.hidden = true;
@@ -580,6 +580,51 @@
       $('#modalContent').innerHTML = `<h2>${$('.project-title',fortnite).textContent.replace('.jpg','')}</h2><div class="modal-meta">FORTNITE / CONCEITO AUTORAL · 2026</div><p class="case-description"></p><img class="standalone-kv" src="${A}kv-principal-horizontal.png" alt="Adote um nível avançado — KV principal"><p>Projeto em construção.</p>`;
       $('.case-description',modal).textContent=$('.project-desc',fortnite).textContent; modal.classList.add('open');
     });
+    const tjBtn = $('[data-id="tercera-juventud"]', projects);
+    if (tjBtn) {
+      tjBtn.addEventListener('click', () => {
+        $('#modalNum').textContent = 'PROJETO · BLUEHOOK';
+        $('#modalContent').innerHTML = `
+          <h2>Tercera Juventud</h2>
+          <div class="modal-meta"><span>PROGRAMA — BLUEHOOK</span><span>LOCAL — LAS PALMAS DE GRAN CANARIA</span><span>ANO — 2026</span><span>ENTREGAS — BRANDING · KVS · OOH · POSTS</span></div>
+          <div class="case-copy">
+            <p><strong>Criado no Bluehook.</strong> Em que momento ter 18 anos começou a parecer ter 81? De um lado, jovens presos em planos de sofá e 31h por semana no celular; do outro, idosos em Las Palmas cheios de energia e vontade de viver. O insight virou campanha: <em>la juventud es contagiosa</em> — basta trocar 1 hora da sua semana por um encontro real.</p>
+          </div>
+          <div class="case-hero"><img src="/assets/tercera-juventud/kv-contagiosa.webp" alt="KV Principal — La juventud es contagiosa"></div>
+          <h3 class="case-label">01 / A HISTÓRIA &amp; O INSIGHT</h3>
+          <div class="case-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+            <figure style="margin:0"><img src="/assets/tercera-juventud/cover-bench.webp" alt="Contraste no banco da orla"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">O contraste que deu origem à ideia na orla de Las Palmas.</figcaption></figure>
+            <figure style="margin:0"><img src="/assets/tercera-juventud/screentime-carmen.webp" alt="31h no celular vs 1h com Carmen"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">Formato tempo de tela: "Tú das 1 hora. Ella, 84 años."</figcaption></figure>
+          </div>
+          <h3 class="case-label">02 / BRANDING &amp; IDENTIDADE VISUAL</h3>
+          <div class="case-copy"><p>Sistema visual solar com azul cobalto (#2658D3), amarelo (#FCD404), laranja (#FD8124) e verde (#1C987D), aplicado em boné, ecobag e camisetas oficiais.</p></div>
+          <div class="case-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+            <figure style="margin:0"><img src="/assets/tercera-juventud/bento-bag.webp" alt="Boné e ecobag Tercera Juventud"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">Boné e ecobag — "Para jóvenes entre 18 y 81 años".</figcaption></figure>
+            <figure style="margin:0"><img src="/assets/tercera-juventud/bento-camiseta.webp" alt="Camisetas Tercera Juventud"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">Vestuário com grafismo de ondas concêntricas.</figcaption></figure>
+          </div>
+          <h3 class="case-label">03 / KEY VISUALS &amp; MÍDIA EXTERIOR (OOH)</h3>
+          <div class="case-grid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+            <img src="/assets/tercera-juventud/kv-contagiosa.webp" alt="KV 01 — La juventud es contagiosa">
+            <img src="/assets/tercera-juventud/kv-sentirse-joven.webp" alt="KV 02 — Ser joven es sentirse joven">
+            <img src="/assets/tercera-juventud/kv-sigue-ahi.webp" alt="KV 03 — Tu juventud sigue ahí">
+          </div>
+          <div class="case-hero"><img src="/assets/tercera-juventud/ooh-marquesina.webp" alt="OOH Abrigo de ônibus — Entre 18 y 95 años"></div>
+          <h3 class="case-label">04 / ATIVAÇÃO DE RUA &amp; POSTS</h3>
+          <div class="case-grid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+            <figure style="margin:0"><img src="/assets/tercera-juventud/rua-carmen.webp" alt="Lambe-lambe ¿Has visto a Carmen?"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">Lambe-lambe de rua — "¿Has visto a Carmen?"</figcaption></figure>
+            <figure style="margin:0"><img src="/assets/tercera-juventud/rua-padaria.webp" alt="Display de padaria"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">PDV de bairro em padaria.</figcaption></figure>
+            <figure style="margin:0"><img src="/assets/tercera-juventud/wpp-antonio.webp" alt="Mensagem no WhatsApp"><figcaption style="margin-top:8px;font-size:12px;color:#5d6471">WhatsApp — "¡Buenos días, Antonio!"</figcaption></figure>
+          </div>
+          <div class="case-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px">
+            <img src="/assets/tercera-juventud/post-01.webp" alt="Post 01 — Manifesto">
+            <img src="/assets/tercera-juventud/post-03.webp" alt="Post 03 — Convite 1h/semana">
+            <img src="/assets/tercera-juventud/post-06.webp" alt="Post 06 — Las Palmas">
+            <img src="/assets/tercera-juventud/post-09.webp" alt="Post 09 — Carrossel Identidade">
+          </div>
+        `;
+        modal.classList.add('open');
+      });
+    }
     window.addEventListener('hashchange',()=>{ const hash=location.hash; if(hash==='#work')show('projects',false); else if(hash==='#contact'||hash==='#contato')show('contact',false); });
     const initial = location.hash.slice(1); if(initial==='faco')history.replaceState(null,'','#notes'); if(initial)show(({work:'projects',contact:'contact',contato:'contact',faco:'notes',notes:'notes',about:'about',photos:'photos'})[initial]||'projects',false);
     if(initial==='games')window.addEventListener('load',()=>document.dispatchEvent(new CustomEvent('portfolio:open-game')),{once:true});
