@@ -5,7 +5,7 @@
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const home = !!$('#work');
   document.body.classList.add('desktop-theme', home ? 'desktop-home' : 'desktop-detail');
-  const wallpaper=document.createElement('div');wallpaper.className='desktop-wallpaper';wallpaper.setAttribute('aria-hidden','true');wallpaper.innerHTML='<canvas class="desktop-wallpaper-canvas"></canvas><div class="apple-vignette"></div>';document.body.prepend(wallpaper);
+  const wallpaper=document.createElement('div');wallpaper.className='desktop-wallpaper';wallpaper.setAttribute('aria-hidden','true');wallpaper.innerHTML='<canvas class="desktop-wallpaper-canvas"></canvas><div class="apple-vignette"></div><svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs><filter id="apple-liquid-glass" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise"/><feGaussianBlur in="noise" stdDeviation="2.2" result="softNoise"/><feDisplacementMap in="SourceGraphic" in2="softNoise" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>';document.body.prepend(wallpaper);
   const WALLPAPER_THEMES = {
     braun: {
       label: 'Grid Braun',

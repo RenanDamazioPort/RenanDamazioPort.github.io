@@ -221,7 +221,7 @@ body.desktop-theme{--desktop-wallpaper:#f2f5fb;isolation:isolate}
 .desktop-wallpaper{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#eef4ff}
 .desktop-wallpaper-canvas{display:block;width:100%;height:100%}
 .apple-vignette{position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 70%)}
-.desktop-menu{background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.06);box-shadow:0 4px 20px #0000000d}
+.desktop-menu{background:linear-gradient(135deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.08) 55%,rgba(255,255,255,.18) 100%);backdrop-filter:blur(10px) saturate(175%) brightness(1.04);-webkit-backdrop-filter:blur(10px) saturate(175%) brightness(1.04);border:1px solid rgba(255,255,255,.62);box-shadow:0 10px 30px rgba(15,23,42,.10),inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.3),inset 2px 0 6px rgba(110,205,255,.18),inset -2px 0 6px rgba(255,165,220,.16)}
 .desktop-stage{position:fixed;inset:76px 0 112px;isolation:isolate;transition:opacity .18s ease}
 body.has-modal-open .desktop-stage .desktop-hint{opacity:0}
 .desktop-intro{position:absolute;top:2%;left:5%;color:var(--desktop-ink);max-width:380px;pointer-events:none}
@@ -249,7 +249,7 @@ body.has-modal-open .desktop-stage .desktop-hint{opacity:0}
 .desktop-stage .portfolio-launcher:hover,.desktop-folder:hover{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.14)}
 .desktop-hint{position:absolute;bottom:1%;left:5%;font:500 11px var(--desktop-font);color:var(--desktop-muted)}
 .desktop-explorer,.detail-window{box-shadow:0 24px 80px #00000024;border:1px solid rgba(0,0,0,.12)}
-.tools-dock{background:linear-gradient(180deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.14) 100%);backdrop-filter:blur(28px) saturate(190%) brightness(1.05);-webkit-backdrop-filter:blur(28px) saturate(190%) brightness(1.05);border:1px solid rgba(255,255,255,.58);box-shadow:0 12px 38px rgba(18,24,48,.14),inset 0 1px 0 rgba(255,255,255,.78),inset 0 -1px 0 rgba(255,255,255,.22)}
+.tools-dock{background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.05) 50%,rgba(255,255,255,.16) 100%);backdrop-filter:url(#apple-liquid-glass) blur(7px) saturate(185%) brightness(1.05);-webkit-backdrop-filter:blur(10px) saturate(185%) brightness(1.05);border:1px solid rgba(255,255,255,.64);box-shadow:0 16px 42px rgba(15,23,42,.16),inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 -1.5px 0 rgba(255,255,255,.35),inset 3px 0 8px rgba(110,205,255,.24),inset -3px 0 8px rgba(255,165,220,.22)}
 .desktop-theme .login-enter{color:#111111!important;font-weight:700!important}
 /* Top-bar wallpaper theme swatches & dark-mesh contrast mode */
 .wp-picker{margin-left:auto;display:flex;align-items:center;gap:6px;padding:3px 7px;border-radius:999px;background:rgba(127,127,127,.12)}
@@ -257,14 +257,14 @@ body.has-modal-open .desktop-stage .desktop-hint{opacity:0}
 .desktop-menu .wp-swatch{width:14px;height:14px;min-width:14px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.82);background:var(--sw);box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .14s ease,box-shadow .14s ease}
 .wp-swatch:hover{transform:scale(1.18)}
 .wp-swatch.is-active{transform:scale(1.16);box-shadow:0 0 0 2px #225ea9}
-body.desktop-wallpaper-dark .desktop-menu{background:rgba(18,22,34,.58);border-color:rgba(255,255,255,.14);color:rgba(244,244,245,.75)}
+body.desktop-wallpaper-dark .desktop-menu{background:linear-gradient(135deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 52%,rgba(255,255,255,.10) 100%);border-color:rgba(255,255,255,.28);color:rgba(244,244,245,.82);box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.42),inset 2px 0 6px rgba(110,205,255,.18),inset -2px 0 6px rgba(255,165,220,.16)}
 body.desktop-wallpaper-dark .desktop-menu .menu-finder,body.desktop-wallpaper-dark .desktop-menu time{color:#fff}
 body.desktop-wallpaper-dark .desktop-menu button:not(.wp-swatch){color:rgba(244,244,245,.78)}
 body.desktop-wallpaper-dark .wp-picker{background:rgba(255,255,255,.1)}
 body.desktop-wallpaper-dark .desktop-file{color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.6)}
 body.desktop-wallpaper-dark .desktop-file:hover,body.desktop-wallpaper-dark .desktop-file:focus-visible{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28)}
 body.desktop-wallpaper-dark .desktop-hint{color:rgba(244,244,245,.66)}
-body.desktop-wallpaper-dark .tools-dock{background:linear-gradient(180deg,rgba(28,34,52,.52) 0%,rgba(14,17,28,.34) 100%);border-color:rgba(255,255,255,.24);box-shadow:0 14px 40px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.32)}
+body.desktop-wallpaper-dark .tools-dock{background:linear-gradient(135deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.03) 50%,rgba(255,255,255,.11) 100%);border-color:rgba(255,255,255,.34);box-shadow:0 18px 44px rgba(0,0,0,.42),inset 0 1.5px 0 rgba(255,255,255,.52),inset 0 -1px 0 rgba(255,255,255,.2),inset 3px 0 8px rgba(110,205,255,.24),inset -3px 0 8px rgba(255,165,220,.22)}
 @media(max-width:700px){.wp-picker{gap:4px;padding:2px 5px}.wp-swatch{width:11px;height:11px;min-width:11px}}
 @media(max-height:760px) and (min-width:701px){.desktop-stage{bottom:90px}.desktop-intro{top:0}.desktop-intro h1{font-size:32px}.desktop-file:nth-child(1){top:39%}.desktop-file:nth-child(5){top:67%}.desktop-file:nth-child(4){top:45%}.desktop-stage .portfolio-launcher,.desktop-folder{bottom:-3px}}
 @media(max-width:700px){
