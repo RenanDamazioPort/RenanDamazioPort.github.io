@@ -7,6 +7,12 @@
   document.body.classList.add('desktop-theme', home ? 'desktop-home' : 'desktop-detail');
   const wallpaper=document.createElement('div');wallpaper.className='desktop-wallpaper';wallpaper.setAttribute('aria-hidden','true');wallpaper.innerHTML='<canvas class="desktop-wallpaper-canvas"></canvas><div class="apple-vignette"></div><svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs><filter id="apple-liquid-glass" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise"/><feGaussianBlur in="noise" stdDeviation="2.2" result="softNoise"/><feDisplacementMap in="SourceGraphic" in2="softNoise" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>';document.body.prepend(wallpaper);
   const WALLPAPER_THEMES = {
+    clouds: {
+      label: 'Nuvens Halftone',
+      swatch: 'radial-gradient(circle at 35% 35%,#ffffff 38%,#1469cc 42%)',
+      dark: true,
+      mode: 'clouds'
+    },
     braun: {
       label: 'Grid Braun',
       swatch: 'linear-gradient(135deg,#f2f1ed 56%,#ea4c1d 56%)',
@@ -84,7 +90,7 @@
       ]
     }
   };
-  let activeThemeKey = 'braun';
+  let activeThemeKey = 'clouds';
   try {
     const savedTheme = localStorage.getItem('renan-wallpaper-theme');
     if (savedTheme && WALLPAPER_THEMES[savedTheme]) activeThemeKey = savedTheme;
@@ -195,8 +201,90 @@
         }
       }
     }
+    // Smooth 2D value noise + fBM for organic drifting halftone clouds
+    function hash2(ix, iy) {
+      const n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453123;
+      return n - Math.floor(n);
+    }
+    function noise2(x, y) {
+      const ix = Math.floor(x), iy = Math.floor(y);
+      const fx = x - ix, fy = y - iy;
+      const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+      const a = hash2(ix, iy), b = hash2(ix + 1, iy);
+      const c = hash2(ix, iy + 1), d = hash2(ix + 1, iy + 1);
+      return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+    }
+    function fbm(x, y) {
+      return noise2(x, y) * 0.56 + noise2(x * 2.07 + 11.3, y * 2.07 + 5.7) * 0.30 + noise2(x * 4.13 + 23.1, y * 4.13 + 17.9) * 0.14;
+    }
+    function drawClouds(t) {
+      const dx = pointer.tx - pointer.x, dy = pointer.ty - pointer.y;
+      pointer.vx = pointer.vx * 0.78 + dx * 0.08;
+      pointer.vy = pointer.vy * 0.78 + dy * 0.08;
+      pointer.x += pointer.vx; pointer.y += pointer.vy;
+
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, '#0a53b4');
+      sky.addColorStop(0.55, '#156fd1');
+      sky.addColorStop(1, '#2a8ae4');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      const step = 15;
+      const maxR = step * 0.46;
+      const cols = Math.ceil(w / step) + 1;
+      const rows = Math.ceil(h / step) + 1;
+      const ox = (w - (cols - 1) * step) * 0.5;
+      const oy = (h - (rows - 1) * step) * 0.5;
+      const drift = t * 0.00014;
+      const px = pointer.x * w, py = pointer.y * h;
+      const pRadius = 150;
+
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        if ((t - ripples[i].start) / 1200 >= 1) ripples.splice(i, 1);
+      }
+
+      for (let r = 0; r < rows; r++) {
+        const y = oy + r * step;
+        const ny = y * 0.0042;
+        for (let c = 0; c < cols; c++) {
+          const x = ox + c * step;
+          const nx = x * 0.0034 + drift;
+          // Shape cloud bands with diagonal flow
+          let v = fbm(nx, ny + nx * 0.18);
+          // Interactive wind parting near cursor
+          const dist = Math.hypot(x - px, y - py);
+          if (dist < pRadius) {
+            const k = 1 - dist / pRadius;
+            v -= k * k * 0.18;
+          }
+          // Click ripple puff
+          for (const rp of ripples) {
+            const age = (t - rp.start) / 1200;
+            const rr = age * Math.max(w, h) * 0.45;
+            const d = Math.abs(Math.hypot(x - rp.x, y - rp.y) - rr);
+            if (d < 42) v += (1 - d / 42) * (1 - age) * 0.22;
+          }
+          const density = (v - 0.44) / 0.34;
+          if (density <= 0.03) continue;
+          const clamped = Math.min(1, density);
+          const rad = clamped * maxR;
+          // Subtle cool shadow on lower/thinner edges, crisp white on cloud crests
+          const shade = fbm(nx + 0.08, ny - 0.12);
+          const light = Math.min(1, Math.max(0, clamped * 0.85 + (shade - 0.45) * 0.6));
+          const cr = Math.round(186 + (255 - 186) * light);
+          const cg = Math.round(212 + (255 - 212) * light);
+          const cb = Math.round(244 + (255 - 244) * light);
+          ctx.fillStyle = `rgba(${cr},${cg},${cb},${(0.32 + clamped * 0.68).toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(x, y, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
     function draw(t) {
-      const theme = WALLPAPER_THEMES[activeThemeKey] || WALLPAPER_THEMES.braun;
+      const theme = WALLPAPER_THEMES[activeThemeKey] || WALLPAPER_THEMES.clouds;
+      if (theme.mode === 'clouds') { drawClouds(t); return; }
       if (theme.mode === 'grid') { drawGrid(t); return; }
       const dx = pointer.tx - pointer.x, dy = pointer.ty - pointer.y;
       pointer.vx = pointer.vx * 0.78 + dx * 0.09;
