@@ -254,7 +254,7 @@ body.has-modal-open .desktop-stage .desktop-hint{opacity:0}
 /* Top-bar wallpaper theme swatches & dark-mesh contrast mode */
 .wp-picker{margin-left:auto;display:flex;align-items:center;gap:6px;padding:3px 7px;border-radius:999px;background:rgba(127,127,127,.12)}
 .wp-picker + time{margin-left:6px}
-.wp-swatch{width:13px;height:13px;min-width:13px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.78);background:var(--sw);box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .14s ease,box-shadow .14s ease}
+.desktop-menu .wp-swatch{width:14px;height:14px;min-width:14px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.82);background:var(--sw);box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .14s ease,box-shadow .14s ease}
 .wp-swatch:hover{transform:scale(1.18)}
 .wp-swatch.is-active{transform:scale(1.16);box-shadow:0 0 0 2px #225ea9}
 body.desktop-wallpaper-dark .desktop-menu{background:rgba(18,22,34,.58);border-color:rgba(255,255,255,.14);color:rgba(244,244,245,.75)}
