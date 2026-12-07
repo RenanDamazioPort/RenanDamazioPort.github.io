@@ -576,14 +576,41 @@
       modalTop.prepend(lights);
     }
     let winterRequested = false;
+    let stopWinterLock = null;
+    summer.addEventListener('click', () => { winterRequested=false; });
     winter.addEventListener('click', () => { winterRequested=true; });
+    function scrollToWinterStart() {
+      const inv = $('.vp-inverno', modal);
+      if (!inv) return;
+      const topBarH = ($('.modal-top', modal)?.offsetHeight || 60) + 12;
+      const invTop = inv.getBoundingClientRect().top - modal.getBoundingClientRect().top + modal.scrollTop - topBarH;
+      modal.scrollTo({ top: Math.max(0, invTop), behavior: 'instant' });
+    }
     new MutationObserver(() => {
       if(modal.classList.contains('open')) {
         document.body.classList.add('has-modal-open');
         if(!explorer.hidden) explorer.hidden = true;
         decorateMedia(modal); explorer.inert=true; stage.inert=true; modal.focus({preventScroll:true});
-        if(winterRequested){ winterRequested=false; requestAnimationFrame(()=>$('.vp-inverno',modal)?.scrollIntoView({block:'start'})); }
+        stopWinterLock?.(); stopWinterLock = null;
+        if(winterRequested){
+          winterRequested=false;
+          let locked = true;
+          const cancel = () => { locked = false; stopWinterLock?.(); stopWinterLock = null; };
+          const ro = new ResizeObserver(() => { if (locked) scrollToWinterStart(); });
+          ro.observe($('#modalContent'));
+          modal.addEventListener('wheel', cancel, { passive: true, once: true });
+          modal.addEventListener('touchstart', cancel, { passive: true, once: true });
+          modal.addEventListener('pointerdown', cancel, { passive: true, once: true });
+          const timer = setTimeout(cancel, 1600);
+          stopWinterLock = () => { locked = false; ro.disconnect(); clearTimeout(timer); };
+          requestAnimationFrame(() => { if (locked) scrollToWinterStart(); });
+        } else {
+          modal.scrollTop = 0;
+          requestAnimationFrame(() => { modal.scrollTop = 0; });
+        }
       } else {
+        stopWinterLock?.(); stopWinterLock = null;
+        modal.scrollTop = 0;
         document.body.classList.remove('has-modal-open');
         closeMedia(modal); $$('iframe',modal).forEach(f=>{ const s=f.src; f.src=s; }); explorer.inert=false; stage.inert=false; opener?.focus?.();
       }
