@@ -5,58 +5,54 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tercera Juventud — Bluehook · Renan Damazio</title>
 <meta name="description" content="Tercera Juventud: campanha, branding e desdobramentos criados no Bluehook para conectar gerações em Las Palmas de Gran Canaria.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=2">
-<link rel="stylesheet" href="/desktop-theme.css?v=23">
 <style>
-  .tj-case{display:grid;gap:36px}
-  .tj-hero-img{width:100%;border-radius:16px;display:block;box-shadow:0 12px 32px rgba(15,23,42,.12)}
-  .tj-lead{font:600 clamp(22px,2.4vw,30px)/1.3 var(--desktop-font);letter-spacing:-.02em;color:var(--desktop-ink);margin:0 0 14px}
-  .tj-copy{font:400 17px/1.6 var(--desktop-font);color:var(--desktop-muted);margin:0 0 14px;max-width:78ch}
-  .tj-badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
-  .tj-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:#eef3fc;border:1px solid #d5e2f7;color:#1d4ed8;font:600 11.5px var(--desktop-font)}
-  .tj-palette{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
-  .tj-swatch{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;background:#f8faff;border:1px solid #e0e6f0;font:500 12px "JetBrains Mono",monospace;color:var(--desktop-ink)}
-  .tj-swatch i{width:14px;height:14px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.1)}
-  .tj-sec{padding-top:26px;border-top:1px solid #e3e8f0}
-  .tj-sec-kicker{font:600 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#225ea9;margin:0 0 8px}
-  .tj-sec h2{font:700 clamp(22px,2.5vw,32px)/1.18 var(--desktop-font);letter-spacing:-.02em;margin:0 0 12px;color:var(--desktop-ink)}
-  .tj-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
-  .tj-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
-  .tj-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
-  .tj-fig{margin:0;background:#f7f9fc;border:1px solid #e1e6ef;border-radius:12px;overflow:hidden}
-  .tj-fig img{display:block;width:100%;height:auto;object-fit:cover}
-  .tj-fig figcaption{padding:9px 12px;font:500 12px/1.4 var(--desktop-font);color:var(--desktop-muted)}
-  .tj-footer-note{padding:18px 20px;border-radius:14px;background:#eef4ff;border:1px solid #d5e2f7;font:500 14px/1.55 var(--desktop-font);color:#1e293b}
-  @media(max-width:860px){.tj-grid-3,.tj-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:600px){.tj-grid-2,.tj-grid-3,.tj-grid-4{grid-template-columns:1fr}}
+:root{--bg:#090909;--fg:#f5f2e9;--muted:#8d8d87;--line:#272724;--sun:#FCD404;--pad:clamp(20px,4vw,64px);--mono:"Courier New",monospace;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans)}a{color:inherit;text-decoration:none}::selection{background:var(--sun);color:#000}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);background:rgba(9,9,9,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);font:10px var(--mono);letter-spacing:.08em}
+.top a{transition:opacity .2s}.top a:hover{opacity:.65}
+main{padding:70px var(--pad) 110px}
+.kicker{font:10px var(--mono);letter-spacing:.1em;color:var(--muted);margin:0 0 22px}
+.title{font-size:clamp(72px,11vw,170px);line-height:.8;letter-spacing:-.085em;margin:0 0 42px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-block:1px solid rgba(252,212,4,.45);padding:15px 0;font:11px var(--mono);font-weight:700;letter-spacing:.08em;overflow:hidden}
+.meta span{color:var(--sun);opacity:0;transform:translateX(-90px);text-shadow:0 0 5px rgba(252,212,4,.55),0 0 18px rgba(253,129,36,.35);animation:slide 1.65s cubic-bezier(.18,.78,.18,1) forwards}
+.meta span:nth-child(2){animation-delay:.22s}.meta span:nth-child(3){animation-delay:.44s}.meta span:nth-child(4){animation-delay:.66s}
+@keyframes slide{0%{opacity:0;transform:translateX(-90px);filter:blur(3px)}58%{opacity:1;transform:translateX(10px);filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+.hero{margin:36px 0 0}
+.tj-sec{margin-top:68px;border-top:1px solid var(--line);padding-top:12px}
+.tj-sec-kicker{margin:0 0 34px;font:10px var(--mono);letter-spacing:.1em;color:var(--muted)}
+.tj-sec h2{font-size:clamp(38px,5.4vw,84px);line-height:.9;letter-spacing:-.06em;margin:0 0 30px;max-width:16ch}
+.tj-lead{font-size:clamp(22px,2.6vw,38px);line-height:1.15;letter-spacing:-.03em;color:var(--sun);margin:0 0 26px}
+.tj-copy{font-size:clamp(20px,2.2vw,34px);line-height:1.22;letter-spacing:-.03em;color:#d7d5cd;margin:0 0 22px}
+.tj-copy strong{color:var(--fg)}
+.tj-grid-1,.tj-grid-2,.tj-grid-3,.tj-grid-4{display:grid;gap:18px;margin-top:18px}
+.tj-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.tj-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.tj-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tj-fig{margin:0}
+.tj-fig img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#111}
+.street .tj-fig img{aspect-ratio:4/3;object-fit:cover}
+.tj-fig figcaption{margin-top:10px;font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:10px 0 18px}
+.swatch{min-height:140px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;font:11px var(--mono);font-weight:700;letter-spacing:.08em}
+.swatch .hex{font-size:13px}
+.note{margin-top:80px;border-top:1px solid var(--line);padding-top:20px;font-size:clamp(18px,1.6vw,24px);line-height:1.4;color:#c9c7bf;max-width:60ch}
+.note strong{color:var(--fg)}
+.next{margin-top:40px;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;font:10px var(--mono);color:var(--muted)}
+.next a:hover{color:var(--sun)}
+@media(max-width:860px){.meta{grid-template-columns:1fr 1fr}.tj-grid-3,.tj-grid-4,.palette{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){main{padding-top:46px}.meta{grid-template-columns:1fr;gap:10px}.title{font-size:clamp(56px,17vw,110px)}.tj-copy{font-size:clamp(19px,5.6vw,27px)}.tj-grid-2,.tj-grid-3{grid-template-columns:1fr}.next{flex-direction:column;gap:12px}}
+@media(prefers-reduced-motion:reduce){.meta span{animation:none;opacity:1;transform:none}}
 </style>
+<link rel="stylesheet" href="/crt.css?v=2">
 </head>
 <body>
-<header><a href="/" class="brand"><strong>Renan Damazio</strong><small>DIRETOR DE ARTE</small></a></header>
-<main class="tj-case">
-  <div class="tj-header">
-    <p class="tj-sec-kicker">CASE · BLUEHOOK · LAS PALMAS DE GRAN CANARIA</p>
-    <h1 class="title" style="margin:0 0 14px">Tercera Juventud</h1>
-    <div class="meta">
-      <span>PROJETO — TERCERA JUVENTUD</span>
-      <span>PROGRAMA — BLUEHOOK</span>
-      <span>ANO — 2026</span>
-      <span>ENTREGAS — BRANDING · CAMPANHA · KVS · OOH · POSTS</span>
-    </div>
-    <div class="tj-badge-row">
-      <span class="tj-pill">Criado no Bluehook</span>
-      <span class="tj-pill">Direção de Arte &amp; Branding</span>
-      <span class="tj-pill">Campanha Intergeracional</span>
-    </div>
-  </div>
-
-  <figure class="tj-fig">
-    <img src="/assets/tercera-juventud/kv-contagiosa.webp" alt="Key Visual — La juventud es contagiosa">
-    <figcaption>KV principal da campanha — "La juventud es contagiosa."</figcaption>
-  </figure>
+<header class="top"><a href="/">← VOLTAR AO PORTFÓLIO</a><span>PROJETO / 06</span></header>
+<main>
+<p class="kicker">CASE · BLUEHOOK · LAS PALMAS DE GRAN CANARIA</p>
+<h1 class="title">Tercera Juventud</h1>
+<div class="meta"><span>CLIENTE — TERCERA JUVENTUD</span><span>PROGRAMA — BLUEHOOK</span><span>ANO — 2026</span><span>FUNÇÃO — DIREÇÃO DE ARTE · BRANDING</span></div>
+<figure class="tj-fig hero">
+  <img src="/assets/tercera-juventud/kv-contagiosa.webp" fetchpriority="high" decoding="async" alt="Key Visual — La juventud es contagiosa">
+  <figcaption>KV principal da campanha — "La juventud es contagiosa."</figcaption>
+</figure>
 
   <section class="tj-sec">
     <p class="tj-sec-kicker">01 / A HISTÓRIA &amp; O INSIGHT</p>
@@ -66,11 +62,11 @@
     <p class="tj-copy">O insight virou o coração da campanha: <strong>juventude não é idade, é forma de viver</strong> — e ela é contagiosa. Basta trocar 1 hora da sua semana por um encontro real.</p>
     <div class="tj-grid-2">
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/cover-bench.webp" alt="Jovem cansado no banco ao lado de idosa cheia de energia">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/cover-bench.webp" alt="Jovem cansado no banco ao lado de idosa cheia de energia">
         <figcaption>O contraste que deu origem à ideia na orla de Las Palmas.</figcaption>
       </figure>
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/screentime-carmen.webp" alt="31h por semana no celular vs 1h com Carmen, 84 anos">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/screentime-carmen.webp" alt="31h por semana no celular vs 1h com Carmen, 84 anos">
         <figcaption>Formato dentro do tempo de tela: "Tú das 1 hora. Ella, 84 años."</figcaption>
       </figure>
     </div>
@@ -80,19 +76,19 @@
     <p class="tj-sec-kicker">02 / BRANDING &amp; IDENTIDADE VISUAL</p>
     <h2>Uma marca solar para conectar gerações</h2>
     <p class="tj-copy">Construímos um sistema visual vivo e acolhedor: tipografia de alto impacto combinada com escrita manual calorosa, grafismos concêntricos de energia e uma paleta inspirada na luz das Ilhas Canárias.</p>
-    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0">
-      <div style="background:#2658D3;color:#fff;border-radius:12px;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;min-height:82px"><span style="font-size:11px;font-weight:700;letter-spacing:.04em;opacity:.88">AZUL ATLÂNTICO</span><span style="font-family:monospace;font-size:12px;font-weight:600">#2658D3</span></div>
-      <div style="background:#FCD404;color:#111827;border-radius:12px;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;min-height:82px"><span style="font-size:11px;font-weight:700;letter-spacing:.04em;opacity:.82">AMARELO SOL</span><span style="font-family:monospace;font-size:12px;font-weight:600">#FCD404</span></div>
-      <div style="background:#FD8124;color:#fff;border-radius:12px;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;min-height:82px"><span style="font-size:11px;font-weight:700;letter-spacing:.04em;opacity:.92">LARANJA CALIMA</span><span style="font-family:monospace;font-size:12px;font-weight:600">#FD8124</span></div>
-      <div style="background:#1C987D;color:#fff;border-radius:12px;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;min-height:82px"><span style="font-size:11px;font-weight:700;letter-spacing:.04em;opacity:.92">VERDE PINO</span><span style="font-family:monospace;font-size:12px;font-weight:600">#1C987D</span></div>
+    <div class="palette">
+      <div class="swatch" style="background:#2658D3;color:#fff"><span>AZUL ATLÂNTICO</span><span class="hex">#2658D3</span></div>
+      <div class="swatch" style="background:#FCD404;color:#111827"><span>AMARELO SOL</span><span class="hex">#FCD404</span></div>
+      <div class="swatch" style="background:#FD8124;color:#fff"><span>LARANJA CALIMA</span><span class="hex">#FD8124</span></div>
+      <div class="swatch" style="background:#1C987D;color:#fff"><span>VERDE PINO</span><span class="hex">#1C987D</span></div>
     </div>
     <div class="tj-grid-2">
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/bento-bag.webp" alt="Boné e ecobag Tercera Juventud — Para jóvenes entre 18 y 81 años">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/bento-bag.webp" alt="Boné e ecobag Tercera Juventud — Para jóvenes entre 18 y 81 años">
         <figcaption>Branding aplicado: boné e ecobag "Para jóvenes entre 18 y 81 años".</figcaption>
       </figure>
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/bento-camiseta.webp" alt="Camisetas oficiais Tercera Juventud">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/bento-camiseta.webp" alt="Camisetas oficiais Tercera Juventud">
         <figcaption>Identidade em vestuário com grafismo de ondas concêntricas.</figcaption>
       </figure>
     </div>
@@ -104,21 +100,21 @@
     <p class="tj-copy">Os KVs traduzem a troca real entre gerações em cenas cotidianas — do passeio na orla ao skate e ao surf — desdobrando-se para abrigos de ônibus e pontos urbanos da cidade.</p>
     <div class="tj-grid-3">
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/kv-contagiosa.webp" alt="KV — La juventud es contagiosa">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/kv-contagiosa.webp" alt="KV — La juventud es contagiosa">
         <figcaption>KV 01 · La juventud es contagiosa</figcaption>
       </figure>
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/kv-sentirse-joven.webp" alt="KV — Ser joven es sentirse joven">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/kv-sentirse-joven.webp" alt="KV — Ser joven es sentirse joven">
         <figcaption>KV 02 · Ser joven es sentirse joven</figcaption>
       </figure>
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/kv-sigue-ahi.webp" alt="KV — Tu juventud sigue ahí">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/kv-sigue-ahi.webp" alt="KV — Tu juventud sigue ahí">
         <figcaption>KV 03 · Tu juventud sigue ahí</figcaption>
       </figure>
     </div>
-    <div class="tj-grid-1" style="margin-top:16px">
+    <div class="tj-grid-1">
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/ooh-marquesina.webp" alt="OOH Abrigo de ônibus — Un lugar donde los jóvenes tienen entre 18 y 95 años">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/ooh-marquesina.webp" alt="OOH Abrigo de ônibus — Un lugar donde los jóvenes tienen entre 18 y 95 años">
         <figcaption>OOH — "Un lugar donde los jóvenes tienen entre 18 y 95 años."</figcaption>
       </figure>
     </div>
@@ -128,61 +124,59 @@
     <p class="tj-sec-kicker">04 / ATIVAÇÃO NO BAIRRO &amp; ECOSSISTEMA INSTAGRAM</p>
     <h2>Da padaria e farmácia do bairro ao feed do Instagram</h2>
     <p class="tj-copy"><em>"¿Y para hablar con los mayores?"</em> Transformamos a recomendação médica de sair e socializar em ação de rua — lambe-lambes pelo bairro e displays de balcão em padarias e farmácias — conectando com o ecossistema editorial no Instagram.</p>
-    <div class="tj-grid-3">
+    <div class="tj-grid-3 street">
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/rua-carmen.webp" alt="Lambe-lambe — ¿Has visto a Carmen?" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/rua-carmen.webp" alt="Lambe-lambe — ¿Has visto a Carmen?">
         <figcaption>Ativação de rua · "¿Has visto a Carmen?"</figcaption>
       </figure>
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/rua-padaria.webp" alt="Display de balcão em padaria — ¿Quieres bailar y divertirte?" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/rua-padaria.webp" alt="Display de balcão em padaria — ¿Quieres bailar y divertirte?">
         <figcaption>PDV de bairro · Display em padaria</figcaption>
       </figure>
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/rua-farmacia.webp" alt="Display de balcão em farmácia — ¿Quieres bailar y divertirte?" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/rua-farmacia.webp" alt="Display de balcão em farmácia — ¿Quieres bailar y divertirte?">
         <figcaption>PDV de bairro · Display em farmácia</figcaption>
       </figure>
     </div>
     <div class="tj-grid-4">
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/post-01.webp" alt="Post Instagram — Entre 18 y 95 años">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/post-01.webp" alt="Post Instagram — Entre 18 y 95 años">
         <figcaption>Post · Manifesto</figcaption>
       </figure>
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/post-03.webp" alt="Post Instagram — Conoce Tercera Juventud">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/post-03.webp" alt="Post Instagram — Conoce Tercera Juventud">
         <figcaption>Post · Convite 1h/semana</figcaption>
       </figure>
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/post-06.webp" alt="Post Instagram — Las Palmas comparte mucho más que el sol">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/post-06.webp" alt="Post Instagram — Las Palmas comparte mucho más que el sol">
         <figcaption>Post · Las Palmas</figcaption>
       </figure>
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/post-09.webp" alt="Post Instagram — Aquí todos somos jóvenes">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/post-09.webp" alt="Post Instagram — Aquí todos somos jóvenes">
         <figcaption>Post · Carrossel Identidade</figcaption>
       </figure>
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/post-05.webp" alt="Post Instagram — Las Palmas comparte">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/post-05.webp" alt="Post Instagram — Las Palmas comparte">
         <figcaption>Post · Las Palmas Comparte</figcaption>
       </figure>
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/post-07.webp" alt="Post Instagram — 18 a 95 anos">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/post-07.webp" alt="Post Instagram — 18 a 95 anos">
         <figcaption>Post · 18 a 95 años</figcaption>
       </figure>
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/post-11.webp" alt="Post Instagram — Última hora">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/post-11.webp" alt="Post Instagram — Última hora">
         <figcaption>Post · Última Hora</figcaption>
       </figure>
       <figure class="tj-fig">
-        <img src="/assets/tercera-juventud/post-13.webp" alt="Post Instagram — Aquí todos somos jóvenes">
+        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/post-13.webp" alt="Post Instagram — Aquí todos somos jóvenes">
         <figcaption>Post · Comunidade</figcaption>
       </figure>
     </div>
   </section>
 
-  <div class="tj-footer-note">
-    <strong>Bluehook · Tercera Juventud</strong> — Projeto concebido e desenvolvido no Bluehook unindo estratégia, branding, direção de arte, OOH, ativação de rua e social.
-  </div>
+  <div class="note"><strong>Bluehook · Tercera Juventud</strong> — Projeto concebido e desenvolvido no Bluehook unindo estratégia, branding, direção de arte, OOH, ativação de rua e social.</div>
+  <div class="next"><span>RENAN DAMAZIO · DIRETOR DE ARTE</span><a href="/">VER TODOS OS PROJETOS →</a></div>
 </main>
-<footer><span>© 2026 RENAN DAMAZIO</span></footer>
-<script src="/desktop-shell.js?v=22"></script>
+<script src="/crt-video.js?v=1" defer></script>
 </body>
 </html>
