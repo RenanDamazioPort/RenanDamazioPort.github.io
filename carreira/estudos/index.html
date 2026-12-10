@@ -83,6 +83,9 @@ h2{font-size:clamp(32px,5vw,56px);line-height:1;letter-spacing:-.06em;font-weigh
 .chk span{flex:1;font-size:13.5px;line-height:1.4}
 .chk small{display:block;font:600 9.5px/1.3 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin-bottom:3px}
 .chk:has(input:checked) span{color:#8f928c;text-decoration:line-through;text-decoration-color:#4a4d4d}
+.chk.auto{cursor:default}.chk.auto input{cursor:default;border-style:dashed}.chk.auto input:checked{border-style:solid}
+.chk.auto .btn{display:block;margin-top:10px;text-decoration:none}
+.chk.auto:has(input:checked) .btn{color:#eee}
 .xp{font:600 10px/1 'Space Grotesk',sans-serif;color:var(--lime);letter-spacing:.05em;white-space:nowrap;margin-top:4px}
 
 /* listas */
@@ -213,7 +216,7 @@ dialog::backdrop{background:rgba(5,6,6,.82);backdrop-filter:blur(3px)}
 </div></section>
 
 <section id="campanhas"><div class="wrap">
-  <div class="section-head"><div><span class="eyebrow accent">02 / Campanhas para dissecar</span><h2>12 fichas de<br>análise.</h2></div><p class="section-note">Abra a ficha, responda em uma frase cada pergunta e salve. Ficha completa vale +40 XP. Se não conseguir responder em uma frase, ainda não entendeu a campanha.</p></div>
+  <div class="section-head"><div><span class="eyebrow accent">02 / Campanhas para dissecar</span><h2>12 fichas de<br>análise.</h2></div><p class="section-note">Abra a ficha, responda em uma frase cada pergunta e salve. Ficha completa vale +40 XP e marca sozinha o Dissecar da semana dela (+20 XP). Se não conseguir responder em uma frase, ainda não entendeu a campanha.</p></div>
   <div class="grid" id="camps"></div>
 </div></section>
 
@@ -291,7 +294,7 @@ var KEY = "career-estudos-v1";
 
 /* ---------- conteúdo ---------- */
 var WEEKS = [
-  ["O que é uma ideia", "Criatividade em Propaganda (Roberto Menna Barreto), primeiros capítulos + documentário Art & Copy", "Ficha de análise de 3 campanhas de que você gosta"],
+  ["O que é uma ideia", "Criatividade em Propaganda (Roberto Menna Barreto), primeiros capítulos + documentário Art & Copy", "3 títulos e 3 layouts em miniatura para um briefing inventado de uma marca local"],
   ["Estratégia antes da forma", "Direção de Arte em Propaganda (Newton Cesar), primeiros capítulos", "Reescrever o briefing de 2 campanhas famosas em 1 frase"],
   ["Os clássicos", "Campanha Think Small (VW) + Confissões de um Publicitário (David Ogilvy)", "5 anúncios só com imagem + título, no estilo \"um fato, uma imagem\""],
   ["Simplicidade e redução", "Sintaxe da Linguagem Visual (Donis A. Dondis) + The Economist e outdoors do McDonald's", "Reduzir um anúncio seu ao mínimo: tirar até quebrar"],
@@ -299,7 +302,7 @@ var WEEKS = [
   ["Cor, contraste e composição", "A Interação da Cor (Josef Albers) + Novos Fundamentos do Design (Lupton e Phillips)", "Mesma peça em 3 grids e 3 paletas, anotando o que muda"],
   ["Fotografia e direção de cena", "Nike, Apple Shot on iPhone e Dove Real Beauty Sketches", "Moodboard + shot list para uma campanha fictícia"],
   ["Campanha integrada e sistema", "Spotify Wrapped e Burger King Moldy Whopper", "Key visual + desdobramento em 5 formatos (OOH, feed, story, banner, PDV)"],
-  ["Brasil", "Anuário do Clube de Criação + Havaianas (Almap), W/Brasil, Africa", "Ficha de 5 campanhas brasileiras premiadas"],
+  ["Brasil", "Anuário do Clube de Criação + Havaianas (Almap), W/Brasil, Africa", "Uma peça para uma marca local no espírito de uma campanha brasileira premiada"],
   ["Social e vídeo curto", "Cases recentes de Cannes Lions (Social & Creator)", "Roteiro visual de 3 vídeos de 15 s para uma marca real"],
   ["Apresentar e vender a ideia", "The Futur (Chris Do) sobre apresentação + Direto de Washington (Washington Olivetto)", "Apresentação de 8 slides defendendo uma campanha sua"],
   ["Fechamento", "Revisar o caderno de referências", "2 campanhas completas para o portfólio: problema, ideia, execução"]
@@ -440,7 +443,11 @@ function bestStreak(){
   });
   return best;
 }
-function weekDone(i){ var w = S.weeks[i] || {}; return !!(w.dis && w.ali && w.pro); }
+/* campanha que cada semana disseca (índice em CAMPS) */
+var WEEK_CAMP = [6, 7, 0, 2, 1, 3, 10, 8, 9, 5, 4, 11];
+function disDone(i){ return campDone(WEEK_CAMP[i]); }
+function weekOfCamp(c){ return WEEK_CAMP.indexOf(c); }
+function weekDone(i){ var w = S.weeks[i] || {}; return !!(disDone(i) && w.ali && w.pro); }
 function campDone(i){ var c = S.camps[i]; return !!(c && FICHA.every(function(_,k){ return c[k] && c[k].trim(); })); }
 function count(obj, fn){ return Object.keys(obj).filter(function(k){ return fn ? fn(k) : obj[k]; }).length; }
 function exTotal(){ var n=0; Object.keys(S.exs).forEach(function(k){ n += S.exs[k]||0; }); return n; }
@@ -469,7 +476,7 @@ function nBooks(){ return count(S.books, function(k){ return S.books[k] === "lid
 
 function baseXP(){
   var x = 0;
-  WEEKS.forEach(function(_,i){ var w = S.weeks[i]||{}; if(w.dis)x+=XP.dis; if(w.ali)x+=XP.ali; if(w.pro)x+=XP.pro; if(weekDone(i))x+=XP.weekBonus; });
+  WEEKS.forEach(function(_,i){ var w = S.weeks[i]||{}; if(disDone(i))x+=XP.dis; if(w.ali)x+=XP.ali; if(w.pro)x+=XP.pro; if(weekDone(i))x+=XP.weekBonus; });
   x += nCamps()*XP.camp;
   Object.keys(S.books).forEach(function(k){ if(S.books[k]==="lido") x+=XP.book; else if(S.books[k]==="lendo") x+=XP.reading; });
   x += count(S.vids)*XP.vid + exTotal()*XP.ex + S.days.length*XP.day;
@@ -534,15 +541,22 @@ function renderPlayer(){
 
 function renderMission(){
   var m = null, go = "#trilha";
+  missionCamp = -1;
   for (var i=0;i<WEEKS.length && !m;i++){
     var w = S.weeks[i]||{};
-    if (!w.dis) m = "Semana " + (i+1) + " · dissecar: preencha a ficha de uma campanha (" + WEEKS[i][0].toLowerCase() + ").";
+    if (!disDone(i)){ m = "Semana " + (i+1) + " · dissecar: preencha a ficha de " + CAMPS[WEEK_CAMP[i]][0] + "."; missionCamp = WEEK_CAMP[i]; }
     else if (!w.ali) m = "Semana " + (i+1) + " · alimentar: " + WEEKS[i][1] + ".";
     else if (!w.pro) m = "Semana " + (i+1) + " · produzir: " + WEEKS[i][2] + ".";
   }
   if (!m){ m = "Trilha completa. Agora monte as 2 melhores entregas como case no portfólio."; go = "#premios"; }
   $("mission").textContent = m; $("mission-go").href = go;
+  $("mission-go").textContent = missionCamp >= 0 ? "Abrir ficha" : "Ir";
 }
+var missionCamp = -1;
+$("mission-go").addEventListener("click", function(e){
+  if (missionCamp < 0) return;
+  e.preventDefault(); openFicha(missionCamp, $("mission-go"));
+});
 
 function renderBadges(){
   var box = $("badges"); box.innerHTML = "";
@@ -567,7 +581,17 @@ function renderWeeks(){
     var top = h("div","week-top"); top.appendChild(h("span","week-n",String(i+1).padStart(2,"0")));
     top.appendChild(h("span","tagw", done ? "Fechada" : (i===atual ? "Agora" : "Semana")));
     c.appendChild(top); c.appendChild(h("h3",null,wk[0]));
-    [["dis","Dissecar","Preencher uma ficha de análise ligada ao tema"],["ali","Alimentar",wk[1]],["pro","Produzir",wk[2]]].forEach(function(t){
+    var ci = WEEK_CAMP[i], dd = disDone(i);
+    var dis = h("div","chk auto"), dcb = h("input"); dcb.type = "checkbox"; dcb.checked = dd; dcb.disabled = true; dcb.tabIndex = -1;
+    dcb.setAttribute("aria-label", dd ? "Ficha feita" : "Ficha pendente");
+    var dsp = h("span"); dsp.appendChild(h("small",null,"Dissecar · marca sozinho"));
+    dsp.appendChild(document.createTextNode("Ficha de " + CAMPS[ci][0] + ": " + CAMPS[ci][2].charAt(0).toLowerCase() + CAMPS[ci][2].slice(1)));
+    var fb = h("button","btn sm" + (dd ? " sec" : ""), dd ? "Ver ficha" : "Abrir ficha");
+    fb.type = "button"; fb.addEventListener("click", function(){ openFicha(ci, fb); });
+    dsp.appendChild(fb);
+    dis.appendChild(dcb); dis.appendChild(dsp); dis.appendChild(h("span","xp","+"+XP.dis));
+    c.appendChild(dis);
+    [["ali","Alimentar",wk[1]],["pro","Produzir",wk[2]]].forEach(function(t){
       var lab = h("label","chk"), cb = h("input"); cb.type = "checkbox"; cb.checked = !!w[t[0]];
       var sp = h("span"); sp.appendChild(h("small",null,t[1])); sp.appendChild(document.createTextNode(t[2]));
       lab.appendChild(cb); lab.appendChild(sp); lab.appendChild(h("span","xp","+"+XP[t[0]]));
@@ -586,7 +610,7 @@ function renderCamps(){
   var box = $("camps"); box.innerHTML = "";
   CAMPS.forEach(function(cp,i){
     var done = campDone(i), c = h("div","card item"+(done?" feito":""));
-    c.appendChild(h("span","meta",cp[1])); c.appendChild(h("h3",null,cp[0])); c.appendChild(h("p",null,cp[2]));
+    c.appendChild(h("span","meta",cp[1] + " · semana " + (weekOfCamp(i)+1))); c.appendChild(h("h3",null,cp[0])); c.appendChild(h("p",null,cp[2]));
     var row = h("div","row");
     var b = h("button","btn sm"+(done?" sec":""), done ? "Ver ficha" : "Abrir ficha · +" + XP.camp);
     b.addEventListener("click", function(){ openFicha(i, b); });
@@ -619,7 +643,11 @@ $("ficha").addEventListener("close", function(){
   $("ficha-body").querySelectorAll("textarea").forEach(function(ta){ data[ta.dataset.k] = ta.value; });
   S.camps[fichaIdx] = data;
   var now = campDone(fichaIdx);
-  if (now && !was) gain(XP.camp, fichaBtn, "ficha de " + CAMPS[fichaIdx][0]);
+  var wk = weekOfCamp(fichaIdx);
+  if (now && !was){
+    var extra = wk >= 0 ? XP.dis + (weekDone(wk) ? XP.weekBonus : 0) : 0;
+    gain(XP.camp + extra, fichaBtn, wk >= 0 && weekDone(wk) ? "semana " + (wk+1) + " fechada!" : wk >= 0 ? "semana " + (wk+1) + " dissecada" : "ficha de " + CAMPS[fichaIdx][0]);
+  }
   else { save(); render(); toast(now ? "Ficha atualizada" : "Ficha salva · falta completar"); }
 });
 
