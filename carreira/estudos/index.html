@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#101111">
+<title>Estudo de Campanha — Career OS</title>
+<meta name="description" content="Trilha gamificada de estudo de campanhas para direção de arte.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#101111;--panel:#1a1b1c;--line:#353638;--sub:#a4a5a5;--lime:#d2ff77;--white:#f6f6f2;--edge:#2e3030}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.55 'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+.wrap{max-width:1320px;padding:0 36px;margin:auto}
+.eyebrow,.micro{font:600 11px/1.4 'Space Grotesk',sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.muted{color:var(--sub)}.accent{color:var(--lime)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#101111f2;backdrop-filter:blur(16px);z-index:20}
+.head{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font:700 18px 'Space Grotesk',sans-serif;letter-spacing:-.06em}.brand span{color:var(--lime)}
+nav{display:flex;gap:22px;color:#babbbb;font-size:12px}nav a:hover{color:var(--lime)}
+.hud{display:flex;align-items:center;gap:14px;font:600 11px/1 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);white-space:nowrap}
+.hud b{color:var(--lime);font-size:13px;letter-spacing:0}
+
+.hero{padding:72px 0 64px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,420px);gap:clamp(24px,4vw,64px);align-items:end}
+.back{display:inline-flex;gap:8px;color:var(--sub);font:600 11px/1 'Space Grotesk',sans-serif;letter-spacing:.13em;text-transform:uppercase}.back:hover{color:var(--lime)}
+h1{font-size:clamp(56px,9vw,132px);line-height:.88;letter-spacing:-.09em;margin:34px 0 28px;font-weight:600}h1 em{font-style:normal;color:var(--lime)}
+.intro{color:#b2b3b2;max-width:560px;font-size:17px}
+
+.player{background:var(--panel);border:1px solid var(--edge);border-radius:5px;padding:24px}
+.player-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.lvl-num{font:600 64px/1 'Space Grotesk',sans-serif;letter-spacing:-.07em;color:var(--lime)}
+.lvl-name{font:600 20px/1.15 'Space Grotesk',sans-serif;letter-spacing:-.03em;margin-top:6px}
+.xpbar{height:6px;background:#2e3030;border-radius:4px;overflow:hidden;margin:18px 0 8px}
+.xpbar i{display:block;height:100%;width:0;background:var(--lime);transition:width .6s cubic-bezier(.19,1,.22,1)}
+.xp-txt{display:flex;justify-content:space-between;font:600 10px/1 'Space Grotesk',sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--sub)}
+.player-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 16px}
+.ps{border:1px solid var(--edge);border-radius:4px;padding:12px}
+.ps b{display:block;font:600 26px/1 'Space Grotesk',sans-serif;letter-spacing:-.05em;margin-top:6px}
+.btn{background:var(--lime);color:#121310;border:0;border-radius:4px;padding:13px 18px;font-weight:700;font-size:12px;letter-spacing:.02em}
+.btn:hover{filter:brightness(.9)}.btn[disabled]{background:#2e3030;color:#7d807c;cursor:default;filter:none}
+.btn.sec{background:none;color:#eee;border:1px solid #535654}.btn.sec:hover{border-color:var(--lime);color:var(--lime);filter:none}
+.btn.full{width:100%}
+.btn.sm{padding:8px 12px;font-size:11px}
+
+.mission{margin-top:28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#141a0e;border:1px solid #3d4b22;border-radius:5px;padding:18px 20px}
+.mission .micro{color:var(--lime)}
+.mission p{flex:1;min-width:220px;font:500 17px/1.35 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:start;gap:22px;margin-bottom:32px}
+h2{font-size:clamp(32px,5vw,56px);line-height:1;letter-spacing:-.06em;font-weight:500}
+.section-note{max-width:380px;font-size:13px;color:var(--sub)}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:5px}
+
+/* conquistas */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.badge{padding:18px;display:flex;flex-direction:column;gap:8px;opacity:.45;filter:grayscale(1);transition:.3s}
+.badge.on{opacity:1;filter:none;border-color:#4e5a30}
+.badge .ico{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:700 14px 'Space Grotesk';color:var(--sub)}
+.badge.on .ico{background:var(--lime);border-color:var(--lime);color:#101111}
+.badge h3{font-size:15px;letter-spacing:-.02em}
+.badge p{font-size:12px;color:var(--sub)}
+
+/* trilha */
+.weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.week{padding:22px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s}
+.week.atual{border-color:var(--lime)}
+.week.feita{border-color:#38491f;background:#161b12}
+.week-top{display:flex;justify-content:space-between;align-items:baseline}
+.week-n{font:600 34px/1 'Space Grotesk',sans-serif;letter-spacing:-.06em}
+.week.feita .week-n{color:var(--lime)}
+.tagw{font:600 9.5px/1 'Space Grotesk',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--sub);border:1px solid var(--line);border-radius:20px;padding:5px 8px}
+.week.atual .tagw{color:var(--lime);border-color:#4e5a30}
+.week h3{font-size:20px;letter-spacing:-.04em;line-height:1.15}
+.chk{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-top:1px solid #26292a;cursor:pointer}
+.chk input{appearance:none;width:18px;height:18px;flex:none;border:1px solid #767976;border-radius:3px;margin:2px 0 0;cursor:pointer}
+.chk input:checked{background:var(--lime);border-color:var(--lime)}
+.chk input:checked:after{content:"✓";color:#111;font-weight:900;display:block;text-align:center;line-height:16px;font-size:12px}
+.chk span{flex:1;font-size:13.5px;line-height:1.4}
+.chk small{display:block;font:600 9.5px/1.3 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin-bottom:3px}
+.chk:has(input:checked) span{color:#8f928c;text-decoration:line-through;text-decoration-color:#4a4d4d}
+.xp{font:600 10px/1 'Space Grotesk',sans-serif;color:var(--lime);letter-spacing:.05em;white-space:nowrap;margin-top:4px}
+
+/* listas */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.item{padding:20px;display:flex;flex-direction:column;gap:9px}
+.item.feito{border-color:#38491f;background:#161b12}
+.item .meta{font:600 10px/1.3 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+.item h3{font-size:18px;letter-spacing:-.03em;line-height:1.2}
+.item p{font-size:13px;color:var(--sub)}
+.item .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.lnk{font:600 10px/1 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);border-bottom:1px solid #4e5a30;padding-bottom:3px}
+.lnk:hover{border-color:var(--lime)}
+.done-tag{font:600 10px/1 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+.prio{display:inline-block;font:700 10px/1 'Space Grotesk';padding:4px 7px;border-radius:3px;background:#2a2c2c;color:var(--sub)}
+.prio.p1{background:var(--lime);color:#101111}
+
+.seg{display:inline-flex;border:1px solid #3a3d3d;border-radius:4px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--sub);padding:8px 11px;font:600 10px/1 'Space Grotesk';letter-spacing:.1em;text-transform:uppercase}
+.seg button+button{border-left:1px solid #3a3d3d}
+.seg button[aria-pressed="true"]{background:var(--lime);color:#101111}
+
+.ex-count{font:600 30px/1 'Space Grotesk',sans-serif;letter-spacing:-.05em}
+
+/* craft */
+.tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px}
+.track{padding:22px;display:flex;flex-direction:column;gap:4px}
+.track.mestre{border-color:#4e5a30}
+.track-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.track h3{font-size:22px;letter-spacing:-.04em}
+.track-lvl{font:600 10px/1 'Space Grotesk';letter-spacing:.12em;text-transform:uppercase;color:var(--sub);white-space:nowrap}
+.track.mestre .track-lvl{color:var(--lime)}
+.track>p{font-size:13px;color:var(--sub);margin:4px 0 10px}
+.track .xpbar{margin:0 0 10px;height:4px}
+.track .chk span{font-size:13px}
+.track .chk b{display:block;font-weight:600;font-size:14px;margin-bottom:2px}
+.track .chk:has(input:checked) b{color:#8f928c}
+.craft-ref{margin-top:8px}
+
+/* prêmios */
+.shop{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:12px;align-items:start}
+.rewards{display:grid;gap:8px}
+.reward{padding:16px 18px;display:flex;align-items:center;gap:14px}
+.reward .rn{flex:1;min-width:0}
+.reward h3{font-size:16px;letter-spacing:-.02em}
+.reward .cost{font:600 11px/1 'Space Grotesk';letter-spacing:.08em;color:var(--sub);margin-top:5px}
+.reward.pode .cost{color:var(--lime)}
+.del{background:none;border:0;color:#6e7070;font-size:16px;padding:4px 6px}.del:hover{color:#ff8a7a}
+.side{padding:22px;display:flex;flex-direction:column;gap:14px}
+.side h3{font-size:18px;letter-spacing:-.03em}
+.field{display:flex;flex-direction:column;gap:5px;font:600 10px/1 'Space Grotesk';letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+input[type=text],input[type=number],textarea{width:100%;background:#121414;border:1px solid #404343;color:var(--white);padding:11px 12px;border-radius:4px;font:14px/1.45 'DM Sans';letter-spacing:0;text-transform:none}
+textarea{min-height:64px;resize:vertical}
+.hist{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px;color:var(--sub);max-height:240px;overflow:auto}
+.hist li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #26292a;padding-bottom:6px}
+.hist b{color:var(--white);font-weight:500}
+
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.method .item h3{font-size:22px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;align-items:center}
+.notice{color:#999e98;font-size:12px}
+
+.footer{padding:42px 0 80px;display:flex;justify-content:space-between;gap:20px}.footer .brand{font-size:26px}
+.chip{display:inline-flex;gap:7px;align-items:center;color:#aeb2aa;font-size:11px}
+
+/* dialogs + toast */
+dialog{width:min(600px,92vw);max-height:88vh;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--white)}
+dialog::backdrop{background:rgba(5,6,6,.82);backdrop-filter:blur(3px)}
+.dlg-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dlg-top h3{font-size:22px;letter-spacing:-.04em}
+.x{background:none;border:0;color:var(--sub);font:600 10px/1 'Space Grotesk';letter-spacing:.13em;text-transform:uppercase;padding:6px}.x:hover{color:var(--lime)}
+.dlg-body{padding:18px 22px 22px;display:grid;gap:14px;overflow:auto;max-height:calc(88vh - 70px)}
+.dlg-body .field span{font-size:12.5px;color:#d0d1cc;letter-spacing:0;text-transform:none;font-family:'DM Sans';font-weight:500;line-height:1.35}
+.lvlup{text-align:center;padding:42px 30px 32px}
+.lvlup .lvl-num{font-size:120px}
+.lvlup h3{font-size:30px;letter-spacing:-.05em;margin:10px 0 8px}
+.lvlup p{color:var(--sub);margin-bottom:24px}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:50;
+  background:var(--lime);color:#101111;border-radius:4px;padding:12px 18px;font:700 13px/1.2 'Space Grotesk';letter-spacing:-.01em;transition:.35s cubic-bezier(.19,1,.22,1);box-shadow:0 10px 40px #000a}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.burst{position:fixed;pointer-events:none;z-index:49;width:7px;height:7px;border-radius:1px;background:var(--lime)}
+
+@media(max-width:980px){nav{display:none}.hero-grid,.shop{grid-template-columns:1fr}.method{grid-template-columns:1fr}}
+@media(max-width:540px){.wrap{padding:0 20px}.head{min-height:62px}.hero{padding:44px 0 50px}h1{margin:28px 0 22px}.intro{font-size:15px}section{padding:50px 0}.section-head{flex-direction:column;gap:12px}.weeks,.grid{grid-template-columns:1fr}.footer{flex-direction:column}.hud .hide-sm{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap head">
+  <a href="../" class="brand">RENAN<span> / </span>CAREER OS</a>
+  <nav><a href="#painel">Painel</a><a href="#trilha">Trilha</a><a href="#campanhas">Campanhas</a><a href="#livros">Livros</a><a href="#videos">Vídeos</a><a href="#exercicios">Exercícios</a><a href="#craft">Craft</a><a href="#premios">Prêmios</a></nav>
+  <div class="hud"><span class="hide-sm">Nv <b id="hud-lvl">1</b></span><span><b id="hud-xp">0</b> XP</span><span><b id="hud-coin">0</b> moedas</span></div>
+</div></header>
+
+<div class="hero" id="inicio"><div class="wrap">
+  <a class="back" href="../">← Voltar ao Career OS</a>
+  <div class="hero-grid">
+    <div>
+      <h1>ESTUDO DE<br><em>CAMPANHA</em>.</h1>
+      <p class="intro">Trilha de 12 semanas para crescer como diretor de arte: dissecar campanhas, ler, assistir, produzir e treinar craft. Cada coisa concluída dá XP e moedas. As moedas compram os prêmios que você mesmo escolhe.</p>
+    </div>
+    <div class="player" aria-live="polite">
+      <div class="player-top"><span class="eyebrow muted">Seu nível</span><span class="micro muted" id="p-total">0 XP</span></div>
+      <div class="lvl-num" id="p-lvl">01</div>
+      <div class="lvl-name" id="p-name">Estagiário de criação</div>
+      <div class="xpbar"><i id="p-bar"></i></div>
+      <div class="xp-txt"><span id="p-cur">0 XP</span><span id="p-next">próximo: 150</span></div>
+      <div class="player-stats">
+        <div class="ps"><span class="micro muted">Moedas</span><b id="p-coin">0</b></div>
+        <div class="ps"><span class="micro muted">Sequência</span><b id="p-streak">0</b></div>
+        <div class="ps"><span class="micro muted">Recorde</span><b id="p-best">0</b></div>
+      </div>
+      <button class="btn full" id="checkin">Estudei hoje · +10 XP</button>
+    </div>
+  </div>
+  <div class="mission"><span class="micro">Missão agora</span><p id="mission">—</p><a class="btn sm sec" id="mission-go" href="#trilha">Ir</a></div>
+</div></div>
+
+<section id="painel"><div class="wrap">
+  <div class="section-head"><div><span class="eyebrow accent">00 / Conquistas</span><h2>O que você já<br>desbloqueou.</h2></div><p class="section-note">Conquistas acendem sozinhas conforme você avança. Cada uma vale um bônus de XP.</p></div>
+  <div class="badges" id="badges"></div>
+</div></section>
+
+<section id="trilha"><div class="wrap">
+  <div class="section-head"><div><span class="eyebrow accent">01 / Trilha de 12 semanas</span><h2>Dissecar, alimentar,<br>produzir.</h2></div><p class="section-note">Toda semana tem os mesmos três movimentos. Fechar os três dá +50 XP de bônus. Se a semana apertar, faça só a entrega: ela vale mais que a leitura.</p></div>
+  <div class="weeks" id="weeks"></div>
+</div></section>
+
+<section id="campanhas"><div class="wrap">
+  <div class="section-head"><div><span class="eyebrow accent">02 / Campanhas para dissecar</span><h2>12 fichas de<br>análise.</h2></div><p class="section-note">Abra a ficha, responda em uma frase cada pergunta e salve. Ficha completa vale +40 XP. Se não conseguir responder em uma frase, ainda não entendeu a campanha.</p></div>
+  <div class="grid" id="camps"></div>
+</div></section>
+
+<section id="livros"><div class="wrap">
+  <div class="section-head"><div><span class="eyebrow accent">03 / Livros</span><h2>Estante de<br>repertório.</h2></div><p class="section-note">Prioridade 1 primeiro: se for comprar só três, são esses. Lido vale +100 XP. Anuários antigos saem barato em sebos e na Estante Virtual.</p></div>
+  <div class="grid" id="books"></div>
+</div></section>
+
+<section id="videos"><div class="wrap">
+  <div class="section-head"><div><span class="eyebrow accent">04 / Vídeos e documentários</span><h2>Assistir<br>com caderno.</h2></div><p class="section-note">Em case film, pause quando o problema for apresentado e esboce sua solução antes de ver a deles. Cada vídeo vale +25 XP.</p></div>
+  <div class="grid" id="vids"></div>
+</div></section>
+
+<section id="exercicios"><div class="wrap">
+  <div class="section-head"><div><span class="eyebrow accent">05 / Exercícios</span><h2>Treino que<br>repete.</h2></div><p class="section-note">Dá para fazer quantas vezes quiser. Cada vez registrada vale +35 XP.</p></div>
+  <div class="grid" id="exs"></div>
+</div></section>
+
+<section id="craft"><div class="wrap">
+  <div class="section-head"><div><span class="eyebrow accent">06 / Craft</span><h2>Mão, olho<br>e acabamento.</h2></div><p class="section-note">Ideia boa mal executada não chega na rua. Seis trilhas de técnica com 4 treinos cada: +45 XP por treino e +100 XP ao dominar uma trilha. Faça um treino por semana, de preferência com um job real da agência.</p></div>
+  <div class="tracks" id="tracks"></div>
+</div></section>
+
+<section id="premios"><div class="wrap">
+  <div class="section-head"><div><span class="eyebrow accent">07 / Prêmios</span><h2>Você se paga<br>em moedas.</h2></div><p class="section-note">Cada XP ganho vira uma moeda. Troque moedas pelos prêmios que você definir: tire os que não quer e crie os seus. Resgatou, pode usar sem culpa.</p></div>
+  <div class="shop">
+    <div class="rewards" id="rewards"></div>
+    <div class="card side">
+      <h3>Criar prêmio</h3>
+      <label class="field">Prêmio<input type="text" id="r-name" maxlength="80" placeholder="Ex.: comprar Cutting Edge Advertising"></label>
+      <label class="field">Custo em moedas<input type="number" id="r-cost" min="10" step="10" value="300"></label>
+      <button class="btn" id="r-add">Adicionar prêmio</button>
+      <h3 style="margin-top:10px">Resgatados</h3>
+      <ul class="hist" id="hist"><li>Nenhum ainda.</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="metodo"><div class="wrap">
+  <div class="section-head"><div><span class="eyebrow accent">08 / Método</span><h2>Como estudar<br>de verdade.</h2></div><p class="section-note">Monte um caderno de referências (Are.na, Notion, Milanote ou Figma) organizado por ideia e recurso visual, não por marca.</p></div>
+  <div class="method">
+    <div class="card item"><span class="meta accent">01</span><h3>Dissecar</h3><p>Pegue uma campanha e preencha a ficha. Ver não é estudar; escrever sobre o que viu é.</p></div>
+    <div class="card item"><span class="meta accent">02</span><h3>Alimentar</h3><p>Um capítulo de livro ou um vídeo sobre o tema da semana.</p></div>
+    <div class="card item"><span class="meta accent">03</span><h3>Produzir</h3><p>Um exercício curto aplicando o tema. Sem produção, repertório não vira habilidade.</p></div>
+  </div>
+  <div class="tools">
+    <button class="btn sec sm" id="exp">Baixar backup do progresso</button>
+    <label class="btn sec sm" style="display:inline-block">Restaurar backup<input type="file" id="imp" accept="application/json" hidden></label>
+    <button class="btn sec sm" id="reset">Zerar tudo</button>
+    <span class="notice">O progresso fica salvo só neste navegador. Use o backup para levar para outro computador ou celular.</span>
+  </div>
+</div></section>
+
+<div class="wrap"><footer class="footer"><div><div class="brand">KEEP<br>STUDYING<span class="accent">.</span></div><p class="notice">Career OS © 2026 · Renan Damazio</p></div><div class="chip">● BUILT FOR THE NEXT CHAPTER</div></footer></div>
+
+<dialog id="ficha"><form method="dialog" id="ficha-form">
+  <div class="dlg-top"><h3 id="ficha-title">Ficha</h3><button class="x" value="cancel" formnovalidate>Fechar</button></div>
+  <div class="dlg-body" id="ficha-body"></div>
+</form></dialog>
+
+<dialog id="lvl"><div class="lvlup">
+  <span class="eyebrow accent">Subiu de nível</span>
+  <div class="lvl-num" id="lvl-num">02</div>
+  <h3 id="lvl-name">Assistente de arte</h3>
+  <p id="lvl-msg">Bora para o próximo.</p>
+  <button class="btn" id="lvl-ok">Continuar</button>
+</div></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY = "career-estudos-v1";
+
+/* ---------- conteúdo ---------- */
+var WEEKS = [
+  ["O que é uma ideia", "A Technique for Producing Ideas (James Webb Young) + documentário Art & Copy", "Ficha de análise de 3 campanhas de que você gosta"],
+  ["Estratégia antes da forma", "Hey Whipple, Squeeze This: capítulos iniciais sobre briefing", "Reescrever o briefing de 2 campanhas famosas em 1 frase"],
+  ["Os clássicos da DDB", "Campanha Think Small (VW) e Bill Bernbach's Book", "5 anúncios só com imagem + título, no estilo \"um fato, uma imagem\""],
+  ["Simplicidade e redução", "Predatory Thinking (Dave Trott) + The Economist e outdoors do McDonald's", "Reduzir um anúncio seu ao mínimo: tirar até quebrar"],
+  ["Tipografia como linguagem", "Thinking with Type (Ellen Lupton) + episódio de Paula Scher em Abstract", "Campanha de 3 peças só com tipografia"],
+  ["Cor, contraste e composição", "Interaction of Color (Albers) e Grid Systems (Müller-Brockmann)", "Mesma peça em 3 grids e 3 paletas, anotando o que muda"],
+  ["Fotografia e direção de cena", "Nike, Apple Shot on iPhone e Dove Real Beauty Sketches", "Moodboard + shot list para uma campanha fictícia"],
+  ["Campanha integrada e sistema", "Spotify Wrapped e Burger King Moldy Whopper", "Key visual + desdobramento em 5 formatos (OOH, feed, story, banner, PDV)"],
+  ["Brasil", "Anuário do Clube de Criação + Havaianas (Almap), W/Brasil, Africa", "Ficha de 5 campanhas brasileiras premiadas"],
+  ["Social e vídeo curto", "Cases recentes de Cannes Lions (Social & Creator)", "Roteiro visual de 3 vídeos de 15 s para uma marca real"],
+  ["Apresentar e vender a ideia", "The Futur (Chris Do) sobre apresentação + Ogilvy on Advertising", "Apresentação de 8 slides defendendo uma campanha sua"],
+  ["Fechamento", "Revisar o caderno de referências", "2 campanhas completas para o portfólio: problema, ideia, execução"]
+];
+var CAMPS = [
+  ["Think Small", "Volkswagen · DDB · 1959", "Espaço negativo, honestidade, título e imagem trabalhando juntos", "volkswagen think small ad ddb"],
+  ["Think Different", "Apple · TBWA\\Chiat\\Day · 1997", "Retrato em preto e branco + tipografia mínima como sistema", "apple think different campaign"],
+  ["Anúncios vermelhos", "The Economist · AMV BBDO", "Campanha sustentada só por cor e texto por décadas", "the economist red poster ads amv bbdo"],
+  ["Silhuetas do iPod", "Apple · TBWA · 2003", "Um recurso visual que vira marca: cor chapada + silhueta", "ipod silhouette ads"],
+  ["Real Beauty Sketches", "Dove · Ogilvy Brasil · 2013", "Conceito vira filme; direção de cena emocional", "dove real beauty sketches"],
+  ["Dream Crazy", "Nike · Wieden+Kennedy · 2018", "Fotografia e tipografia a serviço de uma posição de marca", "nike dream crazy"],
+  ["Moldy Whopper", "Burger King · 2020", "Coragem visual: o produto feio como prova", "burger king moldy whopper case"],
+  ["FCK", "KFC · Mother London · 2018", "Resposta de crise resolvida com uma imagem só", "kfc fck ad mother london"],
+  ["Wrapped", "Spotify · desde 2016", "Sistema visual com dados pessoais, cor e tipo expressivos", "spotify wrapped campaign case"],
+  ["Havaianas", "Havaianas · Almap BBDO", "Cor, produto e humor brasileiro; Marcello Serpa na direção de arte", "havaianas almap bbdo anuncio"],
+  ["Shot on iPhone", "Apple · TBWA\\Media Arts Lab", "Curadoria de imagem como campanha; o conteúdo é a prova", "shot on iphone campaign"],
+  ["Outdoors minimalistas", "McDonald's · Leo Burnett e outras", "Marca tão forte que um fragmento basta", "mcdonalds minimalist billboards leo burnett"]
+];
+var FICHA = [
+  ["Problema", "Qual era o desafio da marca?"],
+  ["Público", "Para quem é, e o que essa pessoa pensava antes?"],
+  ["Ideia", "Qual é a ideia em uma frase, sem falar da execução?"],
+  ["Recurso visual", "Qual decisão de arte carrega a ideia (cor, tipo, foto, composição, ausência)?"],
+  ["Hierarquia", "O que se vê primeiro, segundo e terceiro?"],
+  ["Sistema", "Como a ideia se desdobra em outros formatos?"],
+  ["O que eu roubaria", "Qual princípio (não o visual) dá para levar para o seu trabalho?"]
+];
+var BOOKS = [
+  [1, "Hey Whipple, Squeeze This", "Luke Sullivan", "O manual mais completo de criação publicitária: briefing, conceito, execução"],
+  [1, "Cutting Edge Advertising", "Jim Aitchison", "Direção de arte em anúncio impresso, com entrevistas de criativos premiados"],
+  [1, "Predatory Thinking", "Dave Trott", "Pensamento criativo e estratégico em capítulos curtos"],
+  [2, "A Technique for Producing Ideas", "James Webb Young", "O processo de gerar ideias; lê-se em uma hora"],
+  [2, "Ogilvy on Advertising", "David Ogilvy", "Fundamentos de anúncio que funciona"],
+  [2, "Thinking with Type", "Ellen Lupton", "Tipografia para quem já trabalha com design"],
+  [2, "Grid Systems in Graphic Design", "Josef Müller-Brockmann", "Composição e grid, base de layout"],
+  [3, "Interaction of Color", "Josef Albers", "Como as cores se afetam; faça os exercícios"],
+  [3, "The Art of Looking Sideways", "Alan Fletcher", "Fonte infinita de repertório visual e ideias"],
+  [3, "Roube como um artista", "Austin Kleon", "Como montar e usar repertório sem copiar"],
+  [3, "Ideias que colam", "Chip e Dan Heath", "Por que algumas ideias ficam na memória"],
+  [3, "Anuário (D&AD, One Show ou Clube de Criação)", "Vários", "Referência premiada organizada por categoria; ótimos usados"]
+];
+var VIDS = [
+  ["Art & Copy (2009)", "Documentário · streaming ou aluguel", "Os criativos por trás de VW, Nike, Apple e Got Milk? contando como pensam", "art & copy documentary 2009"],
+  ["Abstract: The Art of Design", "Série · Netflix", "Episódios de Paula Scher (tipografia), Christoph Niemann (ilustração) e Platon (fotografia)", "abstract the art of design paula scher"],
+  ["Helvetica (2007)", "Documentário · streaming ou aluguel", "Como a tipografia carrega significado", "helvetica documentary 2007"],
+  ["Canal Cannes Lions", "YouTube", "Case films vencedores: problema, ideia, resultado", "cannes lions grand prix case film"],
+  ["Canal D&AD", "YouTube", "Palestras de diretores de arte e cases premiados", "D&AD art direction talk"],
+  ["The Futur (Chris Do)", "YouTube", "Apresentar ideias, precificar, conversar com cliente", "the futur chris do presenting creative work"],
+  ["Clube de Criação", "YouTube e site", "Palestras e cases brasileiros", "clube de criação palestra"],
+  ["Mad Men", "Série · streaming", "Ficção, mas ótima para sentir a dupla de criação e a apresentação de ideias", "mad men pitch scenes"]
+];
+var EXS = [
+  ["30 em 30", "30 miniaturas de layout para um mesmo título em 30 minutos. Treina volume antes de qualidade."],
+  ["Refação", "Escolha um anúncio fraco da rua ou do feed e refaça em 1 hora."],
+  ["Sem logo", "Crie uma peça em que a marca seja reconhecida sem o logo."],
+  ["Só texto, só imagem", "Resolva o mesmo briefing duas vezes: uma só com tipografia, outra só com imagem."],
+  ["Briefing falso", "Invente um briefing para uma marca local e faça uma campanha de 3 peças."],
+  ["Crítica em dupla", "Troque trabalhos com um redator ou outro diretor de arte e anote o retorno."]
+];
+var CRAFT = [
+  ["Tipografia", "Kerning, hierarquia e título que vira imagem.", [
+    ["Kerning no olho", "Aqueça no jogo KernType (method.ac) e depois ajuste à mão o kerning de 10 títulos em caixa alta."],
+    ["Uma família só", "Um anúncio com 3 níveis de informação usando só peso, tamanho e espaço, sem trocar de fonte."],
+    ["Cópia de mestre", "Recrie um pôster suíço (Müller-Brockmann) ou um anúncio da DDB o mais fiel possível."],
+    ["Lettering", "Desenhe à mão o título de uma campanha, vetorize e aplique numa peça."]
+  ], "kerntype method.ac"],
+  ["Composição e grid", "Onde o olho entra, passa e sai.", [
+    ["Grid de premiado", "Recrie 3 anúncios premiados medindo margens, colunas e alinhamentos originais."],
+    ["Cinco formatos", "Mesma peça em 1:1, 4:5, 9:16, 16:9 e outdoor mantendo a hierarquia."],
+    ["20 em 20", "20 miniaturas de composição diferentes para um mesmo KV em 20 minutos."],
+    ["Espaço negativo", "Uma peça com 70% de área vazia que ainda comunique na hora."]
+  ], "grid systems graphic design layout tutorial"],
+  ["Cor", "Paleta com intenção, não por gosto.", [
+    ["Albers na prática", "Faça a mesma cor parecer duas cores diferentes só mudando o fundo."],
+    ["Color script", "Tire uma paleta de 3 cores de um filme e aplique em uma peça de uma marca real."],
+    ["Valor antes da cor", "Monte a peça em escala de cinza, aprove a leitura e só depois colore."],
+    ["Três moods", "Faça color grading da mesma foto em 3 climas: quente, frio e editorial."]
+  ], "interaction of color albers exercises"],
+  ["Imagem e tratamento", "Fotomontagem que parece foto.", [
+    ["Produto no cenário", "Coloque um produto num ambiente real com luz, sombra de contato e reflexo coerentes."],
+    ["Recorte difícil", "Recorte cabelo, vidro ou fumaça sem halo e integre num fundo novo."],
+    ["Retoque de produto", "Limpe, alinhe rótulo e refaça brilhos de uma embalagem até ficar pronta para PDV."],
+    ["Match de luz", "Junte 3 fotos de fontes diferentes em uma cena só, com mesma direção de luz e grão."]
+  ], "photoshop compositing light matching tutorial"],
+  ["IA aplicada", "Usar IA com controle de diretor de arte.", [
+    ["Três ferramentas", "Gere o mesmo KV em 3 ferramentas de IA e compare controle, qualidade e tempo."],
+    ["Consistência", "Mantenha o mesmo personagem ou produto idêntico em 5 cenas diferentes."],
+    ["IA + mão", "Gere a base com IA e finalize no Photoshop até ninguém perceber que é IA."],
+    ["Seu pipeline", "Documente em 1 página seu processo: etapas, ferramentas, prompts e tempo gasto."]
+  ], "ai art direction workflow photoshop"],
+  ["Acabamento e apresentação", "Como o trabalho chega no cliente e na gráfica.", [
+    ["Mockups reais", "Monte mockups realistas de 3 peças: OOH, PDV e social."],
+    ["Prancha de case", "Problema, ideia e execução de uma campanha em uma única imagem."],
+    ["Arte-final", "Feche um arquivo para gráfica: sangria, CMYK, perfil de cor, imagens em resolução e fontes."],
+    ["KV em movimento", "Anime o KV em 6 segundos para story, com entrada, respiro e assinatura."]
+  ], "advertising mockup presentation board"]
+];
+var DEFAULT_REWARDS = [
+  ["Café especial ou doce favorito", 80],
+  ["Uma noite de série ou game sem culpa", 150],
+  ["Ir a uma exposição ou cinema", 300],
+  ["Comprar 1 livro da lista", 500],
+  ["Comprar uma fonte, pincel ou asset pago", 800],
+  ["Dia inteiro de folga do estudo", 1000],
+  ["Presente grande para mim (curso, equipamento)", 2500]
+];
+var LEVELS = [
+  [0, "Estagiário de criação"], [150, "Assistente de arte"], [400, "Diretor de arte júnior"],
+  [800, "Diretor de arte pleno"], [1400, "Diretor de arte sênior"], [2200, "Diretor de arte líder"],
+  [3200, "Diretor de criação"], [4500, "Diretor executivo de criação"], [6000, "CCO"]
+];
+var XP = {dis:20, ali:30, pro:60, weekBonus:50, camp:40, book:100, reading:10, vid:25, ex:35, day:10, craft:45, track:100};
+var TRACK_LV = ["Iniciante", "Em treino", "Afiado", "Quase lá", "Domina"];
+
+/* ---------- estado ---------- */
+function blank(){
+  return {weeks:{}, camps:{}, books:{}, vids:{}, exs:{}, craft:{}, days:[], spent:0, redeemed:[],
+          rewards:DEFAULT_REWARDS.map(function(r,i){return {id:"d"+i, name:r[0], cost:r[1]};}), lastLevel:0};
+}
+var S;
+try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e){ S = blank(); }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+
+function todayStr(d){ d = d || new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function streak(){
+  var set = {}; S.days.forEach(function(d){ set[d]=1; });
+  var d = new Date(); var n = 0;
+  if (!set[todayStr(d)]) d.setDate(d.getDate()-1);
+  while (set[todayStr(d)]) { n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+function bestStreak(){
+  var ds = S.days.slice().sort(); var best = 0, run = 0, prev = null;
+  ds.forEach(function(s){
+    var t = new Date(s+"T12:00:00");
+    if (prev && Math.round((t-prev)/864e5) === 1) run++; else run = 1;
+    best = Math.max(best, run); prev = t;
+  });
+  return best;
+}
+function weekDone(i){ var w = S.weeks[i] || {}; return !!(w.dis && w.ali && w.pro); }
+function campDone(i){ var c = S.camps[i]; return !!(c && FICHA.every(function(_,k){ return c[k] && c[k].trim(); })); }
+function count(obj, fn){ return Object.keys(obj).filter(function(k){ return fn ? fn(k) : obj[k]; }).length; }
+function exTotal(){ var n=0; Object.keys(S.exs).forEach(function(k){ n += S.exs[k]||0; }); return n; }
+
+var BADGES = [
+  ["1", "Primeiro passo", "Marque o primeiro item de qualquer seção.", function(){ return baseXP() > 0; }, 20],
+  ["F", "Primeira ficha", "Complete uma ficha de análise.", function(){ return nCamps() >= 1; }, 30],
+  ["5F", "Olho treinado", "Complete 5 fichas de análise.", function(){ return nCamps() >= 5; }, 80],
+  ["12", "Dissecador", "Complete as 12 fichas.", function(){ return nCamps() >= 12; }, 200],
+  ["S", "Semana fechada", "Feche os três movimentos de uma semana.", function(){ return nWeeks() >= 1; }, 40],
+  ["½", "Meio caminho", "Feche 6 semanas da trilha.", function(){ return nWeeks() >= 6; }, 150],
+  ["★", "Trilha completa", "Feche as 12 semanas.", function(){ return nWeeks() >= 12; }, 400],
+  ["L", "Leitor", "Termine 3 livros.", function(){ return nBooks() >= 3; }, 100],
+  ["▶", "Maratona", "Assista a todos os vídeos.", function(){ return count(S.vids) >= VIDS.length; }, 100],
+  ["10", "Mão na massa", "Registre 10 exercícios.", function(){ return exTotal() >= 10; }, 100],
+  ["7", "Uma semana seguida", "Estude 7 dias seguidos.", function(){ return bestStreak() >= 7; }, 100],
+  ["30", "Hábito formado", "Estude 30 dias seguidos.", function(){ return bestStreak() >= 30; }, 300],
+  ["C", "Artesão", "Domine uma trilha de craft inteira.", function(){ return nTracks() >= 1; }, 80],
+  ["C6", "Craft completo", "Domine as 6 trilhas de craft.", function(){ return nTracks() >= CRAFT.length; }, 400]
+];
+function nCamps(){ var n=0; CAMPS.forEach(function(_,i){ if(campDone(i)) n++; }); return n; }
+function nWeeks(){ var n=0; WEEKS.forEach(function(_,i){ if(weekDone(i)) n++; }); return n; }
+function trackCount(t){ var n=0; CRAFT[t][2].forEach(function(_,d){ if(S.craft[t+"-"+d]) n++; }); return n; }
+function nTracks(){ var n=0; CRAFT.forEach(function(c,t){ if(trackCount(t) === c[2].length) n++; }); return n; }
+function nBooks(){ return count(S.books, function(k){ return S.books[k] === "lido"; }); }
+
+function baseXP(){
+  var x = 0;
+  WEEKS.forEach(function(_,i){ var w = S.weeks[i]||{}; if(w.dis)x+=XP.dis; if(w.ali)x+=XP.ali; if(w.pro)x+=XP.pro; if(weekDone(i))x+=XP.weekBonus; });
+  x += nCamps()*XP.camp;
+  Object.keys(S.books).forEach(function(k){ if(S.books[k]==="lido") x+=XP.book; else if(S.books[k]==="lendo") x+=XP.reading; });
+  x += count(S.vids)*XP.vid + exTotal()*XP.ex + S.days.length*XP.day;
+  CRAFT.forEach(function(_,t){ x += trackCount(t)*XP.craft; if (trackCount(t) === CRAFT[t][2].length) x += XP.track; });
+  return x;
+}
+function totalXP(){
+  var x = baseXP();
+  BADGES.forEach(function(b){ if(b[3]()) x += b[4]; });
+  return x;
+}
+function levelOf(x){ var l = 0; LEVELS.forEach(function(L,i){ if(x >= L[0]) l = i; }); return l; }
+
+/* ---------- feedback ---------- */
+var toastT;
+function toast(msg){
+  var t = document.getElementById("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+}
+function burst(el){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !el) return;
+  var r = el.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
+  for (var i=0;i<14;i++){
+    var p = document.createElement("i"); p.className = "burst"; p.style.left = cx+"px"; p.style.top = cy+"px";
+    document.body.appendChild(p);
+    var a = Math.random()*Math.PI*2, d = 40+Math.random()*60;
+    p.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:"translate("+Math.cos(a)*d+"px,"+(Math.sin(a)*d+30)+"px) rotate("+(Math.random()*360)+"deg)",opacity:0}],{duration:700+Math.random()*300,easing:"cubic-bezier(.19,1,.22,1)"}).onfinish = (function(n){ return function(){ n.remove(); }; })(p);
+  }
+}
+var prevBadges = null;
+function gain(xp, el, label){
+  save(); render();
+  if (xp > 0){ toast("+" + xp + " XP" + (label ? " · " + label : "")); burst(el); }
+}
+
+/* ---------- render ---------- */
+function $(id){ return document.getElementById(id); }
+function h(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
+function ytLink(q){ var a = h("a","lnk","Buscar no YouTube ↗"); a.href = "https://www.youtube.com/results?search_query="+encodeURIComponent(q); a.target="_blank"; a.rel="noopener"; return a; }
+
+function renderPlayer(){
+  var x = totalXP(), l = levelOf(x), cur = LEVELS[l][0], nxt = LEVELS[l+1] ? LEVELS[l+1][0] : null;
+  var coins = Math.max(0, x - S.spent), st = streak();
+  $("p-lvl").textContent = String(l+1).padStart(2,"0");
+  $("p-name").textContent = LEVELS[l][1];
+  $("p-total").textContent = x + " XP";
+  $("p-bar").style.width = nxt ? ((x-cur)/(nxt-cur)*100)+"%" : "100%";
+  $("p-cur").textContent = (x-cur) + " XP neste nível";
+  $("p-next").textContent = nxt ? "faltam " + (nxt-x) + " para " + LEVELS[l+1][1].toLowerCase() : "nível máximo";
+  $("p-coin").textContent = coins; $("p-streak").textContent = st; $("p-best").textContent = Math.max(bestStreak(), st);
+  $("hud-lvl").textContent = l+1; $("hud-xp").textContent = x; $("hud-coin").textContent = coins;
+  var ci = $("checkin"), did = S.days.indexOf(todayStr()) >= 0;
+  ci.disabled = did; ci.textContent = did ? "Hoje já conta · volte amanhã" : "Estudei hoje · +" + XP.day + " XP";
+  if (l > S.lastLevel){
+    S.lastLevel = l; save();
+    $("lvl-num").textContent = String(l+1).padStart(2,"0");
+    $("lvl-name").textContent = LEVELS[l][1];
+    $("lvl-msg").textContent = "Você tem " + coins + " moedas. Que tal resgatar um prêmio?";
+    if (!$("lvl").open) $("lvl").showModal();
+  } else if (l < S.lastLevel){ S.lastLevel = l; save(); }
+}
+
+function renderMission(){
+  var m = null, go = "#trilha";
+  for (var i=0;i<WEEKS.length && !m;i++){
+    var w = S.weeks[i]||{};
+    if (!w.dis) m = "Semana " + (i+1) + " · dissecar: preencha a ficha de uma campanha (" + WEEKS[i][0].toLowerCase() + ").";
+    else if (!w.ali) m = "Semana " + (i+1) + " · alimentar: " + WEEKS[i][1] + ".";
+    else if (!w.pro) m = "Semana " + (i+1) + " · produzir: " + WEEKS[i][2] + ".";
+  }
+  if (!m){ m = "Trilha completa. Agora monte as 2 melhores entregas como case no portfólio."; go = "#premios"; }
+  $("mission").textContent = m; $("mission-go").href = go;
+}
+
+function renderBadges(){
+  var box = $("badges"); box.innerHTML = "";
+  var now = BADGES.map(function(b){ return b[3](); });
+  BADGES.forEach(function(b,i){
+    var c = h("div","card badge"+(now[i]?" on":""));
+    c.appendChild(h("div","ico",b[0])); c.appendChild(h("h3",null,b[1]));
+    c.appendChild(h("p",null,b[2] + " +" + b[4] + " XP"));
+    box.appendChild(c);
+  });
+  if (prevBadges) now.forEach(function(on,i){ if(on && !prevBadges[i]) setTimeout(function(){ toast("Conquista: " + BADGES[i][1] + " · +" + BADGES[i][4] + " XP"); }, 900); });
+  prevBadges = now;
+}
+
+function renderWeeks(){
+  var box = $("weeks"); box.innerHTML = "";
+  var atual = -1; for (var i=0;i<WEEKS.length;i++){ if(!weekDone(i)){ atual = i; break; } }
+  WEEKS.forEach(function(wk,i){
+    var w = S.weeks[i] || (S.weeks[i] = {});
+    var done = weekDone(i);
+    var c = h("div","card week"+(done?" feita":"")+(i===atual?" atual":""));
+    var top = h("div","week-top"); top.appendChild(h("span","week-n",String(i+1).padStart(2,"0")));
+    top.appendChild(h("span","tagw", done ? "Fechada" : (i===atual ? "Agora" : "Semana")));
+    c.appendChild(top); c.appendChild(h("h3",null,wk[0]));
+    [["dis","Dissecar","Preencher uma ficha de análise ligada ao tema"],["ali","Alimentar",wk[1]],["pro","Produzir",wk[2]]].forEach(function(t){
+      var lab = h("label","chk"), cb = h("input"); cb.type = "checkbox"; cb.checked = !!w[t[0]];
+      var sp = h("span"); sp.appendChild(h("small",null,t[1])); sp.appendChild(document.createTextNode(t[2]));
+      lab.appendChild(cb); lab.appendChild(sp); lab.appendChild(h("span","xp","+"+XP[t[0]]));
+      cb.addEventListener("change", function(){
+        w[t[0]] = cb.checked;
+        var bonus = cb.checked && weekDone(i) ? XP.weekBonus : 0;
+        gain(cb.checked ? XP[t[0]] + bonus : 0, lab, bonus ? "semana " + (i+1) + " fechada!" : t[1].toLowerCase());
+      });
+      c.appendChild(lab);
+    });
+    box.appendChild(c);
+  });
+}
+
+function renderCamps(){
+  var box = $("camps"); box.innerHTML = "";
+  CAMPS.forEach(function(cp,i){
+    var done = campDone(i), c = h("div","card item"+(done?" feito":""));
+    c.appendChild(h("span","meta",cp[1])); c.appendChild(h("h3",null,cp[0])); c.appendChild(h("p",null,cp[2]));
+    var row = h("div","row");
+    var b = h("button","btn sm"+(done?" sec":""), done ? "Ver ficha" : "Abrir ficha · +" + XP.camp);
+    b.addEventListener("click", function(){ openFicha(i, b); });
+    row.appendChild(b); row.appendChild(ytLink(cp[3]));
+    if (done) row.appendChild(h("span","done-tag","✓ feita"));
+    c.appendChild(row); box.appendChild(c);
+  });
+}
+
+var fichaIdx = -1, fichaBtn = null;
+function openFicha(i, btn){
+  fichaIdx = i; fichaBtn = btn;
+  $("ficha-title").textContent = CAMPS[i][0];
+  var body = $("ficha-body"); body.innerHTML = "";
+  var data = S.camps[i] || {};
+  FICHA.forEach(function(f,k){
+    var lab = h("label","field"); lab.appendChild(document.createTextNode(f[0]));
+    lab.appendChild(h("span",null,f[1]));
+    var ta = h("textarea"); ta.rows = 2; ta.value = data[k] || ""; ta.dataset.k = k;
+    lab.appendChild(ta); body.appendChild(lab);
+  });
+  var sv = h("button","btn","Salvar ficha"); sv.type = "submit"; sv.value = "save"; body.appendChild(sv);
+  body.appendChild(h("p","notice","Dá para salvar pela metade e voltar depois. A ficha só vale XP quando as 7 respostas estiverem preenchidas."));
+  $("ficha").returnValue = "";
+  $("ficha").showModal();
+}
+$("ficha").addEventListener("close", function(){
+  if ($("ficha").returnValue !== "save" || fichaIdx < 0) return;
+  var was = campDone(fichaIdx), data = {};
+  $("ficha-body").querySelectorAll("textarea").forEach(function(ta){ data[ta.dataset.k] = ta.value; });
+  S.camps[fichaIdx] = data;
+  var now = campDone(fichaIdx);
+  if (now && !was) gain(XP.camp, fichaBtn, "ficha de " + CAMPS[fichaIdx][0]);
+  else { save(); render(); toast(now ? "Ficha atualizada" : "Ficha salva · falta completar"); }
+});
+
+function renderBooks(){
+  var box = $("books"); box.innerHTML = "";
+  BOOKS.forEach(function(bk,i){
+    var st = S.books[i] || "", c = h("div","card item"+(st==="lido"?" feito":""));
+    var meta = h("span","meta"); var p = h("span","prio p"+bk[0],"P"+bk[0]); meta.appendChild(p); meta.appendChild(document.createTextNode("  " + bk[2]));
+    c.appendChild(meta); c.appendChild(h("h3",null,bk[1])); c.appendChild(h("p",null,bk[3]));
+    var row = h("div","row"), seg = h("div","seg");
+    [["","Quero"],["lendo","Lendo"],["lido","Lido"]].forEach(function(o){
+      var b = h("button",null,o[1]); b.setAttribute("aria-pressed", st===o[0] ? "true" : "false");
+      b.addEventListener("click", function(){
+        var before = S.books[i] || "";
+        S.books[i] = o[0];
+        var d = (o[0]==="lido"?XP.book:o[0]==="lendo"?XP.reading:0) - (before==="lido"?XP.book:before==="lendo"?XP.reading:0);
+        gain(Math.max(0,d), b, o[0]==="lido" ? "livro lido" : o[0]==="lendo" ? "começou a ler" : "");
+      });
+      seg.appendChild(b);
+    });
+    row.appendChild(seg);
+    var a = h("a","lnk","Onde comprar ↗"); a.href = "https://www.google.com/search?tbm=shop&q="+encodeURIComponent(bk[1]+" "+bk[2]+" livro"); a.target="_blank"; a.rel="noopener";
+    row.appendChild(a); c.appendChild(row); box.appendChild(c);
+  });
+}
+
+function renderVids(){
+  var box = $("vids"); box.innerHTML = "";
+  VIDS.forEach(function(v,i){
+    var done = !!S.vids[i], c = h("div","card item"+(done?" feito":""));
+    c.appendChild(h("span","meta",v[1])); c.appendChild(h("h3",null,v[0])); c.appendChild(h("p",null,v[2]));
+    var row = h("div","row"), lab = h("label","chk"); lab.style.border = "0"; lab.style.padding = "0";
+    var cb = h("input"); cb.type = "checkbox"; cb.checked = done;
+    lab.appendChild(cb); lab.appendChild(h("span",null,"Assisti")); lab.appendChild(h("span","xp","+"+XP.vid));
+    cb.addEventListener("change", function(){ S.vids[i] = cb.checked; gain(cb.checked?XP.vid:0, lab, "vídeo"); });
+    row.appendChild(lab); row.appendChild(ytLink(v[3])); c.appendChild(row); box.appendChild(c);
+  });
+}
+
+function renderExs(){
+  var box = $("exs"); box.innerHTML = "";
+  EXS.forEach(function(e,i){
+    var n = S.exs[i] || 0, c = h("div","card item"+(n?" feito":""));
+    var top = h("div","row"); top.style.paddingTop = "0"; top.style.justifyContent = "space-between";
+    top.appendChild(h("span","meta","Exercício " + String(i+1).padStart(2,"0")));
+    top.appendChild(h("span","ex-count",n+"×"));
+    c.appendChild(top); c.appendChild(h("h3",null,e[0])); c.appendChild(h("p",null,e[1]));
+    var row = h("div","row"), b = h("button","btn sm","Fiz mais um · +" + XP.ex);
+    b.addEventListener("click", function(){ S.exs[i] = (S.exs[i]||0) + 1; gain(XP.ex, b, e[0]); });
+    row.appendChild(b);
+    if (n){ var u = h("button","btn sm sec","Desfazer"); u.addEventListener("click", function(){ S.exs[i] = Math.max(0,(S.exs[i]||0)-1); save(); render(); }); row.appendChild(u); }
+    c.appendChild(row); box.appendChild(c);
+  });
+}
+
+function renderRewards(){
+  var coins = Math.max(0, totalXP() - S.spent), box = $("rewards"); box.innerHTML = "";
+  S.rewards.slice().sort(function(a,b){ return a.cost - b.cost; }).forEach(function(r){
+    var pode = coins >= r.cost, c = h("div","card reward"+(pode?" pode":""));
+    var rn = h("div","rn"); rn.appendChild(h("h3",null,r.name));
+    rn.appendChild(h("div","cost", r.cost + " moedas" + (pode ? " · disponível" : " · faltam " + (r.cost-coins))));
+    c.appendChild(rn);
+    var b = h("button","btn sm","Resgatar"); b.disabled = !pode;
+    b.addEventListener("click", function(){
+      if (!confirm("Resgatar \"" + r.name + "\" por " + r.cost + " moedas?")) return;
+      S.spent += r.cost; S.redeemed.unshift({name:r.name, cost:r.cost, date:todayStr()});
+      save(); render(); burst(b); toast("Prêmio liberado: " + r.name + ". Aproveite!");
+    });
+    var d = h("button","del","×"); d.title = "Remover prêmio"; d.setAttribute("aria-label","Remover " + r.name);
+    d.addEventListener("click", function(){ if(confirm("Remover \"" + r.name + "\" da lista?")){ S.rewards = S.rewards.filter(function(x){ return x.id !== r.id; }); save(); render(); } });
+    c.appendChild(b); c.appendChild(d); box.appendChild(c);
+  });
+  if (!S.rewards.length) box.appendChild(h("p","notice","Nenhum prêmio na lista. Crie o primeiro ao lado."));
+  var hl = $("hist"); hl.innerHTML = "";
+  if (!S.redeemed.length) hl.appendChild(h("li",null,"Nenhum ainda."));
+  S.redeemed.forEach(function(x){
+    var li = h("li"); li.appendChild(h("b",null,x.name));
+    var dt = x.date.split("-"); li.appendChild(h("span",null, dt[2]+"/"+dt[1] + " · " + x.cost));
+    hl.appendChild(li);
+  });
+}
+
+function renderCraft(){
+  var box = $("tracks"); box.innerHTML = "";
+  CRAFT.forEach(function(tr,t){
+    var n = trackCount(t), total = tr[2].length, master = n === total;
+    var c = h("div","card track"+(master?" mestre":""));
+    var top = h("div","track-top"); top.appendChild(h("h3",null,tr[0]));
+    top.appendChild(h("span","track-lvl", TRACK_LV[n] + " · " + n + "/" + total));
+    c.appendChild(top); c.appendChild(h("p",null,tr[1]));
+    var bar = h("div","xpbar"), fill = h("i"); fill.style.width = (n/total*100) + "%"; bar.appendChild(fill); c.appendChild(bar);
+    tr[2].forEach(function(dr,d){
+      var k = t+"-"+d, lab = h("label","chk"), cb = h("input"); cb.type = "checkbox"; cb.checked = !!S.craft[k];
+      var sp = h("span"); sp.appendChild(h("b",null,dr[0])); sp.appendChild(document.createTextNode(dr[1]));
+      lab.appendChild(cb); lab.appendChild(sp); lab.appendChild(h("span","xp","+"+XP.craft));
+      cb.addEventListener("change", function(){
+        S.craft[k] = cb.checked;
+        var bonus = cb.checked && trackCount(t) === total ? XP.track : 0;
+        gain(cb.checked ? XP.craft + bonus : 0, lab, bonus ? "domina " + tr[0].toLowerCase() + "!" : dr[0].toLowerCase());
+      });
+      c.appendChild(lab);
+    });
+    var ref = h("div","craft-ref"); ref.appendChild(ytLink(tr[3])); c.appendChild(ref);
+    box.appendChild(c);
+  });
+}
+
+function render(){ renderPlayer(); renderMission(); renderBadges(); renderWeeks(); renderCamps(); renderBooks(); renderVids(); renderExs(); renderCraft(); renderRewards(); }
+
+/* ---------- ações ---------- */
+$("checkin").addEventListener("click", function(){
+  var t = todayStr(); if (S.days.indexOf(t) >= 0) return;
+  S.days.push(t); gain(XP.day, $("checkin"), "sequência de " + streak() + (streak() === 1 ? " dia" : " dias"));
+});
+$("r-add").addEventListener("click", function(){
+  var n = $("r-name").value.trim(), c = parseInt($("r-cost").value, 10);
+  if (!n){ $("r-name").focus(); return; }
+  if (!(c > 0)){ $("r-cost").focus(); return; }
+  S.rewards.push({id:"u"+Date.now(), name:n, cost:c}); $("r-name").value = ""; save(); render(); toast("Prêmio criado");
+});
+$("lvl-ok").addEventListener("click", function(){ $("lvl").close(); });
+$("exp").addEventListener("click", function(){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));
+  a.download = "estudos-backup-" + todayStr() + ".json"; a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+});
+$("imp").addEventListener("change", function(e){
+  var f = e.target.files[0]; if (!f) return;
+  f.text().then(function(t){
+    var d = JSON.parse(t); if (!d || typeof d !== "object" || !Array.isArray(d.days)) throw 0;
+    if (!confirm("Substituir o progresso deste navegador pelo backup?")) return;
+    S = Object.assign(blank(), d); save(); prevBadges = null; render(); toast("Backup restaurado");
+  }).catch(function(){ alert("Esse arquivo não é um backup válido desta página."); });
+  e.target.value = "";
+});
+$("reset").addEventListener("click", function(){
+  if (!confirm("Zerar todo o progresso, moedas e prêmios deste navegador? Não dá para desfazer (a não ser com um backup).")) return;
+  S = blank(); save(); prevBadges = null; render(); toast("Tudo zerado");
+});
+
+render();
+})();
+</script>
+</body>
+</html>

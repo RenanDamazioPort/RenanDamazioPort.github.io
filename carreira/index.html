@@ -128,6 +128,11 @@ button{background:var(--lime);color:#121310;border:0;border-radius:4px;padding:1
   .hero-bottom{margin-top:24px}
 }
 
+/* atalhos para páginas internas */
+.hero-links{display:flex;gap:8px;flex-wrap:wrap}
+.pill-link{color:var(--lime);border-color:#4e5a30;transition:.2s}.pill-link:hover{background:var(--lime);color:#101111;border-color:var(--lime)}
+.estudo-cta{display:inline-block;margin-top:14px;font:600 10px/1 "Space Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);border-bottom:1px solid #4e5a30;padding-bottom:3px}.estudo-cta:hover{border-color:var(--lime)}
+
 /* 07 — Estudar com o Claude */
 .estudo{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px;align-items:start}
 .met{background:var(--panel);border:1px solid #2e3030;border-radius:5px;padding:22px 20px;display:flex;flex-direction:column;gap:11px}
@@ -210,9 +215,9 @@ button{background:var(--lime);color:#121310;border:0;border-radius:4px;padding:1
 @media (max-width:860px){.ag-colunas{grid-template-columns:1fr}}
 </style></head>
 <body>
-<header><div class="wrap head"><a href="#inicio" class="brand">RENAN<span> / </span>CAREER OS</a><nav><a href="#agora">Agora</a><a href="#visao">Visão</a><a href="#roadmap">Roadmap</a><a href="#red2go">RED2GO</a><a href="#execucao">Execução</a><a href="#notas">Notas</a><a href="#estudo">Estudo</a><a href="#ingles">Inglês</a></nav><span class="micro muted">PERSONAL SPACE · V1.0</span></div></header>
+<header><div class="wrap head"><a href="#inicio" class="brand">RENAN<span> / </span>CAREER OS</a><nav><a href="#agora">Agora</a><a href="#visao">Visão</a><a href="#roadmap">Roadmap</a><a href="#red2go">RED2GO</a><a href="#execucao">Execução</a><a href="#notas">Notas</a><a href="#estudo">Estudo</a><a href="#ingles">Inglês</a><a href="estudos/" class="accent">Estudos ↗</a></nav><span class="micro muted">PERSONAL SPACE · V1.0</span></div></header>
 <main id="inicio">
-<div class="wrap"><div class="hero"><div class="hero-top"><span class="eyebrow accent">Career strategy / 2027—2030</span><span class="pill">Redhook Creative Community · RCC E5/26</span></div><div class="hero-meio"><h1>THE NEXT<br><em>CREATIVE</em><br>CHAPTER.</h1>
+<div class="wrap"><div class="hero"><div class="hero-top"><span class="eyebrow accent">Career strategy / 2027—2030</span><span class="hero-links"><a class="pill pill-link" href="estudos/">Estudo de campanha ↗</a><span class="pill">Redhook Creative Community · RCC E5/26</span></span></div><div class="hero-meio"><h1>THE NEXT<br><em>CREATIVE</em><br>CHAPTER.</h1>
 <div class="hero-dir">
   <div class="cal" id="cal">
     <div class="cal-cab"><span class="cal-mes">Agosto 2026</span><span class="cal-sub" id="cal-sub">0 / 27 assistidas</span></div>
@@ -253,7 +258,7 @@ button{background:var(--lime);color:#121310;border:0;border-radius:4px;padding:1
 <section id="notas"><div class="wrap"><div class="section-head"><div><span class="eyebrow accent">06 / Personal notebook</span><h2>Registro de bordo.</h2></div><p class="section-note">Anote feedbacks das mentorias, decisões, mudanças de direção e aprendizados. Salvo localmente no navegador.</p></div><label class="micro muted" for="journal">Minhas anotações</label><textarea id="journal" placeholder="O que aprendi, o que vou testar, o que preciso melhorar..."></textarea><div><button id="save-notes">Salvar neste navegador</button> <span class="notice" id="save-status" role="status"></span></div><p class="notice">Importante: este site é público para quem conhecer a URL. Não adicione dados sensíveis. Os textos salvos aqui não são sincronizados com seu My Brain, GitHub ou outros aparelhos.</p></div></section>
 
 
-<section id="estudo"><div class="wrap"><div class="section-head"><div><span class="eyebrow accent">07 / Método de estudo</span><h2>Estudar com<br>o Claude.</h2></div><p class="section-note">Cinco jeitos de transformar as gravações da RCC em repertório que você usa no trabalho. Cada cartão tem o prompt pronto — copie, troque o que está entre colchetes e cole numa conversa nova.</p></div><div class="estudo" id="estudo-lista">
+<section id="estudo"><div class="wrap"><div class="section-head"><div><span class="eyebrow accent">07 / Método de estudo</span><h2>Estudar com<br>o Claude.</h2></div><p class="section-note">Cinco jeitos de transformar as gravações da RCC em repertório que você usa no trabalho. Cada cartão tem o prompt pronto — copie, troque o que está entre colchetes e cole numa conversa nova.<br><a class="estudo-cta" href="estudos/">Abrir a trilha gamificada de estudo de campanha →</a></p></div><div class="estudo" id="estudo-lista">
 <article class="met"><span class="met-num">01</span><h3>Material extenso vira resumo útil</h3><p>Anexe o PDF, a apostila ou a transcrição da oficina e peça a estrutura, não o resumo bonitinho.</p><div class="met-prompt"><code></code><button type="button" class="met-copiar">Copiar</button></div></article>
 <article class="met"><span class="met-num">02</span><h3>Modo socrático: pergunta em vez de resposta</h3><p>Serve para o que você precisa entender de verdade, não só consultar. Força você a chegar na conclusão.</p><div class="met-prompt"><code></code><button type="button" class="met-copiar">Copiar</button></div></article>
 <article class="met"><span class="met-num">03</span><h3>Cronograma em cima do que você tem</h3><p>Com 27 gravações na fila, a ordem importa mais que a disciplina.</p><div class="met-prompt"><code></code><button type="button" class="met-copiar">Copiar</button></div></article>
