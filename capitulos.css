@@ -102,3 +102,8 @@ html:has(body.novo)::after{opacity:.45}
 /* ---------- modal: video sem estourar a largura ---------- */
 .novo .modal video,.novo .modal img,.novo .modal iframe{max-width:100%}
 .novo .modal video{height:auto}
+
+/* ---------- menu espalhado: o nome gigante logo abaixo ja assina ---------- */
+.novo header .nav{flex:1;display:flex;justify-content:space-between;gap:12px}
+.novo .nav a{font-size:13px}
+@media (max-width:760px){.novo .nav a{font-size:12px;letter-spacing:.02em}}
