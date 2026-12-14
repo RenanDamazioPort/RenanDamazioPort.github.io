@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tercera Juventud — Bluehook · Renan Damazio</title>
+<title>Tercera Juventud · Bluehook · Renan Damazio</title>
+<!--shell:head-->
+<script>(function(r){r.classList.add('js');try{if(!sessionStorage.getItem('rd-v'))r.classList.add('first-visit');if(sessionStorage.getItem('rd-t'))r.classList.add('is-arriving')}catch(e){}})(document.documentElement)</script>
+<meta name="theme-color" content="#0a0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="/dist/base.css?v=2">
+<link rel="stylesheet" href="/dist/case.css?v=2">
+<script type="module" src="/dist/app.js?v=2"></script>
+<!--/shell:head-->
 <meta name="description" content="Tercera Juventud: campanha, branding e desdobramentos criados no Bluehook para conectar gerações em Las Palmas de Gran Canaria.">
 <style>
 :root{--bg:#090909;--fg:#f5f2e9;--muted:#8d8d87;--line:#272724;--sun:#FCD404;--pad:clamp(20px,4vw,64px);--mono:"Courier New",monospace;--sans:Arial,Helvetica,sans-serif}
@@ -41,17 +52,39 @@ main{padding:70px var(--pad) 110px}
 @media(max-width:600px){main{padding-top:46px}.meta{grid-template-columns:1fr;gap:10px}.title{font-size:clamp(56px,17vw,110px)}.tj-copy{font-size:clamp(19px,5.6vw,27px)}.tj-grid-2,.tj-grid-3{grid-template-columns:1fr}.next{flex-direction:column;gap:12px}}
 @media(prefers-reduced-motion:reduce){.meta span{animation:none;opacity:1;transform:none}}
 </style>
-<link rel="stylesheet" href="/crt.css?v=2">
 </head>
-<body>
-<header class="top"><a href="/">← VOLTAR AO PORTFÓLIO</a><span>PROJETO / 06</span></header>
-<main>
+<body data-page="case" class="case-pad">
+<!--shell:nav-->
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="curtain" aria-hidden="true"><span></span></div>
+<div class="progress-bar" aria-hidden="true"></div>
+<header class="site-nav">
+  <a class="sn-brand" href="/" data-title="Renan Damazio" aria-label="Renan Damazio, página inicial"><i aria-hidden="true"></i>Renan Damazio</a>
+  <nav class="sn-links" aria-label="Menu principal">
+    <a class="roll" href="/#trabalhos"><span data-text="Trabalhos">Trabalhos</span></a>
+    <a class="roll" href="/sobre/" data-title="Sobre"><span data-text="Sobre">Sobre</span></a>
+    <a class="roll" href="#contato"><span data-text="Contato">Contato</span></a>
+  </nav>
+  <div class="sn-meta"><span class="time-wrap"><time data-clock>SP --:--</time></span><a class="roll" href="/#trabalhos"><span data-text="Ver todos">← Todos os trabalhos</span></a><button class="sn-menu mono" type="button" aria-expanded="false" aria-controls="menu-panel"><span>Menu</span></button></div>
+</header>
+<div class="menu-panel" id="menu-panel" hidden>
+  <nav aria-label="Menu">
+    <a href="/#trabalhos"><span class="mono">01</span>Trabalhos</a>
+    <a href="/#servicos"><span class="mono">02</span>Serviços</a>
+    <a href="/sobre/" data-title="Sobre"><span class="mono">03</span>Sobre</a>
+    <a href="/#contato"><span class="mono">04</span>Contato</a>
+  </nav>
+  <div class="mp-foot mono"><a href="https://wa.me/5511994064761" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://www.linkedin.com/in/reenandamazio/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/nan.damazio/" target="_blank" rel="noopener">Instagram ↗</a></div>
+</div>
+<span id="top"></span>
+<!--/shell:nav-->
+<main id="main">
 <p class="kicker">CASE · BLUEHOOK · LAS PALMAS DE GRAN CANARIA</p>
 <h1 class="title">Tercera Juventud</h1>
 <div class="meta"><span>CLIENTE — TERCERA JUVENTUD</span><span>PROGRAMA — BLUEHOOK</span><span>ANO — 2026</span><span>FUNÇÃO — DIREÇÃO DE ARTE · BRANDING</span></div>
 <figure class="tj-fig hero">
   <img src="/assets/tercera-juventud/kv-contagiosa.webp" fetchpriority="high" decoding="async" alt="Key Visual — La juventud es contagiosa">
-  <figcaption>KV principal da campanha — "La juventud es contagiosa."</figcaption>
+  <figcaption>KV principal da campanha: "La juventud es contagiosa."</figcaption>
 </figure>
 
   <section class="tj-sec">
@@ -59,7 +92,7 @@ main{padding:70px var(--pad) 110px}
     <h2>Em que momento ter 18 anos começou a parecer ter 81?</h2>
     <p class="tj-lead">“Unos desde hace poco. Otros desde hace mucho.”</p>
     <p class="tj-copy">Desenvolvido no programa <strong>Bluehook</strong>, este projeto parte de um contraste real em Las Palmas de Gran Canaria: de um lado, jovens presos no sofá acumulando <strong>31 horas por semana</strong> na tela do celular; do outro, pessoas da terceira idade cheias de energia, repertório e vontade de viver.</p>
-    <p class="tj-copy">O insight virou o coração da campanha: <strong>juventude não é idade, é forma de viver</strong> — e ela é contagiosa. Basta trocar 1 hora da sua semana por um encontro real.</p>
+    <p class="tj-copy">O insight virou o coração da campanha: <strong>juventude não é idade, é forma de viver</strong>, e ela é contagiosa. Basta trocar 1 hora da sua semana por um encontro real.</p>
     <div class="tj-grid-2">
       <figure class="tj-fig">
         <img loading="lazy" decoding="async" src="/assets/tercera-juventud/cover-bench.webp" alt="Jovem cansado no banco ao lado de idosa cheia de energia">
@@ -97,7 +130,7 @@ main{padding:70px var(--pad) 110px}
   <section class="tj-sec">
     <p class="tj-sec-kicker">03 / KEY VISUALS &amp; MÍDIA EXTERIOR</p>
     <h2>La juventud se contagia</h2>
-    <p class="tj-copy">Os KVs traduzem a troca real entre gerações em cenas cotidianas — do passeio na orla ao skate e ao surf — desdobrando-se para abrigos de ônibus e pontos urbanos da cidade.</p>
+    <p class="tj-copy">Os KVs traduzem a troca real entre gerações em cenas cotidianas, do passeio na orla ao skate e ao surf, e se desdobram para abrigos de ônibus e pontos urbanos da cidade.</p>
     <div class="tj-grid-3">
       <figure class="tj-fig">
         <img loading="lazy" decoding="async" src="/assets/tercera-juventud/kv-contagiosa.webp" alt="KV — La juventud es contagiosa">
@@ -123,7 +156,7 @@ main{padding:70px var(--pad) 110px}
   <section class="tj-sec">
     <p class="tj-sec-kicker">04 / ATIVAÇÃO NO BAIRRO &amp; ECOSSISTEMA INSTAGRAM</p>
     <h2>Da padaria e farmácia do bairro ao feed do Instagram</h2>
-    <p class="tj-copy"><em>"¿Y para hablar con los mayores?"</em> Transformamos a recomendação médica de sair e socializar em ação de rua — lambe-lambes pelo bairro e displays de balcão em padarias e farmácias — conectando com o ecossistema editorial no Instagram.</p>
+    <p class="tj-copy"><em>"¿Y para hablar con los mayores?"</em> Transformamos a recomendação médica de sair e socializar em ação de rua: lambe-lambes pelo bairro e displays de balcão em padarias e farmácias, conectados ao editorial do Instagram.</p>
     <div class="tj-grid-3 street">
       <figure class="tj-fig">
         <img loading="lazy" decoding="async" src="/assets/tercera-juventud/rua-carmen.webp" alt="Lambe-lambe — ¿Has visto a Carmen?">
@@ -174,9 +207,25 @@ main{padding:70px var(--pad) 110px}
     </div>
   </section>
 
-  <div class="note"><strong>Bluehook · Tercera Juventud</strong> — Projeto concebido e desenvolvido no Bluehook unindo estratégia, branding, direção de arte, OOH, ativação de rua e social.</div>
-  <div class="next"><span>RENAN DAMAZIO · DIRETOR DE ARTE</span><a href="/">VER TODOS OS PROJETOS →</a></div>
-</main>
-<script src="/crt-video.js?v=3" defer></script>
+  <div class="note"><strong>Bluehook · Tercera Juventud</strong>: projeto concebido e desenvolvido no Bluehook unindo estratégia, branding, direção de arte, OOH, ativação de rua e social.</div>
+  </main>
+<!--shell:footer-->
+<a class="case-next" href="/verao-premiado/" data-title="Verão Premiado" data-cursor="Próximo">
+  <span class="cn-top mono"><span>Próximo projeto</span><span>Febrafar</span></span>
+  <span class="cn-title">Verão Premiado →</span>
+  <span class="cn-media" aria-hidden="true"><img src="/assets/thumbs/chip-verao.webp" alt="" loading="lazy" data-no-zoom></span>
+</a>
+<footer class="site-footer" id="contato">
+  <div class="f-grid">
+    <div><b>Contato</b><a href="mailto:reenandamazio@live.com">E-mail</a><a href="https://wa.me/5511994064761" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div><b>Redes</b><a href="https://www.linkedin.com/in/reenandamazio/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/nan.damazio/" target="_blank" rel="noopener">Instagram</a></div>
+    <div><b>Navegação</b><a href="/#trabalhos">Trabalhos</a><a href="/sobre/">Sobre</a></div>
+    <div><b>Base</b><span>São Paulo, SP</span><time data-clock>SP --:--</time></div>
+  </div>
+  <span class="wordmark" aria-hidden="true">Renan Damazio</span>
+  <div class="f-base"><span>© 2026 Renan Damazio · Diretor de arte</span><a class="to-top" href="#top">Voltar ao topo ↑</a></div>
+</footer>
+<!--/shell:footer-->
+
 </body>
 </html>

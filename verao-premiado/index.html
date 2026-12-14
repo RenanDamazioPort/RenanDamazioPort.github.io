@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verão Premiado — Febrafar · Renan Damazio</title>
+<title>Verão Premiado · Febrafar · Renan Damazio</title>
+<!--shell:head-->
+<script>(function(r){r.classList.add('js');try{if(!sessionStorage.getItem('rd-v'))r.classList.add('first-visit');if(sessionStorage.getItem('rd-t'))r.classList.add('is-arriving')}catch(e){}})(document.documentElement)</script>
+<meta name="theme-color" content="#0a0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="/dist/base.css?v=2">
+<link rel="stylesheet" href="/dist/case.css?v=2">
+<script type="module" src="/dist/app.js?v=2"></script>
+<!--/shell:head-->
 <meta name="description" content="Rebranding nacional do Verão Premiado 2026, da Febrafar, e criação do mascote Zé da Sorte. 54 redes, 2.009 lojas e 7.724 balconistas inscritos.">
 <link rel="canonical" href="https://renandamazio.com.br/verao-premiado/">
 <meta property="og:type" content="article">
@@ -18,7 +29,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#090909;--fg:#f5f2e9;--soft:#c7c5bd;--muted:#a9a79f;--line:#272724;--sol:#ffd60a;--mar:#0b5fe0;--noite:#0a2350;--gelo:#bfe3ff;
 --pad:clamp(16px,4vw,64px);--gap:clamp(10px,1.3vw,20px);--mono:"JetBrains Mono",monospace;--sans:Archivo,Arial,sans-serif}
@@ -80,9 +90,32 @@ figcaption{font:500 12px/1.5 var(--mono);color:var(--muted);padding-top:10px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
-<header class="top"><a href="/#work">← Voltar aos projetos</a><span>Febrafar, 2026</span></header>
-<main>
+<body data-page="case" class="case-pad">
+<!--shell:nav-->
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="curtain" aria-hidden="true"><span></span></div>
+<div class="progress-bar" aria-hidden="true"></div>
+<header class="site-nav">
+  <a class="sn-brand" href="/" data-title="Renan Damazio" aria-label="Renan Damazio, página inicial"><i aria-hidden="true"></i>Renan Damazio</a>
+  <nav class="sn-links" aria-label="Menu principal">
+    <a class="roll" href="/#trabalhos"><span data-text="Trabalhos">Trabalhos</span></a>
+    <a class="roll" href="/sobre/" data-title="Sobre"><span data-text="Sobre">Sobre</span></a>
+    <a class="roll" href="#contato"><span data-text="Contato">Contato</span></a>
+  </nav>
+  <div class="sn-meta"><span class="time-wrap"><time data-clock>SP --:--</time></span><a class="roll" href="/#trabalhos"><span data-text="Ver todos">← Todos os trabalhos</span></a><button class="sn-menu mono" type="button" aria-expanded="false" aria-controls="menu-panel"><span>Menu</span></button></div>
+</header>
+<div class="menu-panel" id="menu-panel" hidden>
+  <nav aria-label="Menu">
+    <a href="/#trabalhos"><span class="mono">01</span>Trabalhos</a>
+    <a href="/#servicos"><span class="mono">02</span>Serviços</a>
+    <a href="/sobre/" data-title="Sobre"><span class="mono">03</span>Sobre</a>
+    <a href="/#contato"><span class="mono">04</span>Contato</a>
+  </nav>
+  <div class="mp-foot mono"><a href="https://wa.me/5511994064761" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://www.linkedin.com/in/reenandamazio/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/nan.damazio/" target="_blank" rel="noopener">Instagram ↗</a></div>
+</div>
+<span id="top"></span>
+<!--/shell:nav-->
+<main id="main">
 <div class="abre">
   <h1>Verão Premiado</h1>
   <div class="ficha"><span>Cliente <b>Febrafar</b></span><span>Direção de arte <b>Renan Damazio</b></span><span>Redação <b>David Douglas</b></span></div>
@@ -214,6 +247,22 @@ figcaption{font:500 12px/1.5 var(--mono);color:var(--muted);padding-top:10px}
   <nav class="links" aria-label="Contato"><a href="https://wa.me/5511994064761" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://www.linkedin.com/in/reenandamazio/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/nan.damazio/" target="_blank" rel="noopener">Instagram ↗</a></nav>
 </section>
 </main>
-<footer class="prox"><span>Renan Damazio, diretor de arte</span><a href="/vans-rpg/">Próximo case: OFF THE MAP →</a></footer>
+<!--shell:footer-->
+<a class="case-next" href="/vans-rpg/" data-title="Off the Map" data-cursor="Próximo">
+  <span class="cn-top mono"><span>Próximo projeto</span><span>Vans</span></span>
+  <span class="cn-title">Off the Map →</span>
+  <span class="cn-media" aria-hidden="true"><img src="/assets/thumbs/chip-vans.webp" alt="" loading="lazy" data-no-zoom></span>
+</a>
+<footer class="site-footer" id="contato">
+  <div class="f-grid">
+    <div><b>Contato</b><a href="mailto:reenandamazio@live.com">E-mail</a><a href="https://wa.me/5511994064761" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div><b>Redes</b><a href="https://www.linkedin.com/in/reenandamazio/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/nan.damazio/" target="_blank" rel="noopener">Instagram</a></div>
+    <div><b>Navegação</b><a href="/#trabalhos">Trabalhos</a><a href="/sobre/">Sobre</a></div>
+    <div><b>Base</b><span>São Paulo, SP</span><time data-clock>SP --:--</time></div>
+  </div>
+  <span class="wordmark" aria-hidden="true">Renan Damazio</span>
+  <div class="f-base"><span>© 2026 Renan Damazio · Diretor de arte</span><a class="to-top" href="#top">Voltar ao topo ↑</a></div>
+</footer>
+<!--/shell:footer-->
 </body>
 </html>

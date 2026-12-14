@@ -8,7 +8,18 @@
 <meta property="og:description" content="Uma caixa de tênis que vira o escudo do mestre de um RPG urbano e cyberpunk, feito para jogar na rua.">
 <meta property="og:image" content="https://renandamazio.com.br/assets/vans-rpg/vans-rpg-capa-cidade-1200.jpg">
 <meta property="og:type" content="website">
-<title>OFF THE MAP — Vans Tabletop RPG — Renan Damazio</title>
+<title>OFF THE MAP · Vans Tabletop RPG · Renan Damazio</title>
+<!--shell:head-->
+<script>(function(r){r.classList.add('js');try{if(!sessionStorage.getItem('rd-v'))r.classList.add('first-visit');if(sessionStorage.getItem('rd-t'))r.classList.add('is-arriving')}catch(e){}})(document.documentElement)</script>
+<meta name="theme-color" content="#0a0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="/dist/base.css?v=2">
+<link rel="stylesheet" href="/dist/case.css?v=2">
+<script type="module" src="/dist/app.js?v=2"></script>
+<!--/shell:head-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
@@ -87,8 +98,6 @@ main{padding:0 var(--pad) 110px}
 @media(max-width:900px){.decis{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.proc,.usar,.decis,.ficha{grid-template-columns:1fr}.ficha div:nth-child(odd){border-right:0}}
 
-
-
 /* CAPITULOS */
 .credits{padding-top:110px}.credits h3.sub{margin-top:0}
 .cnav{position:sticky;top:var(--toph,50px);z-index:9;display:flex;gap:6px;overflow-x:auto;padding:10px var(--pad);background:rgba(5,8,7,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);font:10px var(--mono);letter-spacing:.08em;scrollbar-width:none}
@@ -120,7 +129,6 @@ h3.sub::before{content:"";width:28px;height:1px;background:var(--red)}
 .refs-games small{display:inline;margin:0 14px 0 0}
 @media(max-width:900px){.refs{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.refs{grid-template-columns:1fr}}
-
 
 /* GALERIAS */
 .gal{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;margin:72px 0 0;align-items:start}
@@ -162,7 +170,6 @@ main img{cursor:zoom-in}
 .hero-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 20px;background:linear-gradient(180deg,rgba(5,8,7,0),rgba(5,8,7,.94))}
 .hero-card h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(40px,4.4vw,72px);line-height:1;text-transform:uppercase}
 .hero-card p{margin:8px 0 0;font:11px var(--mono);letter-spacing:.08em;color:var(--red);text-transform:uppercase}
-
 
 /* FICHAS + CAIXA */
 .sheets{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -337,7 +344,6 @@ h3.sub{margin-top:70px;margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){.hero-bg{transform:none;animation:none}}
 
-
 /* Ambient illustrations across chapter 01, separate from editorial text */
 :root{--case-content-width:1080px}
 main .chap>.chap-h,main .chap>.copy-frame,main .chap>.steps,main .chap>.proc,main .chap>.gal,main .chap>.shots,main .chap>.sheets,main .chap>.spin,main .chap>.type-row,main .chap>.decis,main .chap>.heroes,main .chap>.city,main .chap>.ficha,main .chap>.shot{
@@ -397,11 +403,33 @@ video{display:block;width:100%;height:auto;object-fit:contain;background:#000}
 #universo > .project-logo img{background:#000}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}.meta span{animation:none;opacity:1;transform:none;filter:none}</style></noscript>
-<link rel="stylesheet" href="/crt.css?v=2">
 </head>
-<body>
+<body data-page="case">
+<!--shell:nav-->
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="curtain" aria-hidden="true"><span></span></div>
+<div class="progress-bar" aria-hidden="true"></div>
+<header class="site-nav">
+  <a class="sn-brand" href="/" data-title="Renan Damazio" aria-label="Renan Damazio, página inicial"><i aria-hidden="true"></i>Renan Damazio</a>
+  <nav class="sn-links" aria-label="Menu principal">
+    <a class="roll" href="/#trabalhos"><span data-text="Trabalhos">Trabalhos</span></a>
+    <a class="roll" href="/sobre/" data-title="Sobre"><span data-text="Sobre">Sobre</span></a>
+    <a class="roll" href="#contato"><span data-text="Contato">Contato</span></a>
+  </nav>
+  <div class="sn-meta"><span class="time-wrap"><time data-clock>SP --:--</time></span><a class="roll" href="/#trabalhos"><span data-text="Ver todos">← Todos os trabalhos</span></a><button class="sn-menu mono" type="button" aria-expanded="false" aria-controls="menu-panel"><span>Menu</span></button></div>
+</header>
+<div class="menu-panel" id="menu-panel" hidden>
+  <nav aria-label="Menu">
+    <a href="/#trabalhos"><span class="mono">01</span>Trabalhos</a>
+    <a href="/#servicos"><span class="mono">02</span>Serviços</a>
+    <a href="/sobre/" data-title="Sobre"><span class="mono">03</span>Sobre</a>
+    <a href="/#contato"><span class="mono">04</span>Contato</a>
+  </nav>
+  <div class="mp-foot mono"><a href="https://wa.me/5511994064761" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://www.linkedin.com/in/reenandamazio/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/nan.damazio/" target="_blank" rel="noopener">Instagram ↗</a></div>
+</div>
+<span id="top"></span>
+<!--/shell:nav-->
 <div class="home-glitch-bg" aria-hidden="true"></div>
-<header class="top"><a href="/">← VOLTAR AO PORTFÓLIO</a><span>PROJETO / 03</span></header>
 
 <section class="hero">
 <div class="hero-bg" role="img" aria-label="Ilustração de Redline, Kitsune e Null em um beco cyberpunk vermelho e preto"></div>
@@ -414,7 +442,7 @@ video{display:block;width:100%;height:auto;object-fit:contain;background:#000}
 <div class="meta-wrap"><div class="meta"><span>PROJETO — AUTORAL / CONCEITUAL</span><span>ANO — 2026</span><span>FUNÇÃO — DIREÇÃO DE ARTE · EMBALAGEM · IA</span></div></div>
 
 <nav class="cnav" aria-label="Capítulos"><a href="#ideia">01 A ideia</a><a href="#processo">02 Processo</a><a href="#universo">03 Universo</a><a href="#herois">04 Heróis</a><a href="#jogo">05 O jogo</a><a href="#bastidores">06 Bastidores</a></nav>
-<main>
+<main id="main">
 <section class="chap" id="ideia">
 <header class="chap-h reveal"><span class="chap-n">01</span><h2>A ideia</h2><p>E se a caixa do tênis fosse o começo da aventura?</p></header>
 
@@ -436,7 +464,7 @@ video{display:block;width:100%;height:auto;object-fit:contain;background:#000}
 </div></div>
 <div class="copy-frame reveal">
 <div class="copy">
-<p>A Vans sempre viveu fora do comum: <em>Off The Wall</em>. <strong>OFF THE MAP</strong> leva essa atitude para outro território, o RPG de mesa — aquele jogo em que um grupo cria uma história junto, cada um interpretando um personagem, guiado por um mestre que narra o mundo e decide o que acontece.</p>
+<p>A Vans sempre viveu fora do comum: <em>Off The Wall</em>. <strong>OFF THE MAP</strong> leva essa atitude para outro território, o RPG de mesa, aquele jogo em que um grupo cria uma história junto, cada um interpretando um personagem, guiado por um mestre que narra o mundo e decide o que acontece.</p>
 <p>A sacada está na embalagem. A caixa do tênis vira o escudo do mestre: a barreira de papelão que ele usa para esconder os dados e consultar as regras durante a partida. Por fora, é a identidade da campanha. Por dentro, é o manual do jogo.</p>
 <p>O cenário é uma cidade cyberpunk, e o tabuleiro é a própria rua. Você compra o tênis e leva junto o começo de uma partida.</p>
 <p class="note">Projeto conceitual autoral, sem parceria oficial com a marca.</p>
@@ -583,8 +611,24 @@ video{display:block;width:100%;height:auto;object-fit:contain;background:#000}
 
 <div class="talk reveal"><h2>Quer ver o próximo?</h2><nav><a href="https://wa.me/5511994064761" target="_blank" rel="noopener">WHATSAPP ↗</a><a href="https://www.linkedin.com/in/reenandamazio/" target="_blank" rel="noopener">LINKEDIN ↗</a><a href="https://www.instagram.com/nan.damazio/" target="_blank" rel="noopener">INSTAGRAM ↗</a></nav></div>
 
-<div class="next"><span>RENAN DAMAZIO · DIRETOR DE ARTE</span><a href="/">VER TODOS OS PROJETOS →</a></div>
 </main>
+<!--shell:footer-->
+<a class="case-next" href="/keune/" data-title="Keune Black Friday" data-cursor="Próximo">
+  <span class="cn-top mono"><span>Próximo projeto</span><span>Keune</span></span>
+  <span class="cn-title">Keune Black Friday →</span>
+  <span class="cn-media" aria-hidden="true"><img src="/assets/thumbs/chip-keune.webp" alt="" loading="lazy" data-no-zoom></span>
+</a>
+<footer class="site-footer" id="contato">
+  <div class="f-grid">
+    <div><b>Contato</b><a href="mailto:reenandamazio@live.com">E-mail</a><a href="https://wa.me/5511994064761" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div><b>Redes</b><a href="https://www.linkedin.com/in/reenandamazio/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/nan.damazio/" target="_blank" rel="noopener">Instagram</a></div>
+    <div><b>Navegação</b><a href="/#trabalhos">Trabalhos</a><a href="/sobre/">Sobre</a></div>
+    <div><b>Base</b><span>São Paulo, SP</span><time data-clock>SP --:--</time></div>
+  </div>
+  <span class="wordmark" aria-hidden="true">Renan Damazio</span>
+  <div class="f-base"><span>© 2026 Renan Damazio · Diretor de arte</span><a class="to-top" href="#top">Voltar ao topo ↑</a></div>
+</footer>
+<!--/shell:footer-->
 <script>
 (function(){
   var els=document.querySelectorAll('.reveal');
@@ -628,6 +672,6 @@ button.addEventListener('click',function(){video.play().catch(function(){button.
 video.addEventListener('play',function(){button.hidden=true});
 video.addEventListener('ended',function(){button.hidden=false});
 });
-</script><script src="/crt-video.js?v=3" defer></script>
+</script>
 </body>
 </html>

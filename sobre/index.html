@@ -3,62 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sobre mim — Renan Damazio</title>
-<meta name="description" content="Conheça Renan Damazio, designer e diretor de arte em São Paulo. Trajetória, formação e trabalho em campanhas, branding e comunicação digital.">
+<title>Sobre · Renan Damazio, Diretor de Arte</title>
+<!--shell:head-->
+<script>(function(r){r.classList.add('js');try{if(!sessionStorage.getItem('rd-v'))r.classList.add('first-visit');if(sessionStorage.getItem('rd-t'))r.classList.add('is-arriving')}catch(e){}})(document.documentElement)</script>
+<meta name="theme-color" content="#0a0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="/dist/base.css?v=2">
+<link rel="stylesheet" href="/dist/case.css?v=2">
+<script type="module" src="/dist/app.js?v=2"></script>
+<!--/shell:head-->
+<meta name="description" content="Conheça Renan Damazio, diretor de arte em São Paulo. Trajetória, formação e trabalho em campanhas, branding e IA aplicada à criação.">
+<link rel="canonical" href="https://renandamazio.com.br/sobre/">
+<link rel="preload" as="image" href="/assets/photos/renan-retrato.webp">
 <style>
-:root{color-scheme:dark;--bg:#090b0a;--fg:#f3f1e9;--muted:#aaaDA7;--line:#30342e;--accent:#d5ff39;--pad:clamp(22px,4vw,76px)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--accent);outline-offset:6px}a:hover{color:var(--accent)}
-header{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px var(--pad);border-bottom:1px solid var(--line)}.brand strong{font-size:22px;letter-spacing:-.7px}.brand small{display:block;font:10px "Courier New",monospace;letter-spacing:1.3px;margin-top:3px}nav{display:flex;gap:30px;font:12px "Courier New",monospace}nav [aria-current]{color:var(--accent)}
-main{max-width:1760px;margin:auto;padding:58px var(--pad) 0}.eyebrow,.label{font:11px "Courier New",monospace;letter-spacing:1.3px;text-transform:uppercase}.eyebrow{display:flex;justify-content:space-between;color:var(--muted);gap:20px}h1{font-size:clamp(58px,9.5vw,156px);line-height:.92;letter-spacing:-.07em;margin:42px 0 56px;font-weight:700}
-.intro{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:clamp(36px,7vw,116px);align-items:start}.portrait{margin:0;position:sticky;top:32px}.portrait img{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 55%;background:#161916}.portrait figcaption{color:var(--muted);font:11px "Courier New",monospace;margin-top:16px;line-height:1.6}.bio{padding-top:4px}.bio .lead{font-size:clamp(25px,2.7vw,42px);line-height:1.22;letter-spacing:-.035em;margin:0 0 30px}.bio p{font-size:clamp(18px,1.55vw,24px);line-height:1.55;color:#c1c4bd;margin:0 0 24px}.bio .signature{color:var(--fg)}.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:36px}.tags span{padding:10px 13px;border:1px solid var(--line);font:11px "Courier New",monospace}
-.details{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,116px);margin-top:100px;padding:38px 0 70px;border-top:1px solid var(--line)}h2{font-size:32px;letter-spacing:-1px;margin:0 0 32px}.entry{padding:22px 0;border-top:1px solid var(--line)}.entry h3{font-size:21px;margin:0 0 7px;font-weight:500}.entry p{font-size:16px;line-height:1.5;color:var(--muted);margin:8px 0 0}.entry time,.entry .date{font:12px "Courier New",monospace;color:var(--muted)}.courses{margin-top:45px}.courses ul{list-style:none;padding:0;margin:0}.courses li{padding:14px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.6}.courses li span{display:block;color:var(--muted);font-size:14px}.tools{padding-top:30px}.tools p{font-size:17px;line-height:1.7;color:var(--muted)}
-.contact{padding:48px 0 64px;border-top:1px solid var(--line)}.contact h2{font-size:clamp(36px,5vw,76px);letter-spacing:-.05em;margin:20px 0 32px}.contact-links{display:flex;flex-wrap:wrap;gap:24px 40px;font-size:clamp(16px,1.8vw,24px)}.contact-links a{border-bottom:1px solid var(--line);padding-bottom:8px;overflow-wrap:anywhere}footer{display:flex;justify-content:space-between;gap:20px;padding:24px var(--pad);border-top:1px solid var(--line);font:11px "Courier New",monospace;color:var(--muted)}
-@media(max-width:700px){header{padding-block:20px;align-items:start}.brand strong{font-size:18px}nav{gap:15px;font-size:10px;flex-wrap:wrap;justify-content:flex-end}main{padding-top:32px}.eyebrow{font-size:10px}h1{margin:32px 0 36px}.intro,.details{grid-template-columns:1fr}.portrait{max-width:420px;position:static}.details{margin-top:58px;padding-bottom:40px;gap:44px}.bio .lead{margin-bottom:24px}footer{flex-direction:column}.contact-links{flex-direction:column;align-items:start}}
+main{padding-left:var(--pad);padding-right:var(--pad)}
+.ab-kicker{display:flex;justify-content:space-between;gap:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted)}
+.ab-title{margin:clamp(28px,5vw,70px) 0 clamp(40px,6vw,90px);font:900 clamp(70px,15.5vw,280px)/.8 var(--display);font-stretch:75%;letter-spacing:-.04em;text-transform:uppercase}
+.ab-intro{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(28px,6vw,110px);align-items:start}
+.ab-photo{position:sticky;top:calc(var(--nav-h) + 20px);margin:0}
+.ab-photo .frame{overflow:hidden;aspect-ratio:4/5;border-radius:4px;background:var(--bg-2)}
+.ab-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.ab-photo figcaption{margin-top:12px;color:var(--muted)}
+.ab-bio .ab-lead{margin:0 0 clamp(30px,4vw,56px);font:600 clamp(30px,3.6vw,62px)/1.04 var(--display);letter-spacing:-.04em}
+.ab-bio p{margin:0 0 22px;max-width:60ch;font-size:clamp(17px,1.35vw,21px);line-height:1.55;color:var(--fg-2)}
+.ab-bio .sign{color:var(--fg);font-weight:600}
+.ab-tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:0;list-style:none}
+.ab-tags li{padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:10px;color:var(--fg-2)}
+.ab-sec{margin-top:clamp(90px,11vw,180px)}
+.ab-sec-head{display:grid;grid-template-columns:80px 1fr;gap:20px;align-items:end;padding-bottom:clamp(20px,3vw,40px);border-bottom:1px solid var(--line)}
+.ab-sec-head .mono{color:var(--muted)}
+.ab-sec-head h2{margin:0;font:800 clamp(44px,7vw,120px)/.88 var(--display);letter-spacing:-.05em}
+.xp{list-style:none;margin:0;padding:0}
+.xp li{display:grid;grid-template-columns:80px minmax(0,1.1fr) minmax(0,1fr) 180px;gap:20px;align-items:baseline;padding:clamp(22px,2.6vw,36px) 0;border-bottom:1px solid var(--line);transition:padding .5s var(--ease)}
+.xp li:hover{padding-left:12px}
+.xp .n{color:var(--muted)}
+.xp h3{margin:0;font:800 clamp(28px,3.2vw,54px)/.95 var(--display);letter-spacing:-.04em;transition:color .3s}
+.xp li:hover h3{color:var(--acid)}
+.xp .role{display:block;margin-top:10px;color:var(--fg)}
+.xp p{margin:0;color:var(--fg-2);font-size:16px;line-height:1.5}
+.xp time{color:var(--muted);text-align:right}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin-top:clamp(28px,3vw,48px)}
+.edu article{padding-top:16px;border-top:1px solid var(--line)}
+.edu h3{margin:0 0 10px;font:700 clamp(20px,1.7vw,28px)/1.1 var(--display);letter-spacing:-.025em}
+.edu p{margin:0;color:var(--fg-2);font-size:15px;line-height:1.5}
+.edu .mono{display:block;margin-top:12px;color:var(--muted)}
+.ab-cta{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:30px;align-items:end;margin-top:clamp(90px,11vw,180px);padding:clamp(40px,5vw,80px) 0;border-top:1px solid var(--line)}
+.ab-cta h2{margin:0;font:900 clamp(48px,7.4vw,130px)/.86 var(--display);font-stretch:85%;letter-spacing:-.05em;text-transform:uppercase}
+.ab-cta .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+@media (max-width:900px){
+  .ab-intro{grid-template-columns:1fr}
+  .ab-photo{position:relative;top:0;max-width:440px}
+  .xp li{grid-template-columns:40px 1fr;row-gap:10px}
+  .xp p,.xp time{grid-column:2;text-align:left}
+  .edu{grid-template-columns:1fr}
+  .ab-sec-head{grid-template-columns:1fr}
+  .ab-cta{grid-template-columns:1fr}
+  .ab-cta .actions{justify-content:flex-start}
+}
 </style>
-<link rel="stylesheet" href="/crt.css?v=2">
 </head>
-<body>
-<header><a class="brand" href="/"><strong>Renan Damazio</strong><small>DIRETOR DE ARTE</small></a><nav aria-label="Menu principal"><a href="/#work">PROJETOS</a><a href="/sobre/" aria-current="page">SOBRE MIM</a><a href="#contato">CONTATO</a></nav></header>
-<main>
-<div class="eyebrow"><span>Sobre mim</span><span>São Paulo · Brasil</span></div>
-<h1>RENAN<br>DAMAZIO.</h1>
-<section class="intro" aria-label="Apresentação">
-<figure class="portrait"><img loading="lazy" decoding="async" id="portrait" width="865" height="1536" alt="Renan Damazio, sentado, usando uma camisa estampada"><figcaption>DESIGNER · DIREÇÃO DE ARTE · BRANDING</figcaption></figure>
-<div class="bio">
-<p class="lead">Da primeira ideia às peças que vão para a rua.</p>
-<p>Sou designer e diretor de arte em São Paulo. Trabalho com campanhas, key visuals e identidades visuais, conectando conceito, marca e comunicação digital.</p>
-<p>Minha trajetória passa por Goomark, Eloca, C3 Group e Febrafar. Nesse caminho, criei de landing pages e peças para redes sociais a campanhas e apresentações de conceitos criativos, em colaboração com equipes de marketing e produção audiovisual.</p>
-<p>Tenho formação em Design Gráfico e pós-graduação em Comunicação Digital, Branding e Storytelling pela PUCPR. Essa base acompanha meu trabalho desde a construção da ideia até os desdobramentos de cada projeto.</p>
-<p>Também uso inteligência artificial no processo de criação, junto das ferramentas de design, edição de vídeo e apresentação.</p>
-<p class="signature">Boas ideias primeiro. Execução logo depois.</p>
-<div class="tags"><span>DIREÇÃO DE ARTE</span><span>CAMPANHAS</span><span>IDENTIDADE VISUAL</span><span>BRANDING</span><span>COMUNICAÇÃO DIGITAL</span></div>
+<body data-page="sobre" class="case-pad">
+<!--shell:nav-->
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="curtain" aria-hidden="true"><span></span></div>
+<div class="progress-bar" aria-hidden="true"></div>
+<header class="site-nav">
+  <a class="sn-brand" href="/" data-title="Renan Damazio" aria-label="Renan Damazio, página inicial"><i aria-hidden="true"></i>Renan Damazio</a>
+  <nav class="sn-links" aria-label="Menu principal">
+    <a class="roll" href="/#trabalhos"><span data-text="Trabalhos">Trabalhos</span></a>
+    <a class="roll" href="/sobre/" data-title="Sobre" aria-current="page"><span data-text="Sobre">Sobre</span></a>
+    <a class="roll" href="#contato"><span data-text="Contato">Contato</span></a>
+  </nav>
+  <div class="sn-meta"><span class="time-wrap"><time data-clock>SP --:--</time></span><a class="roll" href="/#trabalhos"><span data-text="Ver todos">← Todos os trabalhos</span></a><button class="sn-menu mono" type="button" aria-expanded="false" aria-controls="menu-panel"><span>Menu</span></button></div>
+</header>
+<div class="menu-panel" id="menu-panel" hidden>
+  <nav aria-label="Menu">
+    <a href="/#trabalhos"><span class="mono">01</span>Trabalhos</a>
+    <a href="/#servicos"><span class="mono">02</span>Serviços</a>
+    <a href="/sobre/" data-title="Sobre"><span class="mono">03</span>Sobre</a>
+    <a href="/#contato"><span class="mono">04</span>Contato</a>
+  </nav>
+  <div class="mp-foot mono"><a href="https://wa.me/5511994064761" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://www.linkedin.com/in/reenandamazio/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/nan.damazio/" target="_blank" rel="noopener">Instagram ↗</a></div>
 </div>
-</section>
-<div class="details">
-<section aria-labelledby="experiencia"><h2 id="experiencia">Experiência</h2>
-<article class="entry"><h3>Febrafar</h3><span class="date">02/2025 — 10/2026</span><p>Diretor de Arte Pleno</p><p>Comunicação de marca, campanhas e branding corporativo no associativismo farmacêutico.</p></article>
-<article class="entry"><h3>C3 Group</h3><span class="date">06/2024 — 01/2025</span><p>Diretor de Arte Sênior</p><p>Key visuals, campanhas publicitárias, redes sociais e apresentações de conceitos criativos. Apoio à equipe de vídeo.</p></article>
-<article class="entry"><h3>Eloca</h3><span class="date">06/2022 — 01/2024</span><p>Diretor de Arte Pleno</p><p>Materiais visuais e edição de vídeos para redes sociais e comunicação interna, junto à equipe de marketing.</p></article>
-<article class="entry"><h3>Goomark</h3><span class="date">02/2021 — 06/2022</span><p>Diretor de Arte</p><p>Peças digitais, landing pages e participação em testes A/B para campanhas de geração de leads.</p></article>
-</section>
-<div>
-<section aria-labelledby="formacao"><h2 id="formacao">Formação</h2>
-<article class="entry"><h3>Comunicação Digital, Branding e Storytelling</h3><p>Pós-graduação · PUCPR</p><p>Concluída</p></article>
-<article class="entry"><h3>Design Gráfico</h3><p>UniDrummond</p><span class="date">2017 — 2018 · Concluído</span></article>
-</section>
-<section class="courses" aria-labelledby="cursos"><h2 id="cursos">Outros estudos</h2><ul>
-<li>Super Creative<span>Miami Ad School · 2026</span></li>
-<li>Projetos Integrados<span>Miami Ad School · 2025</span></li>
-</ul></section>
-<section class="tools" aria-labelledby="ferramentas"><h2 id="ferramentas">Ferramentas</h2><p>Pacote Adobe, Figma, Premiere Pro, PowerPoint e ferramentas de IA aplicadas à criação.</p></section>
-</div>
-</div>
-<section class="contact" id="contato"><span class="label">Vamos conversar</span><h2>Tem um projeto em mente?</h2><div class="contact-links"><a href="mailto:reenandamazio@live.com">reenandamazio@live.com ↗</a><a href="https://wa.me/5511994064761" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="https://www.linkedin.com/in/reenandamazio/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></section>
+<span id="top"></span>
+<!--/shell:nav-->
+<main id="main">
+  <div class="ab-kicker mono" data-reveal><span>Sobre mim</span><span>Diretor de arte</span><span>São Paulo, BR</span></div>
+  <h1 class="ab-title" data-split="chars">Renan Damazio</h1>
+
+  <section class="ab-intro" aria-label="Apresentação">
+    <figure class="ab-photo" data-reveal>
+      <div class="frame"><img src="/assets/photos/renan-retrato.webp" width="865" height="1536" fetchpriority="high" decoding="async" alt="Renan Damazio sentado, usando uma camisa estampada" data-no-zoom></div>
+      <figcaption class="mono">Designer · Direção de arte · Branding</figcaption>
+    </figure>
+    <div class="ab-bio">
+      <p class="ab-lead" data-split>Da primeira ideia às peças que vão para a rua.</p>
+      <p data-reveal>Sou designer e diretor de arte em São Paulo. Trabalho com campanhas, key visuals e identidades visuais, conectando conceito, marca e comunicação digital.</p>
+      <p data-reveal>Passei por Goomark, Eloca, C3 Group e Febrafar. Nesse caminho criei de landing pages e peças para redes a campanhas nacionais e apresentações de conceito, sempre junto com times de marketing e produção audiovisual.</p>
+      <p data-reveal>Sou formado em Design Gráfico e pós-graduado em Comunicação Digital, Branding e Storytelling pela PUCPR. Essa base me acompanha da construção da ideia aos desdobramentos de cada projeto.</p>
+      <p data-reveal>Uso inteligência artificial dentro do processo, junto das ferramentas de design, vídeo e apresentação. A IA é ferramenta: a direção continua sendo minha.</p>
+      <p class="sign" data-reveal>Boas ideias primeiro. Execução logo depois.</p>
+      <ul class="ab-tags mono" data-reveal><li>Direção de arte</li><li>Campanhas</li><li>Key visual</li><li>Identidade visual</li><li>Branding</li><li>IA aplicada</li></ul>
+    </div>
+  </section>
+
+  <section class="ab-sec" aria-labelledby="xp-title">
+    <header class="ab-sec-head"><span class="mono">(01)</span><h2 id="xp-title" data-split>Experiência</h2></header>
+    <ol class="xp">
+      <li data-reveal><span class="n mono">01</span><div><h3>Febrafar</h3><span class="role mono">Diretor de arte pleno</span></div><p>Comunicação de marca, campanhas e branding corporativo no associativismo farmacêutico. Rebranding do Verão Premiado.</p><time class="mono">02/2025 · 10/2026</time></li>
+      <li data-reveal><span class="n mono">02</span><div><h3>C3 Group</h3><span class="role mono">Diretor de arte sênior</span></div><p>Key visuals, campanhas publicitárias, redes sociais e apresentações de conceitos criativos. Apoio à equipe de vídeo.</p><time class="mono">06/2024 · 01/2025</time></li>
+      <li data-reveal><span class="n mono">03</span><div><h3>Eloca</h3><span class="role mono">Diretor de arte pleno</span></div><p>Materiais visuais e edição de vídeos para redes sociais e comunicação interna, junto à equipe de marketing.</p><time class="mono">06/2022 · 01/2024</time></li>
+      <li data-reveal><span class="n mono">04</span><div><h3>Goomark</h3><span class="role mono">Diretor de arte</span></div><p>Peças digitais, landing pages e testes A/B para campanhas de geração de leads.</p><time class="mono">02/2021 · 06/2022</time></li>
+    </ol>
+  </section>
+
+  <section class="ab-sec" aria-labelledby="edu-title">
+    <header class="ab-sec-head"><span class="mono">(02)</span><h2 id="edu-title" data-split>Formação</h2></header>
+    <div class="edu">
+      <article data-reveal><h3>Comunicação Digital, Branding e Storytelling</h3><p>Pós-graduação · PUCPR</p><span class="mono">Concluída</span></article>
+      <article data-reveal style="--d:.08s"><h3>Design Gráfico</h3><p>UniDrummond</p><span class="mono">2017 · 2018</span></article>
+      <article data-reveal style="--d:.16s"><h3>Super Creative e Projetos Integrados</h3><p>Miami Ad School</p><span class="mono">2025 · 2026</span></article>
+    </div>
+  </section>
+
+  <section class="ab-sec" aria-labelledby="tools-title">
+    <header class="ab-sec-head"><span class="mono">(03)</span><h2 id="tools-title" data-split>Ferramentas</h2></header>
+    <div class="edu">
+      <article data-reveal><h3>Design</h3><p>Pacote Adobe e Figma.</p></article>
+      <article data-reveal style="--d:.08s"><h3>Vídeo e apresentação</h3><p>Premiere Pro e PowerPoint.</p></article>
+      <article data-reveal style="--d:.16s"><h3>IA aplicada</h3><p>Ferramentas de imagem e vídeo com IA para personagem, cenário e escala de peças.</p></article>
+    </div>
+  </section>
+
+  <section class="ab-cta" aria-labelledby="cta-title">
+    <h2 id="cta-title" data-split>Tem um projeto em mente?</h2>
+    <div class="actions">
+      <a class="btn btn-solid magnetic" href="https://wa.me/5511994064761" target="_blank" rel="noopener" style="background:var(--acid);color:var(--ink);border-color:var(--acid)">WhatsApp <span aria-hidden="true">↗</span></a>
+      <a class="btn magnetic" href="mailto:reenandamazio@live.com">E-mail <span aria-hidden="true">↗</span></a>
+      <a class="btn magnetic" href="https://www.linkedin.com/in/reenandamazio/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
 </main>
-<footer><span>© 2026 RENAN DAMAZIO</span><a href="/#work">VER PROJETOS ↗</a></footer>
-<script>
-fetch('/assets/renan-original-20260909.b64').then(function(r){if(!r.ok)throw Error('Foto indisponível');return r.text()}).then(function(data){document.getElementById('portrait').src='data:image/jpeg;base64,'+data.trim()}).catch(function(){document.getElementById('portrait').alt='Retrato de Renan Damazio temporariamente indisponível'});
-</script>
-<script src="/crt-video.js?v=3" defer></script>
+<!--shell:footer-->
+
+<footer class="site-footer" id="contato">
+  <div class="f-grid">
+    <div><b>Contato</b><a href="mailto:reenandamazio@live.com">E-mail</a><a href="https://wa.me/5511994064761" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div><b>Redes</b><a href="https://www.linkedin.com/in/reenandamazio/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/nan.damazio/" target="_blank" rel="noopener">Instagram</a></div>
+    <div><b>Navegação</b><a href="/#trabalhos">Trabalhos</a><a href="/sobre/">Sobre</a></div>
+    <div><b>Base</b><span>São Paulo, SP</span><time data-clock>SP --:--</time></div>
+  </div>
+  <span class="wordmark" aria-hidden="true">Renan Damazio</span>
+  <div class="f-base"><span>© 2026 Renan Damazio · Diretor de arte</span><a class="to-top" href="#top">Voltar ao topo ↑</a></div>
+</footer>
+<!--/shell:footer-->
 </body>
 </html>

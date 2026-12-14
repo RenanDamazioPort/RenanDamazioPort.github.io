@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Camada compartilhada dos cases.
+   Cada case mantém o próprio CSS de layout; aqui entram tipografia,
+   navegação, lightbox e o bloco "próximo projeto".
+   ========================================================================== */
+body{--sans:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;font-family:var(--sans)}
+body>.top,body>header.top{display:none}
+.case-pad main{padding-top:calc(var(--nav-h) + 36px)}
+:root{--toph:var(--nav-h)}
+.nav-hidden{--toph:0px}
+.cnav{transition:top .6s var(--ease)}
+
+/* Títulos dos cases com o mesmo peso da home */
+main h1,.title{font-family:var(--display)!important;font-weight:850!important;letter-spacing:-.06em!important}
+main h2{font-family:var(--display);letter-spacing:-.045em}
+
+/* Imagens ampliáveis */
+img.zoomable{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:9980;display:grid;place-items:center;gap:14px;padding:64px 20px 28px;background:rgba(10,10,9,.94);backdrop-filter:blur(10px);opacity:0;transition:opacity .35s}
+.lightbox.is-open{opacity:1}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:min(94vw,1700px);max-height:calc(100dvh - 130px);object-fit:contain;transform:scale(.96);transition:transform .6s var(--ease)}
+.lightbox.is-open img{transform:none}
+.lb-close{position:fixed;top:16px;right:20px;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--fg)}
+.lb-close:hover{border-color:var(--acid);color:var(--acid)}
+.lb-cap{margin:0;color:var(--muted);text-align:center;max-width:80ch}
+
+/* Próximo projeto */
+.case-next{position:relative;display:block;margin:clamp(80px,10vw,160px) 0 0;padding:clamp(28px,4vw,56px) var(--pad) clamp(40px,5vw,80px);border-top:1px solid var(--line);overflow:hidden;isolation:isolate}
+.case-next .cn-top{display:flex;justify-content:space-between;gap:20px;color:var(--muted)}
+.case-next .cn-title{display:block;margin:clamp(24px,4vw,60px) 0 0;font:900 clamp(58px,11vw,200px)/.82 var(--display);letter-spacing:-.065em;font-stretch:88%;text-transform:uppercase;transition:color .5s var(--ease),transform .8s var(--ease)}
+.case-next .cn-media{position:absolute;right:var(--pad);top:50%;z-index:-1;width:min(42vw,620px);aspect-ratio:16/10;border-radius:4px;overflow:hidden;opacity:.0;transform:translateY(-40%) rotate(-3deg) scale(.9);transition:opacity .6s,transform .9s var(--ease)}
+.case-next .cn-media img{width:100%;height:100%;object-fit:cover}
+.case-next:hover .cn-title{color:var(--acid);transform:translateX(18px)}
+.case-next:hover .cn-media{opacity:1;transform:translateY(-50%) rotate(0) scale(1)}
+@media (hover:none){.case-next .cn-media{opacity:.35;transform:translateY(-50%)}}
