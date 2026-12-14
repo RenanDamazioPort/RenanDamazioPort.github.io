@@ -3,15 +3,10 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const TARGETS = [
-    'header .brand small',
-    '.nav a',
     '.hero-top > span',
     '.hero-cta',
     '.section-head > span',
-    '.project-title',
-    '.project-meta',
     '.skills span',
-    '.contact-links a',
     'footer span',
     '.modal-top > span',
     '.modal-top .close',

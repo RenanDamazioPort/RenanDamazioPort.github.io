@@ -1,0 +1,104 @@
+/* =====================================================================
+   Home em capítulos — carregado por último, só na home (body.novo).
+   O trabalho aparece primeiro, nítido e grande; a interface fica legível.
+   Para voltar ao visual anterior, basta remover o <link> deste arquivo.
+===================================================================== */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* textura de TV mais leve: continua no clima, sem cortar o texto */
+html:has(body.novo)::before{opacity:.4}
+html:has(body.novo)::after{opacity:.45}
+.novo .home-glitch-bg.is-work .gw-layer,
+.novo .home-glitch-bg.is-work .tech-burst-layer{opacity:0;transition:opacity .4s}
+
+.novo a:focus-visible,.novo button:focus-visible{outline:2px solid var(--acid);outline-offset:6px}
+
+/* ---------- entrada: nítida e curta, sem desfoque ---------- */
+.novo .reveal{filter:none;transform:translateY(14px);transition:opacity .5s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1)}
+.novo .reveal.is-visible{transform:none}
+.novo .project.reveal{opacity:1}
+.novo .project:first-child{transform:none}
+
+/* ---------- topo ---------- */
+.novo .nav a{font-size:12px;letter-spacing:.06em;padding:10px 0}
+.novo .brand small{font-size:11px;letter-spacing:.08em;color:#a9a79f}
+
+/* ---------- abertura ---------- */
+.novo .hero{border-bottom:0;padding-bottom:0;gap:clamp(18px,3vh,32px)}
+.novo .hero-top{font-size:12px;letter-spacing:.06em;color:#a9a79f}
+.novo .hero-nome{font-size:clamp(40px,10.5vw,196px);line-height:.84;letter-spacing:-.06em;margin-left:-.04em}
+.novo .hero-nome .l1{-webkit-text-stroke-width:clamp(1.2px,.16vw,2.6px)}
+.novo .hero-funcao{font-size:clamp(12px,1.15vw,16px);letter-spacing:.1em;line-height:1.4}
+
+/* ---------- capítulos ---------- */
+.novo .section-head{font-size:12px;letter-spacing:.06em}
+.novo .section-head .muted{color:#a9a79f}
+.novo #work{padding-top:clamp(28px,3.4vw,52px)}
+.novo #work .section-head{margin-bottom:clamp(18px,2vw,30px)}
+.novo .projects{gap:clamp(56px,7.5vw,124px) clamp(18px,2vw,30px)}
+.novo .project.is-destaque .visual{aspect-ratio:16/9;max-height:86vh}
+.novo .visual{border:0}
+.novo .project:hover .visual{box-shadow:none}
+.novo .project:hover .visual img{transform:scale(1.015)}
+.novo .visual:before{display:none}
+
+.novo .project-info{border-top:0;margin-top:0;padding-top:20px;gap:20px;align-items:flex-start}
+.novo .project-title{font-size:clamp(28px,3vw,52px);line-height:1}
+.novo .is-destaque .project-title{font-size:clamp(36px,6.4vw,116px);font-weight:900;line-height:.9;letter-spacing:-.06em}
+.novo .project-meta{font-size:12px;letter-spacing:.04em;line-height:1.55;color:#a9a79f;flex:none;max-width:48%}
+.novo .project-desc{font-size:clamp(16px,1.2vw,20px);color:#c7c5bd;margin-top:12px}
+.novo .project-cta{font-size:13px;letter-spacing:.05em;color:var(--papel);border-color:var(--acid);margin-top:20px;padding-bottom:7px}
+.novo .project-coming .project-cta{color:#a9a79f;border-color:transparent}
+
+/* ---------- o que eu faço: lista grande no lugar de três caixas ---------- */
+.novo .faco-lista{display:block;background:none}
+.novo .faco-lista li{background:none;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(14px,3vw,56px);align-items:end;
+  padding:clamp(24px,3vw,46px) 0;border-bottom:1px solid var(--line)}
+.novo .faco-lista li:first-child{padding-top:0}
+.novo .faco-lista li:last-child{border-bottom:0}
+.novo .faco-lista h3{font-size:clamp(32px,5.2vw,90px);font-weight:900;line-height:.92;letter-spacing:-.055em;text-wrap:balance}
+.novo .faco-lista p{font-size:clamp(16px,1.2vw,20px);color:#c7c5bd;max-width:46ch}
+
+/* ---------- sobre ---------- */
+.novo .btn-linha{font-size:13px;letter-spacing:.04em;padding:17px 22px}
+
+/* ---------- contato: capítulo final ---------- */
+.novo .contact{background:var(--acid);color:#0a0a0a;position:relative;z-index:2;padding-bottom:clamp(40px,5vw,76px)}
+.novo .contact .section-head{border-color:rgba(10,10,10,.35)}
+.novo .contact .section-head .muted{color:#0a0a0a}
+.novo .contact .dot{background:#0a0a0a;box-shadow:none}
+.novo .contact h2{font-size:clamp(42px,8.6vw,158px);line-height:.86;letter-spacing:-.065em}
+.novo .contact-body{grid-template-columns:1fr;gap:clamp(34px,5vw,80px)}
+.novo .contact-links{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;justify-self:start;gap:16px clamp(22px,3vw,48px);text-align:left}
+.novo .contact-links a{font-size:clamp(18px,1.7vw,28px);border-color:#0a0a0a}
+.novo .contact-links a:hover{color:#0a0a0a;border-color:transparent}
+.novo .contact-links a:first-child{background:#0a0a0a;color:var(--acid);padding:20px 28px;border:0}
+.novo .contact-links a:first-child:hover{background:#252521;color:var(--acid)}
+.novo .contact a:focus-visible{outline-color:#0a0a0a}
+.novo footer{font-size:12px;letter-spacing:.04em;color:#a9a79f}
+
+@media (max-width:900px){
+  .novo .faco-lista li{grid-template-columns:1fr;align-items:start}
+}
+@media (max-width:760px){
+  .novo .nav a{font-size:11px;letter-spacing:.02em}
+  .novo .nav-extra{display:none}
+  .novo .hero{padding:18px 16px 0;gap:16px}
+  .novo .hero-top{font-size:11px;letter-spacing:.02em;gap:8px}
+  .novo .hero-nome{font-size:clamp(30px,10.2vw,78px)}
+  .novo .hero-funcao{letter-spacing:.03em}
+  .novo #work{padding-top:24px}
+  .novo .section-head .muted{font-size:12px;letter-spacing:.02em}
+  .novo .is-destaque .project-title{font-size:clamp(38px,11vw,72px)}
+  .novo .project-info{flex-direction:column;gap:8px}
+  .novo .project-meta{text-align:left;max-width:none}
+  .novo .contact-links a:first-child{width:100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .novo .reveal{transform:none;transition:none}
+  .novo .visual img{transition:none;transform:none!important}
+}
+
+/* ---------- modal: video sem estourar a largura ---------- */
+.novo .modal video,.novo .modal img,.novo .modal iframe{max-width:100%}
+.novo .modal video{height:auto}
