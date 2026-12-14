@@ -94,7 +94,7 @@ main{display:block}
 .about{padding:clamp(60px,8vw,120px) var(--pad) clamp(90px,11vw,180px)}
 .about-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:clamp(28px,6vw,110px);align-items:start}
 .about-photo{position:sticky;top:calc(var(--nav-h) + 20px);margin:0;overflow:hidden;aspect-ratio:4/5;border-radius:4px;background:var(--bg-2)}
-.about-photo img{position:absolute;left:0;top:-10%;display:block;width:100%;height:120%;object-fit:cover;object-position:50% 40%}
+.about-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .about-statement{margin:0 0 clamp(40px,5vw,80px);font:600 clamp(28px,3.6vw,60px)/1.08 var(--display);letter-spacing:-.04em}
 .about-statement .sw{color:#3a3a36;transition:color .4s}
 .about-statement .sw.on{color:var(--fg)}
