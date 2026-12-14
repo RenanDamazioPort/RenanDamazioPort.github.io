@@ -36,7 +36,7 @@ html:has(body.novo)::after{opacity:.45}
 .novo #work{padding-top:clamp(28px,3.4vw,52px)}
 .novo #work .section-head{margin-bottom:clamp(18px,2vw,30px)}
 .novo .projects{gap:clamp(56px,7.5vw,124px) clamp(18px,2vw,30px)}
-.novo .project.is-destaque .visual{aspect-ratio:16/9;max-height:86vh}
+.novo .project.is-destaque .visual{aspect-ratio:16/9;max-height:none}
 .novo .visual{border:0}
 .novo .project:hover .visual{box-shadow:none}
 .novo .project:hover .visual img{transform:scale(1.015)}
