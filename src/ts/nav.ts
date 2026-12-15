@@ -42,6 +42,7 @@ export function initNav() {
 
   // âncoras internas com rolagem suave
   document.addEventListener('click', (e) => {
+    if (e.defaultPrevented) return;
     const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
     if (!a) return;
     const id = a.getAttribute('href')!;
