@@ -146,6 +146,19 @@ textarea{min-height:64px;resize:vertical}
 .method .item h3{font-size:22px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;align-items:center}
 .notice{color:#999e98;font-size:12px}
+.review{border:1px solid var(--lime);background:#151a12;border-radius:6px;padding:16px;display:grid;gap:12px}
+.review-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.review-eyebrow{font:700 10px/1 'Space Grotesk';letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.review-grade{font:700 34px/1 'Space Grotesk';letter-spacing:-.04em;color:var(--lime);white-space:nowrap}
+.review-grade small{font-size:13px;color:var(--sub)}
+.review-summary{font-size:14px;line-height:1.55;color:#e8eadf}
+.review-item{border-top:1px solid #39402f;padding-top:10px;display:grid;gap:4px}
+.review-item h4{margin:0;font:700 12px/1.3 'Space Grotesk';letter-spacing:.08em;text-transform:uppercase}
+.review-item h4 span{color:var(--lime)}
+.review-item p{margin:0;font-size:13.5px;line-height:1.55;color:#d7d9cf}
+.review-next{background:#101408;border:1px solid #39402f;border-radius:4px;padding:12px;font-size:13.5px;line-height:1.55}
+.review-next strong{color:var(--lime)}
+
 
 .footer{padding:42px 0 80px;display:flex;justify-content:space-between;gap:20px}.footer .brand{font-size:26px}
 .chip{display:inline-flex;gap:7px;align-items:center;color:#aeb2aa;font-size:11px}
@@ -330,6 +343,24 @@ var FICHA = [
   ["Sistema", "Como a ideia se desdobra em outros formatos?"],
   ["O que eu roubaria", "Qual princípio (não o visual) dá para levar para o seu trabalho?"]
 ];
+
+var REVIEWS = {
+  6: {
+    grade: "5,1",
+    date: "15/12/2026",
+    summary: "Pelo padrão de um diretor criativo de agência global, esta ficha ainda está em nível de observação, não de leitura criativa. Você reconheceu o assunto, mas não isolou a tensão cultural, o mecanismo da ideia nem a decisão de craft que torna a campanha memorável. Em uma Africa ou similar, “natural” e “ideia simples” seriam devolvidos na primeira revisão: são conclusões genéricas, não pensamento. A campanha é grande porque transforma nojo em prova e coragem de marca; sua análise ainda não chegou nessa camada.",
+    items: [
+      ["Problema", "6,5", "Direção certa, formulação fraca. “Mostrar que os ingredientes são naturais” é objetivo de comunicação, não problema. O problema era a desconfiança de que fast-food é artificial e cheio de conservantes, justamente quando o Burger King retirou conservantes artificiais do Whopper. Nomeie a tensão antes da solução."],
+      ["Público", "5,0", "“Público geral” não ajuda a decidir nada. O insight sobre hormônios e duração é bom, mas falta a pessoa concreta: quem gosta de fast-food, desconfia da categoria e precisa de uma prova para acreditar. Público bom muda a ideia; público genérico só preenche a ficha."],
+      ["Ideia", "3,5", "“Natural” é atributo, não ideia. A ideia é provar a ausência de conservantes mostrando o lanche apodrecer ao longo do tempo: se estraga, não está cheio de conservante. Sem esse mecanismo, sua resposta poderia servir para qualquer marca de salada."],
+      ["Recurso visual", "7,0", "Boa leitura de fundo escuro, luz e produto como herói. Mas você perdeu o recurso central: o tempo. O mofo crescendo em time-lapse transforma uma foto bonita em prova. Também faltou notar o contraste entre fotografia apetitosa e nojo, que é onde a peça prende o olho."],
+      ["Hierarquia", "4,5", "“Nada mais além do lanche” repete a resposta anterior e não responde à pergunta. A ordem é: primeiro o Whopper mofado, pelo choque; depois a passagem do tempo e a mensagem de que ele estraga por não ter conservantes artificiais; por último a marca assinando a coragem. Hierarquia é sequência de leitura, não ausência de elementos."],
+      ["Sistema", "5,5", "OOH e social fazem sentido, e sua frase chega perto do conceito. Mas sistema não é listar formatos. A força está em repetir a prova em filme, print, social e ponto de venda sem perder o choque. Corrija também a escrita: “estraga porque é natural”. Em direção de arte, texto mal revisado derruba a percepção da ideia."],
+      ["O que eu roubaria", "3,5", "“Ideia simples” é elogio, não princípio transferível. O que roubar é: não afirme o benefício, encene a prova. Melhor ainda, transforme a aparente fraqueza do produto na evidência da promessa. Isso você consegue aplicar em qualquer job; “ser simples”, sozinho, não orienta decisão nenhuma."]
+    ],
+    next: "Reescreva só Ideia e O que eu roubaria, uma frase cada, sem usar as palavras “natural” e “simples”. Se a frase continuar verdadeira para qualquer concorrente, ainda está genérica. Depois revise a ficha inteira procurando repetições: cada resposta precisa acrescentar uma camada nova."
+  }
+};
 var BOOKS = [
   [1, "Direção de Arte em Propaganda", "Newton Cesar · Senac", "Livro brasileiro sobre o ofício: layout, tipologia, mídia impressa e eletrônica"],
   [1, "Criatividade em Propaganda", "Roberto Menna Barreto · Summus", "Clássico brasileiro: criatividade como solução de problema, do briefing à ideia"],
@@ -632,6 +663,33 @@ function openFicha(i, btn){
     var ta = h("textarea"); ta.rows = 2; ta.value = data[k] || ""; ta.dataset.k = k;
     lab.appendChild(ta); body.appendChild(lab);
   });
+
+  var review = REVIEWS[i];
+  if (review){
+    var box = h("section","review");
+    var head = h("div","review-head");
+    var titleWrap = h("div");
+    titleWrap.appendChild(h("div","review-eyebrow","Crítica do diretor criativo · " + review.date));
+    titleWrap.appendChild(h("p","review-summary",review.summary));
+    head.appendChild(titleWrap);
+    var grade = h("div","review-grade",review.grade);
+    grade.appendChild(h("small",null," / 10"));
+    head.appendChild(grade);
+    box.appendChild(head);
+    review.items.forEach(function(item){
+      var row = h("div","review-item");
+      var title = h("h4",null,item[0] + " ");
+      title.appendChild(h("span",null,item[1]));
+      row.appendChild(title);
+      row.appendChild(h("p",null,item[2]));
+      box.appendChild(row);
+    });
+    var next = h("div","review-next");
+    next.appendChild(h("strong",null,"Próximo passo: "));
+    next.appendChild(document.createTextNode(review.next));
+    box.appendChild(next);
+    body.appendChild(box);
+  }
   var sv = h("button","btn","Salvar ficha"); sv.type = "submit"; sv.value = "save"; body.appendChild(sv);
   body.appendChild(h("p","notice","Dá para salvar pela metade e voltar depois. A ficha só vale XP quando as 7 respostas estiverem preenchidas."));
   $("ficha").returnValue = "";
