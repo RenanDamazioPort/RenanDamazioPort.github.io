@@ -19,52 +19,20 @@ main{display:block}
 .hero-name .line-2{display:flex;align-items:center;justify-content:flex-end;gap:.06em}
 .hero-name [data-split="chars"] .w>i{transition-duration:1.3s;transition-delay:calc(var(--i,0)*55ms + .1s)}
 .hero-name .line-1{display:flex;align-items:center;gap:.12em}
-/* Objetos no nome: outdoor (em cima) e TV (embaixo), na cor das letras, com peças dos cases na tela */
-.hero-obj{position:relative;flex:none;display:inline-block;color:var(--fg);transform:scale(0) rotate(var(--rot,0deg));transform-origin:50% 100%;transition:transform 1.2s var(--ease) var(--in,.55s)}
-.is-ready .hero-obj{transform:scale(1) rotate(var(--rot,0deg))}
-.hero-obj i{position:absolute;display:block;font-style:normal}
-.hero-obj .screen{position:absolute;overflow:hidden;background:#000}
-.hero-obj .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:objCycle 10s steps(1,end) infinite}
-.hero-obj .screen img:nth-child(1){animation-delay:0s}
-.hero-obj .screen img:nth-child(2){animation-delay:2s}
-.hero-obj .screen img:nth-child(3){animation-delay:4s}
-.hero-obj .screen img:nth-child(4){animation-delay:6s}
-.hero-obj .screen img:nth-child(5){animation-delay:8s}
-@keyframes objCycle{0%{opacity:1}20%{opacity:0}100%{opacity:0}}
-
-/* Outdoor: painel com moldura, luminárias, passarela e dois postes */
-.obj-billboard{width:1.2em;height:.74em;margin-left:.06em;--rot:-2deg;--in:.8s;animation:floatB 8s ease-in-out infinite}
-.obj-billboard .screen{left:0;right:0;top:.06em;height:.48em;border:.028em solid currentColor;border-radius:.012em;background:#111}
-.obj-billboard .screen img{animation-duration:12.5s}
-.obj-billboard .screen img:nth-child(2){animation-delay:2.5s}
-.obj-billboard .screen img:nth-child(3){animation-delay:5s}
-.obj-billboard .screen img:nth-child(4){animation-delay:7.5s}
-.obj-billboard .screen img:nth-child(5){animation-delay:10s}
-.obj-billboard .lamps{left:.12em;right:.12em;top:0;height:.06em;background:linear-gradient(currentColor,currentColor) 0 0/.12em .028em no-repeat,linear-gradient(currentColor,currentColor) 50% 0/.12em .028em no-repeat,linear-gradient(currentColor,currentColor) 100% 0/.12em .028em no-repeat,linear-gradient(currentColor,currentColor) .05em 0/.014em 100% no-repeat,linear-gradient(currentColor,currentColor) 50% 0/.014em 100% no-repeat,linear-gradient(currentColor,currentColor) calc(100% - .05em) 0/.014em 100% no-repeat}
-.obj-billboard .walk{left:-.03em;right:-.03em;top:.54em;height:.022em;background:currentColor;border-radius:.01em}
-.obj-billboard .pole{left:.3em;top:.56em;bottom:0;width:.04em;background:currentColor}
-.obj-billboard .pole.p2{left:auto;right:.3em}
-
-/* TV retrô: gabinete, tela arredondada, painel com botões e alto-falante, antena e pés */
-.obj-tv{width:1.3em;height:.72em;margin-right:.1em;--rot:-3deg;animation:floatA 7s ease-in-out infinite}
-.obj-tv::before{content:"";position:absolute;left:0;right:0;top:.07em;bottom:.05em;background:currentColor;border-radius:.07em}
-.obj-tv .screen{left:.045em;top:.115em;bottom:.095em;right:.3em;border-radius:.06em/.08em;box-shadow:inset 0 0 .05em rgba(0,0,0,.9)}
-.obj-tv .screen::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,0) 38%);pointer-events:none}
-.obj-tv .bars{inset:0;z-index:1;opacity:0;background:linear-gradient(90deg,#c0c0c0 0 14.28%,#c0c000 0 28.56%,#00c0c0 0 42.84%,#00c000 0 57.12%,#c000c0 0 71.4%,#c00000 0 85.68%,#0000c0 0);animation:tvStatic 2s steps(1,end) infinite}
-@keyframes tvStatic{0%,93%{opacity:0}94%,99%{opacity:1}100%{opacity:0}}
-.obj-tv .panel{position:absolute;right:.05em;top:.115em;bottom:.095em;width:.21em;display:flex;flex-direction:column;align-items:center;gap:.035em;padding-top:.02em}
-.obj-tv .knob{position:relative;width:.1em;height:.1em;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 .018em var(--bg)}
-.obj-tv .knob::after{content:"";position:absolute;left:50%;top:.015em;width:.016em;height:.04em;margin-left:-.008em;background:currentColor;border-radius:.01em}
-.obj-tv .knob:nth-child(2)::after{transform:rotate(60deg);transform-origin:50% .035em}
-.obj-tv .grille{position:relative;width:.15em;flex:1;background:repeating-linear-gradient(to bottom,var(--bg) 0 .014em,transparent .014em .034em);margin-bottom:.02em}
-.obj-tv .antenna{left:50%;top:-.08em;width:0;height:.16em}
-.obj-tv .antenna::before,.obj-tv .antenna::after{content:"";position:absolute;bottom:0;left:-.008em;width:.016em;height:.17em;background:currentColor;transform-origin:50% 100%;border-radius:.01em}
-.obj-tv .antenna::before{transform:rotate(-42deg)}
-.obj-tv .antenna::after{transform:rotate(38deg)}
-.obj-tv .leg{left:.16em;bottom:0;width:.07em;height:.06em;background:currentColor;border-radius:0 0 .02em .02em;transform:skewX(12deg)}
-.obj-tv .leg.l2{left:auto;right:.16em;transform:skewX(-12deg)}
-@keyframes floatA{50%{translate:0 -.035em}}
-@keyframes floatB{50%{translate:.02em .03em}}
+/* Imagens soltas no nome: deitada em cima; quadrada e em pé embaixo. Peças de dentro dos cases. */
+.hero-pic{position:relative;flex:none;display:inline-block;overflow:hidden;border-radius:.02em;background:var(--bg-2);transform:scale(0) rotate(var(--rot,0deg));transition:transform 1.2s var(--ease) var(--in,.55s);animation:picFloat var(--fd,7s) ease-in-out infinite}
+.is-ready .hero-pic{transform:scale(1) rotate(var(--rot,0deg))}
+.hero-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:picCycle 10s steps(1,end) infinite;animation-delay:calc(var(--o,0s) + var(--n,0) * 2s)}
+.hero-pic img:nth-child(2){--n:1}
+.hero-pic img:nth-child(3){--n:2}
+.hero-pic img:nth-child(4){--n:3}
+.hero-pic img:nth-child(5){--n:4}
+@keyframes picCycle{0%{opacity:1}20%{opacity:0}100%{opacity:0}}
+@keyframes picFloat{50%{translate:0 -.025em}}
+.pic-land{width:.9em;height:.506em;margin-left:.08em;--rot:3deg;--in:.8s;--o:-.7s;align-self:flex-start;margin-top:.04em}
+.line-2{align-items:center}
+.pic-square{width:.46em;height:.46em;--rot:-4deg;--o:-1.4s;--fd:8s;align-self:flex-start;margin-top:.02em}
+.pic-tall{width:.4em;height:.533em;margin-right:.1em;--rot:5deg;--in:.7s;--o:-.3s;--fd:6.5s;align-self:flex-end;margin-bottom:.02em}
 .hero-foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:clamp(24px,4vw,72px);align-items:end}
 .hero-lede{margin:0;max-width:30ch;font:500 clamp(20px,2vw,32px)/1.18 var(--display);letter-spacing:-.025em}
 .hero-roles{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--fg-2)}
@@ -174,7 +142,7 @@ main{display:block}
   .hero-kicker span:nth-child(2){display:none}
   .hero-name{font-size:clamp(60px,25vw,170px);margin:6vh 0 3vh}
   .hero-name .line-2{justify-content:flex-start;flex-direction:row-reverse}
-  .hero-obj{display:none}
+  .hero-pic{display:none}
   .hero-name .line-1{display:block}
   .hero-foot{grid-template-columns:1fr}
   .work-grid{grid-template-columns:1fr;row-gap:64px}
