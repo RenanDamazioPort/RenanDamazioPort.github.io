@@ -4,7 +4,7 @@ Portfólio pessoal de Renan Damazio, diretor de arte em São Paulo. Publicado pe
 
 ## Como o site é montado
 
-- **HTML estático** em cada pasta (`/`, `/sobre/`, `/nubank/`, `/tercera-juventud/`, `/verao-premiado/`, `/vans-rpg/`, `/keune/`).
+- **HTML estático** em cada pasta (`/`, `/sobre/`, `/nubank/`, `/tercera-juventud/`, `/verao-premiado/`, `/vans-rpg/`, `/keune/`, `/adote-um-nivel-avancado/`).
 - **TypeScript** em `src/ts/` e **CSS** em `src/css/`, compilados pelo esbuild para `dist/` (minificado). O `dist/` vai para o repositório porque o GitHub Pages serve os arquivos como estão.
   - `dist/app.js`: um único script para todas as páginas (rolagem suave, cursor, transição entre páginas, preloader, animações de entrada, lightbox).
   - `dist/base.css`: tokens, menu, rodapé, cursor e transições.

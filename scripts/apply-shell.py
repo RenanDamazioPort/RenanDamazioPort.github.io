@@ -16,6 +16,7 @@ CASES = [
     ("verao-premiado", "Verão Premiado", "/assets/thumbs/chip-verao.webp", "Febrafar"),
     ("vans-rpg", "Off the Map", "/assets/thumbs/chip-vans.webp", "Vans"),
     ("keune", "Keune Black Friday", "/assets/thumbs/chip-keune.webp", "Keune"),
+    ("adote-um-nivel-avancado", "Adote um Nível Avançado", "/assets/thumbs/chip-fortnite.webp", "Fortnite × Pedigree"),
 ]
 
 HEAD = f"""<!--shell:head-->
