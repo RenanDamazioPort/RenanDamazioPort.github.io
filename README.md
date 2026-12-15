@@ -21,7 +21,7 @@ npm run typecheck    # checa os tipos do TypeScript
 python3 scripts/apply-shell.py   # reaplica menu/rodapé nos cases
 ```
 
-Depois de mudar o `dist/`, suba o número `?v=` nos links das páginas para o navegador não usar a versão em cache.
+O `npm run build` troca o `?v=` dos links de `/dist` pelo hash de cada arquivo, então o navegador sempre baixa a versão nova. Se rodar `apply-shell.py`, rode o build depois.
 
 ## Atributos de animação
 

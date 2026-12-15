@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "3"  # versão dos arquivos em /dist (cache)
+V = "0"  # o npm run build troca pelo hash de cada arquivo; rode o build depois deste script
 
 CASES = [
     # slug, título no menu, imagem de capa, rótulo do cliente
