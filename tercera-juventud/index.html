@@ -48,6 +48,16 @@ main{padding:70px var(--pad) 110px}
 .note strong{color:var(--fg)}
 .next{margin-top:40px;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;font:10px var(--mono);color:var(--muted)}
 .next a:hover{color:var(--sun)}
+.tj-quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.tj-quote{margin:0;border:1px solid var(--line);border-left:3px solid var(--sun);padding:24px;background:#101010}
+.tj-quote p{font-size:clamp(20px,2vw,30px);line-height:1.2;letter-spacing:-.02em;color:var(--fg);margin:0 0 18px}
+.tj-quote footer{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.6}
+.tj-jury{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.tj-jury h3{font:11px var(--mono);letter-spacing:.1em;color:var(--sun);margin:0 0 16px;text-transform:uppercase}
+.tj-jury ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px}
+.tj-jury li{font-size:15px;line-height:1.45;color:#c9c7bf}
+.tj-jury strong{color:var(--fg)}
+@media(max-width:860px){.tj-quotes,.tj-jury ul{grid-template-columns:1fr}}
 @media(max-width:860px){.meta{grid-template-columns:1fr 1fr}.tj-grid-3,.tj-grid-4,.palette{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){main{padding-top:46px}.meta{grid-template-columns:1fr;gap:10px}.title{font-size:clamp(56px,17vw,110px)}.tj-copy{font-size:clamp(19px,5.6vw,27px)}.tj-grid-2,.tj-grid-3{grid-template-columns:1fr}.next{flex-direction:column;gap:12px}}
 @media(prefers-reduced-motion:reduce){.meta span{animation:none;opacity:1;transform:none}}
@@ -204,6 +214,40 @@ main{padding:70px var(--pad) 110px}
         <img loading="lazy" decoding="async" src="/assets/tercera-juventud/post-13.webp" alt="Post Instagram — Aquí todos somos jóvenes">
         <figcaption>Post · Comunidade</figcaption>
       </figure>
+    </div>
+  </section>
+
+
+  <section class="tj-sec" id="juri">
+    <p class="tj-sec-kicker">05 / O QUE O JÚRI DISSE</p>
+    <h2>O craft, na palavra dos DCs</h2>
+    <p class="tj-copy">Feedback do júri do <strong>Bluehook Creative Hackathon #49</strong> sobre o trabalho do time. A Redhook entrega os comentários anonimizados, então as aspas vão sem nome individual — o júri completo da edição está creditado logo abaixo.</p>
+    <div class="tj-quotes">
+      <blockquote class="tj-quote"><p>“O craft da apresentação está muito bom.”</p><footer>Júri · Bluehook Creative Hackathon #49</footer></blockquote>
+      <blockquote class="tj-quote"><p>“A identidade visual e as peças desenvolvidas ficaram muito bonitas e alinhadas à proposta de chamar a atenção do público jovem.”</p><footer>Júri · Bluehook Creative Hackathon #49</footer></blockquote>
+      <blockquote class="tj-quote"><p>“Além da construção de um bom conceito, a identidade visual passou por uma ótima reestruturação, trazendo mais personalidade para a marca.”</p><footer>Júri · Bluehook Creative Hackathon #49</footer></blockquote>
+      <blockquote class="tj-quote"><p>“muito boa a sacada criativa e a forma como eles desceram a ideia.”</p><footer>Júri · Bluehook Creative Hackathon #49</footer></blockquote>
+      <blockquote class="tj-quote"><p>“Bom rebranding da marca e boas ideias de ativações.”</p><footer>Júri · Bluehook Creative Hackathon #49</footer></blockquote>
+      <blockquote class="tj-quote"><p>“Eu simplesmente adorei o termo “Terceira Idade”. É popular, verdadeiro e pegaria fácil numa campanha real.”</p><footer>Júri · Bluehook Creative Hackathon #49</footer></blockquote>
+    </div>
+    <div class="tj-jury">
+      <h3>Júri da edição #49</h3>
+      <ul>
+        <li><strong>Bruno Richter</strong> — Sócio-Diretor de Criação · Camisa10</li>
+        <li><strong>Daniel Morales Sangama</strong> — Director Creativo y Planner Estratégico · Freelancer</li>
+        <li><strong>Duilio Molinari</strong> — Creative Strategist &amp; Copywriter · Legendary Iberia</li>
+        <li><strong>Eduardo Chaves</strong> — Senior Copywriter · Africa Creative</li>
+        <li><strong>Fabiano Gonçalves</strong> — Associate Creative Director · WMcCann</li>
+        <li><strong>Gabriel Lima</strong> — Senior Copywriter · Droga5 SP</li>
+        <li><strong>Guto Asanuma</strong> — Creative Director · Purpple</li>
+        <li><strong>James Döring</strong> — Senior Creative Copywriter · GUT</li>
+        <li><strong>Jessica Fernandes</strong> — Sr Copywriter · Lovely</li>
+        <li><strong>Juan Pablo Manazza</strong> — Founder &amp; General Director · Viva!</li>
+        <li><strong>Juanca Gallardo</strong> — Creative Director · Flint Latam</li>
+        <li><strong>Juliana Utyama</strong> — Social Media Coordinator · Brasil Monks</li>
+        <li><strong>Marinho Telles</strong> — Founder e Head de Comunicação · Praya</li>
+        <li><strong>Mateus Maziero</strong> — Senior Art Director · Leo</li>
+      </ul>
     </div>
   </section>
 
