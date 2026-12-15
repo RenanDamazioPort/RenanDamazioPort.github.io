@@ -1,4 +1,3 @@
-import { initCrtCutouts } from './crt';
 import { initCursor, initMagnetic } from './cursor';
 import { initCounters, initMarquees, initParallax, initScrubText } from './effects';
 import { initMenu } from './menu';
@@ -24,7 +23,6 @@ async function boot() {
   initScrubText();
   initCounters();
   initLinkTransitions();
-  initCrtCutouts();
   if (page === 'home') initHome();
   else initCase();
 

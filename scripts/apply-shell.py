@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "2"  # versão dos arquivos em /dist (cache)
+V = "3"  # versão dos arquivos em /dist (cache)
 
 CASES = [
     # slug, título no menu, imagem de capa, rótulo do cliente
