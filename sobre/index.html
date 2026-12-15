@@ -46,6 +46,7 @@ main{padding-left:var(--pad);padding-right:var(--pad)}
 .xp p{margin:0;color:var(--fg-2);font-size:16px;line-height:1.5}
 .xp time{color:var(--muted);text-align:right}
 .edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin-top:clamp(28px,3vw,48px)}
+.edu.edu-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .edu article{padding-top:16px;border-top:1px solid var(--line)}
 .edu h3{margin:0 0 10px;font:700 clamp(20px,1.7vw,28px)/1.1 var(--display);letter-spacing:-.025em}
 .edu p{margin:0;color:var(--fg-2);font-size:15px;line-height:1.5}
@@ -58,7 +59,7 @@ main{padding-left:var(--pad);padding-right:var(--pad)}
   .ab-photo{position:relative;top:0;max-width:440px}
   .xp li{grid-template-columns:40px 1fr;row-gap:10px}
   .xp p,.xp time{grid-column:2;text-align:left}
-  .edu{grid-template-columns:1fr}
+  .edu,.edu.edu-4{grid-template-columns:1fr}
   .ab-sec-head{grid-template-columns:1fr}
   .ab-cta{grid-template-columns:1fr}
   .ab-cta .actions{justify-content:flex-start}
@@ -102,7 +103,7 @@ main{padding-left:var(--pad);padding-right:var(--pad)}
     <div class="ab-bio">
       <p class="ab-lead" data-split>Da primeira ideia às peças que vão para a rua.</p>
       <p data-reveal>Sou designer e diretor de arte em São Paulo. Trabalho com campanhas, key visuals e identidades visuais, conectando conceito, marca e comunicação digital.</p>
-      <p data-reveal>Passei por Goomark, Eloca, C3 Group e Febrafar. Nesse caminho criei de landing pages e peças para redes a campanhas nacionais e apresentações de conceito, sempre junto com times de marketing e produção audiovisual.</p>
+      <p data-reveal>Hoje sou diretor de arte na Outpromo. Antes, cuidei das campanhas de lançamento da Anna Pegova como freelancer e, na Febrafar, fiz o rebranding nacional do Verão Premiado. No caminho, sempre trabalhei junto com times de marketing e produção audiovisual.</p>
       <p data-reveal>Sou formado em Design Gráfico e pós-graduado em Comunicação Digital, Branding e Storytelling pela PUCPR. Essa base me acompanha da construção da ideia aos desdobramentos de cada projeto.</p>
       <p data-reveal>Uso inteligência artificial dentro do processo, junto das ferramentas de design, vídeo e apresentação. A IA é ferramenta: a direção continua sendo minha.</p>
       <p class="sign" data-reveal>Boas ideias primeiro. Execução logo depois.</p>
@@ -113,19 +114,19 @@ main{padding-left:var(--pad);padding-right:var(--pad)}
   <section class="ab-sec" aria-labelledby="xp-title">
     <header class="ab-sec-head"><span class="mono">(01)</span><h2 id="xp-title" data-split>Experiência</h2></header>
     <ol class="xp">
-      <li data-reveal><span class="n mono">01</span><div><h3>Febrafar</h3><span class="role mono">Diretor de arte pleno</span></div><p>Comunicação de marca, campanhas e branding corporativo no associativismo farmacêutico. Rebranding do Verão Premiado.</p><time class="mono">02/2025 · 10/2026</time></li>
-      <li data-reveal><span class="n mono">02</span><div><h3>C3 Group</h3><span class="role mono">Diretor de arte sênior</span></div><p>Key visuals, campanhas publicitárias, redes sociais e apresentações de conceitos criativos. Apoio à equipe de vídeo.</p><time class="mono">06/2024 · 01/2025</time></li>
-      <li data-reveal><span class="n mono">03</span><div><h3>Eloca</h3><span class="role mono">Diretor de arte pleno</span></div><p>Materiais visuais e edição de vídeos para redes sociais e comunicação interna, junto à equipe de marketing.</p><time class="mono">06/2022 · 01/2024</time></li>
-      <li data-reveal><span class="n mono">04</span><div><h3>Goomark</h3><span class="role mono">Diretor de arte</span></div><p>Peças digitais, landing pages e testes A/B para campanhas de geração de leads.</p><time class="mono">02/2021 · 06/2022</time></li>
+      <li data-reveal><span class="n mono">01</span><div><h3>Outpromo</h3><span class="role mono">Diretor de arte · Tempo integral</span></div><p>Direção de arte.</p><time class="mono">12/2026 · atual</time></li>
+      <li data-reveal><span class="n mono">02</span><div><h3>Anna Pegova</h3><span class="role mono">Diretor de arte sênior · Freelance</span></div><p>Ideação das campanhas de lançamento dos produtos da marca, do conceito ao último ponto de contato, no online e no off. Projetos integrados com uma só voz em redes, PDV e embalagem, com IA generativa no processo e a direção de arte no comando.</p><time class="mono">10/2026 · 12/2026</time></li>
+      <li data-reveal><span class="n mono">03</span><div><h3>Febrafar</h3><span class="role mono">Diretor de arte pleno · Tempo integral</span></div><p>Comunicação de marca, campanhas e branding corporativo no associativismo farmacêutico. Rebranding do Verão Premiado e nova identidade visual do setor de Operações.</p><time class="mono">02/2025 · 10/2026</time></li>
     </ol>
   </section>
 
   <section class="ab-sec" aria-labelledby="edu-title">
     <header class="ab-sec-head"><span class="mono">(02)</span><h2 id="edu-title" data-split>Formação</h2></header>
-    <div class="edu">
+    <div class="edu edu-4">
       <article data-reveal><h3>Comunicação Digital, Branding e Storytelling</h3><p>Pós-graduação · PUCPR</p><span class="mono">Concluída</span></article>
       <article data-reveal style="--d:.08s"><h3>Design Gráfico</h3><p>UniDrummond</p><span class="mono">2017 · 2018</span></article>
-      <article data-reveal style="--d:.16s"><h3>Super Creative e Projetos Integrados</h3><p>Miami Ad School</p><span class="mono">2025 · 2026</span></article>
+      <article data-reveal style="--d:.16s"><h3>Super Creative</h3><p>Miami Ad School</p><span class="mono">2026</span></article>
+      <article data-reveal style="--d:.24s"><h3>Projetos Integrados</h3><p>Miami Ad School</p><span class="mono">2025</span></article>
     </div>
   </section>
 
