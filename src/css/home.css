@@ -50,7 +50,9 @@ main{display:block}
 .work-card.is-wide{grid-column:1/-1}
 .work-card.is-offset{margin-top:clamp(0px,12vw,220px)}
 .work-media{position:relative;overflow:hidden;aspect-ratio:16/9;background:var(--bg-2);border-radius:4px}
-.work-card.is-wide .work-media{aspect-ratio:21/9}
+.work-card.is-wide .work-media{aspect-ratio:16/9}
+.work-card.is-wide .work-media img,.js .work-card.is-wide .work-media[data-clip] img,.js .work-card.is-wide .work-media[data-clip].is-in img{transform:translate3d(var(--mx,0),var(--my,0),0) scale(1)}
+.work-card.is-wide:hover .work-media img,.js .work-card.is-wide:hover .work-media[data-clip].is-in img{transform:translate3d(var(--mx,0),var(--my,0),0) scale(1.04)}
 .work-media img{display:block;width:100%;height:100%;object-fit:cover;transform:translate3d(var(--mx,0),var(--my,0),0) scale(1.06);transition:transform 1.2s var(--ease),filter .8s}
 .js .work-media[data-clip] img{transform:translate3d(var(--mx,0),var(--my,0),0) scale(1.2)}
 .js .work-media[data-clip].is-in img{transform:translate3d(var(--mx,0),var(--my,0),0) scale(1.06)}
@@ -148,7 +150,6 @@ main{display:block}
   .work-grid{grid-template-columns:1fr;row-gap:64px}
   .work-card,.work-card.is-wide{grid-column:1}
   .work-card.is-offset{margin-top:0}
-  .work-card.is-wide .work-media{aspect-ratio:16/10}
   .work-info{grid-template-columns:1fr}
   .work-info .num{grid-row:auto;padding-top:0}
   .work-card.is-wide .work-info{grid-template-columns:1fr}
