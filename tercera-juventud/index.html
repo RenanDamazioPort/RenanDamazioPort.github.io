@@ -62,7 +62,25 @@ main{padding:70px var(--pad) 110px}
 @media(max-width:860px){.meta{grid-template-columns:1fr 1fr}.tj-grid-3,.tj-grid-4,.palette{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){main{padding-top:46px}.meta{grid-template-columns:1fr;gap:10px}.title{font-size:clamp(56px,17vw,110px)}.tj-copy{font-size:clamp(19px,5.6vw,27px)}.tj-grid-2,.tj-grid-3{grid-template-columns:1fr}.next{flex-direction:column;gap:12px}}
 @media(prefers-reduced-motion:reduce){.meta span{animation:none;opacity:1;transform:none}}
+.hero-logo{display:flex;align-items:center;margin:0 0 26px}.hero-logo img{height:54px;width:auto}
+.idea{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:10px}
+.idea h3{font:11px var(--mono);font-weight:700;letter-spacing:.12em;color:var(--sun);margin:0 0 14px}
+.idea p{font-size:clamp(17px,1.35vw,21px);line-height:1.45;color:#d7d5cd;margin:0}
+.logo-stage{display:grid;place-items:center;padding:clamp(48px,8vw,120px) 24px;border:1px solid var(--line);background:#0e0e0e;margin-top:18px}
+.logo-stage img{width:min(560px,80%);height:auto}
+.logo-vars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
+.logo-var{margin:0}.logo-var div{aspect-ratio:16/10;display:grid;place-items:center;padding:12%;border:1px solid var(--line)}
+.logo-var img{width:100%;height:auto}
+.logo-var figcaption,.type-card small{margin-top:10px;display:block;font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.palette.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.type{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.type-card{border:1px solid var(--line);padding:24px}
+.type-card .spec{font-size:clamp(34px,3.6vw,56px);line-height:1;color:var(--fg)}
+.posts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.posts img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);background:#111}
+@media(max-width:860px){.idea,.type{grid-template-columns:1fr}.logo-vars{grid-template-columns:repeat(2,minmax(0,1fr))}.palette.six{grid-template-columns:repeat(3,minmax(0,1fr))}.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&amp;family=Kalam&amp;family=Atkinson+Hyperlegible&amp;display=swap">
 </head>
 <body data-page="case" class="case-pad">
 <!--shell:nav-->
@@ -90,137 +108,72 @@ main{padding:70px var(--pad) 110px}
 <span id="top"></span>
 <!--/shell:nav-->
 <main id="main">
+<div class="hero-logo"><img src="/assets/tercera-juventud/final/logo-principal.svg" alt="Tercera Juventud"></div>
 <p class="kicker">CASE · BLUEHOOK · LAS PALMAS DE GRAN CANARIA</p>
 <h1 class="title">Tercera Juventud</h1>
 <div class="meta"><span>CLIENTE — TERCERA JUVENTUD</span><span>PROGRAMA — BLUEHOOK</span><span>ANO — 2026</span><span>FUNÇÃO — DIREÇÃO DE ARTE · BRANDING</span></div>
 <figure class="tj-fig hero">
-  <img src="/assets/tercera-juventud/kv-contagiosa.webp" fetchpriority="high" decoding="async" alt="Key Visual — La juventud es contagiosa">
-  <figcaption>KV principal da campanha: "La juventud es contagiosa."</figcaption>
+  <img src="/assets/tercera-juventud/final/prancha.webp" fetchpriority="high" decoding="async" alt="Prancha da ideia: La juventud se contagia">
+  <figcaption>Prancha da ideia: "La juventud se contagia."</figcaption>
 </figure>
 
   <section class="tj-sec">
-    <p class="tj-sec-kicker">01 / A HISTÓRIA &amp; O INSIGHT</p>
-    <h2>Em que momento ter 18 anos começou a parecer ter 81?</h2>
-    <p class="tj-lead">“Unos desde hace poco. Otros desde hace mucho.”</p>
-    <p class="tj-copy">Desenvolvido no programa <strong>Bluehook</strong>, este projeto parte de um contraste real em Las Palmas de Gran Canaria: de um lado, jovens presos no sofá acumulando <strong>31 horas por semana</strong> na tela do celular; do outro, pessoas da terceira idade cheias de energia, repertório e vontade de viver.</p>
-    <p class="tj-copy">O insight virou o coração da campanha: <strong>juventude não é idade, é forma de viver</strong>, e ela é contagiosa. Basta trocar 1 hora da sua semana por um encontro real.</p>
-    <div class="tj-grid-2">
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/cover-bench.webp" alt="Jovem cansado no banco ao lado de idosa cheia de energia">
-        <figcaption>O contraste que deu origem à ideia na orla de Las Palmas.</figcaption>
-      </figure>
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/screentime-carmen.webp" alt="31h por semana no celular vs 1h com Carmen, 84 anos">
-        <figcaption>Formato dentro do tempo de tela: "Tú das 1 hora. Ella, 84 años."</figcaption>
-      </figure>
+    <p class="tj-sec-kicker">01 / A IDEIA</p>
+    <h2>Juventude não é idade. É uma forma de viver.</h2>
+    <p class="tj-lead">“Aquí todos somos jóvenes. Unos desde hace poco. Otros desde hace mucho.”</p>
+    <div class="idea">
+      <div><h3>INSIGHT</h3><p>Hoje, jovens de 18 anos vivem exaustos em frente às telas, sentindo-se como se tivessem 81. Enquanto isso, em Las Palmas, idosos mantêm a vontade de dançar, pintar e conquistar o mundo, mas nem sempre têm com quem compartilhar.</p></div>
+      <div><h3>IDEIA</h3><p>Uma nova identidade e uma campanha 360° para a Tercera Juventud que transforma o tempo perdido no celular em encontros reais entre gerações, hackeando desde o relatório semanal de tempo de tela até o ritual diário do “Bom dia”.</p></div>
+      <div><h3>EXECUÇÃO</h3><p>Duas frentes ao mesmo tempo: para jovens (18–35), Screen Time Ads em portais locais, OOH urbano, salas da ULPGC e um ecossistema vivo no Instagram. Para idosos, convites em padarias e farmácias e mensagens diárias no WhatsApp, tudo apoiado por um Manual de Marca.</p></div>
     </div>
   </section>
 
   <section class="tj-sec">
-    <p class="tj-sec-kicker">02 / BRANDING &amp; IDENTIDADE VISUAL</p>
+    <p class="tj-sec-kicker">02 / LOGO</p>
+    <h2>Duas pessoas dentro do mesmo abraço</h2>
+    <p class="tj-copy">O símbolo junta duas figuras de braços abertos, uma jovem e uma mais velha, dentro de um arco que envolve as duas. É a ideia da marca desenhada: <strong>gerações diferentes, a mesma energia</strong>.</p>
+    <div class="logo-stage"><img src="/assets/tercera-juventud/final/logo-principal.svg" alt="Logo Tercera Juventud, versão principal"></div>
+    <div class="logo-vars"><figure class="logo-var"><div style="background:#2658D3"><img src="/assets/tercera-juventud/final/logo-principal.svg" alt="Logo Tercera Juventud, versão Principal"></div><figcaption>Principal</figcaption></figure><figure class="logo-var"><div style="background:#FAF7EF"><img src="/assets/tercera-juventud/final/logo-azul.svg" alt="Logo Tercera Juventud, versão Azul"></div><figcaption>Azul</figcaption></figure><figure class="logo-var"><div style="background:#1C987D"><img src="/assets/tercera-juventud/final/logo-crema.svg" alt="Logo Tercera Juventud, versão Creme"></div><figcaption>Creme</figcaption></figure><figure class="logo-var"><div style="background:#FCD404"><img src="/assets/tercera-juventud/final/logo-mono.svg" alt="Logo Tercera Juventud, versão Monocromo"></div><figcaption>Monocromo</figcaption></figure></div>
+  </section>
+
+  <section class="tj-sec">
+    <p class="tj-sec-kicker">03 / IDENTIDADE VISUAL</p>
     <h2>Uma marca solar para conectar gerações</h2>
-    <p class="tj-copy">Construímos um sistema visual vivo e acolhedor: tipografia de alto impacto combinada com escrita manual calorosa, grafismos concêntricos de energia e uma paleta inspirada na luz das Ilhas Canárias.</p>
-    <div class="palette">
-      <div class="swatch" style="background:#2658D3;color:#fff"><span>AZUL ATLÂNTICO</span><span class="hex">#2658D3</span></div>
-      <div class="swatch" style="background:#FCD404;color:#111827"><span>AMARELO SOL</span><span class="hex">#FCD404</span></div>
-      <div class="swatch" style="background:#FD8124;color:#fff"><span>LARANJA CALIMA</span><span class="hex">#FD8124</span></div>
-      <div class="swatch" style="background:#1C987D;color:#fff"><span>VERDE PINO</span><span class="hex">#1C987D</span></div>
-    </div>
-    <div class="tj-grid-2">
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/bento-bag.webp" alt="Boné e ecobag Tercera Juventud — Para jóvenes entre 18 y 81 años">
-        <figcaption>Branding aplicado: boné e ecobag "Para jóvenes entre 18 y 81 años".</figcaption>
-      </figure>
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/bento-camiseta.webp" alt="Camisetas oficiais Tercera Juventud">
-        <figcaption>Identidade em vestuário com grafismo de ondas concêntricas.</figcaption>
-      </figure>
+    <p class="tj-copy">Paleta inspirada na luz das Ilhas Canárias, tipografia de alto impacto com acentos escritos à mão e grafismos de ondas concêntricas, como uma energia que passa de uma pessoa para a outra.</p>
+    <div class="palette six"><div class="swatch" style="background:#FAF7EF;color:#18234A"><span>BRANCO CÁLIDO</span><span class="hex">#FAF7EF</span></div><div class="swatch" style="background:#FFEFB2;color:#18234A"><span>AMARELO CLARO</span><span class="hex">#FFEFB2</span></div><div class="swatch" style="background:#FCD404;color:#18234A"><span>AMARELO SOL</span><span class="hex">#FCD404</span></div><div class="swatch" style="background:#FD8124;color:#fff"><span>LARANJA CALIMA</span><span class="hex">#FD8124</span></div><div class="swatch" style="background:#1C987D;color:#fff"><span>VERDE PINO</span><span class="hex">#1C987D</span></div><div class="swatch" style="background:#2658D3;color:#fff"><span>AZUL ATLÂNTICO</span><span class="hex">#2658D3</span></div></div>
+    <div class="type">
+      <div class="type-card"><div class="spec" style="font-family:'Nunito',sans-serif;font-weight:900">Aa</div><small>Nunito Black · logotipo</small></div>
+      <div class="type-card"><div class="spec" style="font-family:'Kalam',cursive">Aa</div><small>Kalam · acentos à mão</small></div>
+      <div class="type-card"><div class="spec" style="font-family:'Atkinson Hyperlegible',sans-serif">Aa</div><small>Atkinson Hyperlegible · textos</small></div>
     </div>
   </section>
 
   <section class="tj-sec">
-    <p class="tj-sec-kicker">03 / KEY VISUALS &amp; MÍDIA EXTERIOR</p>
-    <h2>La juventud se contagia</h2>
-    <p class="tj-copy">Os KVs traduzem a troca real entre gerações em cenas cotidianas, do passeio na orla ao skate e ao surf, e se desdobram para abrigos de ônibus e pontos urbanos da cidade.</p>
-    <div class="tj-grid-3">
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/kv-contagiosa.webp" alt="KV — La juventud es contagiosa">
-        <figcaption>KV 01 · La juventud es contagiosa</figcaption>
-      </figure>
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/kv-sentirse-joven.webp" alt="KV — Ser joven es sentirse joven">
-        <figcaption>KV 02 · Ser joven es sentirse joven</figcaption>
-      </figure>
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/kv-sigue-ahi.webp" alt="KV — Tu juventud sigue ahí">
-        <figcaption>KV 03 · Tu juventud sigue ahí</figcaption>
-      </figure>
-    </div>
-    <div class="tj-grid-1">
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/ooh-marquesina.webp" alt="OOH Abrigo de ônibus — Un lugar donde los jóvenes tienen entre 18 y 95 años">
-        <figcaption>OOH — "Un lugar donde los jóvenes tienen entre 18 y 95 años."</figcaption>
-      </figure>
-    </div>
+    <p class="tj-sec-kicker">04 / OOH · AQUÍ TODOS SOMOS JÓVENES</p>
+    <h2>A cidade inteira falando a mesma língua</h2>
+    <p class="tj-copy">Uma série de cinco peças para abrigos de ônibus, postes e murais. Cada uma provoca o jovem a largar a tela e enxergar a juventude de quem já viveu muito.</p>
+    <div class="tj-grid-1"><figure class="tj-fig"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/ooh-1.webp" alt="OOH #1 · Aquí todos somos jóvenes"><figcaption>OOH #1 · Aquí todos somos jóvenes</figcaption></figure></div>
+    <div class="tj-grid-2"><figure class="tj-fig"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/ooh-2.webp" alt="OOH #2 · Solo dos niños actuando su edad"><figcaption>OOH #2 · Solo dos niños actuando su edad</figcaption></figure><figure class="tj-fig"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/ooh-3.webp" alt="OOH #3 · Tu algoritmo no tiene estas historias"><figcaption>OOH #3 · Tu algoritmo no tiene estas historias</figcaption></figure><figure class="tj-fig"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/ooh-4.webp" alt="OOH #4 · Demasiado joven para quedarse en casa"><figcaption>OOH #4 · Demasiado joven para quedarse en casa</figcaption></figure><figure class="tj-fig"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/ooh-5.webp" alt="OOH #5 · Una hora off-screen"><figcaption>OOH #5 · Una hora off-screen</figcaption></figure></div>
   </section>
 
   <section class="tj-sec">
-    <p class="tj-sec-kicker">04 / ATIVAÇÃO NO BAIRRO &amp; ECOSSISTEMA INSTAGRAM</p>
-    <h2>Da padaria e farmácia do bairro ao feed do Instagram</h2>
-    <p class="tj-copy"><em>"¿Y para hablar con los mayores?"</em> Transformamos a recomendação médica de sair e socializar em ação de rua: lambe-lambes pelo bairro e displays de balcão em padarias e farmácias, conectados ao editorial do Instagram.</p>
-    <div class="tj-grid-3 street">
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/rua-carmen.webp" alt="Lambe-lambe — ¿Has visto a Carmen?">
-        <figcaption>Ativação de rua · "¿Has visto a Carmen?"</figcaption>
-      </figure>
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/rua-padaria.webp" alt="Display de balcão em padaria — ¿Quieres bailar y divertirte?">
-        <figcaption>PDV de bairro · Display em padaria</figcaption>
-      </figure>
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/rua-farmacia.webp" alt="Display de balcão em farmácia — ¿Quieres bailar y divertirte?">
-        <figcaption>PDV de bairro · Display em farmácia</figcaption>
-      </figure>
-    </div>
-    <div class="tj-grid-4">
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/post-01.webp" alt="Post Instagram — Entre 18 y 95 años">
-        <figcaption>Post · Manifesto</figcaption>
-      </figure>
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/post-03.webp" alt="Post Instagram — Conoce Tercera Juventud">
-        <figcaption>Post · Convite 1h/semana</figcaption>
-      </figure>
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/post-06.webp" alt="Post Instagram — Las Palmas comparte mucho más que el sol">
-        <figcaption>Post · Las Palmas</figcaption>
-      </figure>
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/post-09.webp" alt="Post Instagram — Aquí todos somos jóvenes">
-        <figcaption>Post · Carrossel Identidade</figcaption>
-      </figure>
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/post-05.webp" alt="Post Instagram — Las Palmas comparte">
-        <figcaption>Post · Las Palmas Comparte</figcaption>
-      </figure>
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/post-07.webp" alt="Post Instagram — 18 a 95 anos">
-        <figcaption>Post · 18 a 95 años</figcaption>
-      </figure>
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/post-11.webp" alt="Post Instagram — Última hora">
-        <figcaption>Post · Última Hora</figcaption>
-      </figure>
-      <figure class="tj-fig">
-        <img loading="lazy" decoding="async" src="/assets/tercera-juventud/post-13.webp" alt="Post Instagram — Aquí todos somos jóvenes">
-        <figcaption>Post · Comunidade</figcaption>
-      </figure>
-    </div>
+    <p class="tj-sec-kicker">05 / SCREEN TIME ADS</p>
+    <h2>Hackeando o relatório de tempo de tela</h2>
+    <p class="tj-copy">O relatório que todo jovem recebe toda semana vira mídia: no meio das horas de Instagram, TikTok e Reels, aparece uma barra diferente, <strong>1 hora com a Carmen, 84 anos</strong>.</p>
+    <div class="tj-grid-1"><figure class="tj-fig"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/sta-kv.webp" alt="KV · Tú das 1 hora. Ella, 84 años."><figcaption>KV · Tú das 1 hora. Ella, 84 años.</figcaption></figure></div>
+    <div class="tj-grid-2"><figure class="tj-fig"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/sta-bailar.webp" alt="Screen Time Ads · Una hora menos de scroll. Un baile más."><figcaption>Screen Time Ads · Una hora menos de scroll. Un baile más.</figcaption></figure><figure class="tj-fig"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/sta-escuchar.webp" alt="Screen Time Ads · Tu algoritmo no tiene estas historias."><figcaption>Screen Time Ads · Tu algoritmo no tiene estas historias.</figcaption></figure></div>
+  </section>
+
+  <section class="tj-sec">
+    <p class="tj-sec-kicker">06 / INSTAGRAM</p>
+    <h2>Um feed onde todo mundo é jovem</h2>
+    <p class="tj-copy">O ecossistema social da marca: manifesto, convites, “como participar”, humor e o ritual diário do <em>¡Buenos días!</em>, com fotos criadas em IA e a nova identidade aplicada.</p>
+    <div class="posts"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/p01.webp" alt="Post Instagram: Un lugar donde los jóvenes tienen entre 18 y 95 años"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/p02.webp" alt="Post Instagram: ¿Qué es Tercera Juventud?"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/p03.webp" alt="Post Instagram: Cómo participar"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/p04.webp" alt="Post Instagram: Conoce Tercera Juventud"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/p05.webp" alt="Post Instagram: Aquí todos somos jóvenes"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/p06.webp" alt="Post Instagram: Las Palmas comparte mucho más que el sol"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/p07.webp" alt="Post Instagram: Aquí todos somos jóvenes, 18 a 95 años"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/p08.webp" alt="Post Instagram: Quedarme en casa o salir a bailar"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/p09.webp" alt="Post Instagram: Carrossel de apresentação da marca"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/p10.webp" alt="Post Instagram: Mi cara de póker tiene 82 años"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/p11.webp" alt="Post Instagram: Unos desde hace poco, otros desde hace mucho"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/p12.webp" alt="Post Instagram: Algunos pasan los 20 en la cama"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/p13.webp" alt="Post Instagram: Conoce Tercera Juventud, 1 hora a la semana"><img loading="lazy" decoding="async" src="/assets/tercera-juventud/final/p14.webp" alt="Post Instagram: ¡Buenos días!, mensagem diária no WhatsApp"></div>
   </section>
 
 
   <section class="tj-sec" id="juri">
-    <p class="tj-sec-kicker">05 / O QUE O JÚRI DISSE</p>
+    <p class="tj-sec-kicker">07 / O QUE O JÚRI DISSE</p>
     <h2>O craft, na palavra dos DCs</h2>
     <p class="tj-copy">Feedback do júri do <strong>Bluehook Creative Hackathon #49</strong> sobre o trabalho do time. A Redhook entrega os comentários anonimizados, então as aspas vão sem nome individual — o júri completo da edição está creditado logo abaixo.</p>
     <div class="tj-quotes">
@@ -252,7 +205,7 @@ main{padding:70px var(--pad) 110px}
     </div>
   </section>
 
-  <div class="note"><strong>Bluehook · Tercera Juventud</strong>: projeto concebido e desenvolvido no Bluehook unindo estratégia, branding, direção de arte, OOH, ativação de rua e social.</div>
+  <div class="note"><strong>Bluehook · Tercera Juventud</strong>: projeto concebido e desenvolvido no Bluehook unindo estratégia, branding, direção de arte, OOH, mídia digital e social. Fotos criadas com IA.</div>
   </main>
 <!--shell:footer-->
 <a class="case-next" href="/verao-premiado/" data-title="Verão Premiado" data-cursor="Próximo">
