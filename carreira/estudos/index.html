@@ -159,6 +159,25 @@ textarea{min-height:64px;resize:vertical}
 .review-next{background:#101408;border:1px solid #39402f;border-radius:4px;padding:12px;font-size:13.5px;line-height:1.55}
 .review-next strong{color:var(--lime)}
 
+/* entregas */
+.ent-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 0 10px 29px;margin-top:-4px}
+.ent-tag{font:600 9.5px/1 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);border:1px solid var(--line);border-radius:20px;padding:5px 8px}
+.ent-tag.wait{color:#ffd27a;border-color:#5a4a22}
+.ent-tag.nota{color:#101111;background:var(--lime);border-color:var(--lime)}
+.ent-task{font-size:14px;color:#d7d9cf;line-height:1.5;background:#121414;border:1px solid #2a2c2c;border-radius:4px;padding:12px}
+.drop{border:1px dashed #535654;border-radius:5px;padding:18px;text-align:center;color:var(--sub);font-size:13px;cursor:pointer;transition:.2s}
+.drop:hover,.drop.on{border-color:var(--lime);color:var(--lime);background:#141a0e}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.thumb{position:relative;aspect-ratio:1;border:1px solid var(--edge);border-radius:4px;overflow:hidden;background:#0c0d0d}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.thumb button{position:absolute;top:4px;right:4px;background:#101111d9;border:0;color:#eee;border-radius:3px;width:22px;height:22px;line-height:20px;font-size:14px;padding:0}
+.thumb button:hover{color:#ff8a7a}
+.ent-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ent-steps{margin:0;padding-left:18px;font-size:12.5px;color:#999e98;display:grid;gap:3px}
+.review-crit{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.review-crit div{border:1px solid #39402f;border-radius:4px;padding:8px 10px;font:600 10px/1.3 'Space Grotesk';letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.review-crit b{display:block;font-size:18px;color:var(--lime);letter-spacing:-.02em;margin-top:4px}
+
 
 .footer{padding:42px 0 80px;display:flex;justify-content:space-between;gap:20px}.footer .brand{font-size:26px}
 .chip{display:inline-flex;gap:7px;align-items:center;color:#aeb2aa;font-size:11px}
@@ -224,7 +243,7 @@ dialog::backdrop{background:rgba(5,6,6,.82);backdrop-filter:blur(3px)}
 </div></section>
 
 <section id="trilha"><div class="wrap">
-  <div class="section-head"><div><span class="eyebrow accent">01 / Trilha de 12 semanas</span><h2>Dissecar, alimentar,<br>produzir.</h2></div><p class="section-note">Toda semana tem os mesmos três movimentos. Fechar os três dá +50 XP de bônus. Se a semana apertar, faça só a entrega: ela vale mais que a leitura.</p></div>
+  <div class="section-head"><div><span class="eyebrow accent">01 / Trilha de 12 semanas</span><h2>Dissecar, alimentar,<br>produzir.</h2></div><p class="section-note">Toda semana tem os mesmos três movimentos. Fechar os três dá +50 XP de bônus. Em Produzir, use Entregar para subir a peça e pedir a avaliação do diretor de criação: nota, crítica e próximo passo voltam para a tarefa.</p></div>
   <div class="weeks" id="weeks"></div>
 </div></section>
 
@@ -249,7 +268,7 @@ dialog::backdrop{background:rgba(5,6,6,.82);backdrop-filter:blur(3px)}
 </div></section>
 
 <section id="craft"><div class="wrap">
-  <div class="section-head"><div><span class="eyebrow accent">06 / Craft</span><h2>Mão, olho<br>e acabamento.</h2></div><p class="section-note">Ideia boa mal executada não chega na rua. Seis trilhas de técnica com 4 treinos cada: +45 XP por treino e +100 XP ao dominar uma trilha. Faça um treino por semana, de preferência com um job real da agência.</p></div>
+  <div class="section-head"><div><span class="eyebrow accent">06 / Craft</span><h2>Mão, olho<br>e acabamento.</h2></div><p class="section-note">Ideia boa mal executada não chega na rua. Seis trilhas de técnica com 4 treinos cada: +45 XP por treino e +100 XP ao dominar uma trilha. Faça um treino por semana e entregue para avaliação: cada crítica dá XP de bônus (nota × 10).</p></div>
   <div class="tracks" id="tracks"></div>
 </div></section>
 
@@ -288,6 +307,29 @@ dialog::backdrop{background:rgba(5,6,6,.82);backdrop-filter:blur(3px)}
 <dialog id="ficha"><form method="dialog" id="ficha-form">
   <div class="dlg-top"><h3 id="ficha-title">Ficha</h3><button class="x" value="cancel" formnovalidate>Fechar</button></div>
   <div class="dlg-body" id="ficha-body"></div>
+</form></dialog>
+
+<dialog id="entrega"><form method="dialog" id="ent-form">
+  <div class="dlg-top"><h3 id="ent-title">Entrega</h3><button class="x" value="cancel" formnovalidate>Fechar</button></div>
+  <div class="dlg-body">
+    <div><span class="micro muted" id="ent-kind">Produzir</span><p class="ent-task" id="ent-task" style="margin-top:6px"></p></div>
+    <div id="ent-review"></div>
+    <label class="drop" id="ent-drop">Arraste as imagens aqui ou clique para escolher<br><span class="notice">JPG ou PNG. Pode subir várias: a peça, os desdobramentos, o antes e depois.</span><input type="file" id="ent-file" accept="image/*" multiple hidden></label>
+    <div class="thumbs" id="ent-thumbs"></div>
+    <label class="field">Link (opcional)<span>Figma, Behance ou Drive. Link do Figma eu consigo abrir direto.</span><input type="text" id="ent-link" placeholder="https://www.figma.com/design/..."></label>
+    <label class="field">Sua defesa<span>Qual é a ideia, que decisões de arte você tomou e o que acha que ainda está fraco.</span><textarea id="ent-txt" rows="5"></textarea></label>
+    <div class="ent-actions">
+      <button class="btn" value="save">Salvar entrega</button>
+      <button class="btn sec" type="button" id="ent-ask">Pedir avaliação ao diretor de criação</button>
+      <button class="btn sec sm" type="button" id="ent-dl">Baixar imagens</button>
+    </div>
+    <ol class="ent-steps">
+      <li>"Pedir avaliação" abre o Claude com o pedido pronto (e copia o texto, caso não abra).</li>
+      <li>Anexe as imagens da peça na conversa e envie.</li>
+      <li>A nota e a crítica voltam para esta tarefa. Cada crítica dá XP de bônus: nota × 10.</li>
+    </ol>
+    <p class="notice">As imagens ficam salvas só neste navegador e não entram no backup do progresso.</p>
+  </div>
 </form></dialog>
 
 <dialog id="lvl"><div class="lvlup">
@@ -360,6 +402,11 @@ var REVIEWS = {
     ],
     next: "Reescreva só Ideia e O que eu roubaria, uma frase cada, sem usar as palavras “natural” e “simples”. Se a frase continuar verdadeira para qualquer concorrente, ainda está genérica. Depois revise a ficha inteira procurando repetições: cada resposta precisa acrescentar uma camada nova."
   }
+};
+/* Críticas das entregas (Produzir e Craft), escritas pelo Claude como diretor de criação.
+   Chave: "pro-<semana-1>" ou "craft-<trilha>-<treino>", na ordem das listas WEEKS e CRAFT.
+   Formato: {grade:"7,4", date:"dd/mm/aaaa", summary:"...", crit:[["Ideia","7,0"],...], items:[["Título","nota","texto"],...], next:"..."} */
+var CRITICAS = {
 };
 var BOOKS = [
   [1, "Direção de Arte em Propaganda", "Newton Cesar · Senac", "Livro brasileiro sobre o ofício: layout, tipologia, mídia impressa e eletrônica"],
@@ -450,7 +497,7 @@ var TRACK_LV = ["Iniciante", "Em treino", "Afiado", "Quase lá", "Domina"];
 
 /* ---------- estado ---------- */
 function blank(){
-  return {weeks:{}, camps:{}, books:{}, vids:{}, exs:{}, craft:{}, days:[], spent:0, redeemed:[],
+  return {weeks:{}, camps:{}, books:{}, vids:{}, exs:{}, craft:{}, ent:{}, days:[], spent:0, redeemed:[],
           rewards:DEFAULT_REWARDS.map(function(r,i){return {id:"d"+i, name:r[0], cost:r[1]};}), lastLevel:0};
 }
 var S;
@@ -512,6 +559,14 @@ function baseXP(){
   Object.keys(S.books).forEach(function(k){ if(S.books[k]==="lido") x+=XP.book; else if(S.books[k]==="lendo") x+=XP.reading; });
   x += count(S.vids)*XP.vid + exTotal()*XP.ex + S.days.length*XP.day;
   CRAFT.forEach(function(_,t){ x += trackCount(t)*XP.craft; if (trackCount(t) === CRAFT[t][2].length) x += XP.track; });
+  x += critXP();
+  return x;
+}
+function gradeNum(g){ return parseFloat(String(g).replace(",", ".")) || 0; }
+function critXP(){
+  var x = 0;
+  Object.keys(REVIEWS).forEach(function(k){ x += Math.round(gradeNum(REVIEWS[k].grade)*10); });
+  Object.keys(CRITICAS).forEach(function(k){ x += Math.round(gradeNum(CRITICAS[k].grade)*10); });
   return x;
 }
 function totalXP(){
@@ -632,6 +687,11 @@ function renderWeeks(){
         gain(cb.checked ? XP[t[0]] + bonus : 0, lab, bonus ? "semana " + (i+1) + " fechada!" : t[1].toLowerCase());
       });
       c.appendChild(lab);
+      if (t[0] === "pro") c.appendChild(entRow("pro-" + i, {
+        kind: "Produzir · semana " + (i+1), title: wk[0], task: "Semana " + (i+1) + " (" + wk[0] + "): " + wk[2],
+        mark: {get: function(){ return !!w.pro; }, set: function(){ w.pro = true; },
+               xp: function(){ return XP.pro + (weekDone(i) ? XP.weekBonus : 0); }}
+      }));
     });
     box.appendChild(c);
   });
@@ -651,6 +711,168 @@ function renderCamps(){
   });
 }
 
+function reviewBox(review){
+  var box = h("section","review");
+  var head = h("div","review-head");
+  var titleWrap = h("div");
+  titleWrap.appendChild(h("div","review-eyebrow","Crítica do diretor de criação · " + review.date + " · +" + Math.round(gradeNum(review.grade)*10) + " XP"));
+  titleWrap.appendChild(h("p","review-summary",review.summary));
+  head.appendChild(titleWrap);
+  var grade = h("div","review-grade",review.grade);
+  grade.appendChild(h("small",null," / 10"));
+  head.appendChild(grade);
+  box.appendChild(head);
+  if (review.crit && review.crit.length){
+    var cr = h("div","review-crit");
+    review.crit.forEach(function(c){ var d = h("div",null,c[0]); d.appendChild(h("b",null,c[1])); cr.appendChild(d); });
+    box.appendChild(cr);
+  }
+  (review.items || []).forEach(function(item){
+    var row = h("div","review-item");
+    var title = h("h4",null,item[0] + " ");
+    if (item[1]) title.appendChild(h("span",null,item[1]));
+    row.appendChild(title);
+    row.appendChild(h("p",null,item[2]));
+    box.appendChild(row);
+  });
+  var next = h("div","review-next");
+  next.appendChild(h("strong",null,"Próximo passo: "));
+  next.appendChild(document.createTextNode(review.next));
+  box.appendChild(next);
+  return box;
+}
+
+/* ---------- entregas ---------- */
+var CRIT_LIST = "Ideia, Hierarquia, Composição, Tipografia, Imagem e luz, Acabamento";
+function askClaude(id, tarefa, corpo, link, comImagens){
+  var p = "Avalie esta entrega do meu Career OS como um diretor de criação de agência global, com a régua de Cannes e do Clube de Criação. Seja direto e exigente.\n\n" +
+    "Entrega: " + id + "\nTarefa: " + tarefa + "\n\n" + corpo +
+    (link ? "\n\nLink: " + link : "") +
+    (comImagens ? "\n\nAnexei as imagens da peça nesta mensagem." : "") +
+    "\n\nQuero: nota geral de 0 a 10; nota por critério (" + CRIT_LIST + "); o que funciona; o que derrubaria a peça numa revisão de agência; dicas práticas do que refazer; e um próximo passo concreto." +
+    "\nDepois, publique a crítica na minha página de estudos (renandamazio.com.br/carreira/estudos), na entrega " + id + ".";
+  try { navigator.clipboard.writeText(p); } catch(e){}
+  var url = "https://claude.ai/new?q=" + encodeURIComponent(p);
+  window.open(url, "_blank", "noopener");
+  toast("Pedido copiado · anexe as imagens no Claude");
+}
+
+/* imagens no IndexedDB, uma lista por entrega */
+var dbP = null;
+function db(){
+  if (dbP) return dbP;
+  dbP = new Promise(function(res, rej){
+    var r = indexedDB.open("career-estudos-files", 1);
+    r.onupgradeneeded = function(){ r.result.createObjectStore("img"); };
+    r.onsuccess = function(){ res(r.result); }; r.onerror = function(){ rej(r.error); };
+  });
+  return dbP;
+}
+function imgsGet(id){
+  return db().then(function(d){ return new Promise(function(res){
+    var q = d.transaction("img").objectStore("img").get(id);
+    q.onsuccess = function(){ res(q.result || []); }; q.onerror = function(){ res([]); };
+  }); }).catch(function(){ return []; });
+}
+function imgsSet(id, list){
+  return db().then(function(d){ return new Promise(function(res, rej){
+    var tx = d.transaction("img","readwrite"); tx.objectStore("img").put(list, id);
+    tx.oncomplete = function(){ res(); }; tx.onerror = function(){ rej(tx.error); };
+  }); });
+}
+function shrink(file){
+  return new Promise(function(res){
+    var u = URL.createObjectURL(file), im = new Image();
+    im.onload = function(){
+      var m = 2000, s = Math.min(1, m/Math.max(im.width, im.height));
+      var c = document.createElement("canvas"); c.width = Math.round(im.width*s); c.height = Math.round(im.height*s);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(function(b){ res({name: file.name.replace(/\.[^.]+$/,"") + ".jpg", blob: b || file}); }, "image/jpeg", .9);
+    };
+    im.onerror = function(){ URL.revokeObjectURL(u); res(null); };
+    im.src = u;
+  });
+}
+
+var entId = null, entInfo = null, entImgs = [], entBtn = null, entUrls = [];
+function entStatus(id){
+  var c = CRITICAS[id], e = S.ent[id];
+  if (c) return ["nota", "Nota " + c.grade];
+  if (e && e.sent) return ["wait", "Aguardando avaliação"];
+  if (e && (e.n || e.txt || e.link)) return ["", "Rascunho"];
+  return null;
+}
+function entRow(id, info){
+  var row = h("div","ent-row"), st = entStatus(id);
+  var b = h("button","btn sm" + (st ? " sec" : ""), CRITICAS[id] ? "Ver crítica" : st ? "Editar entrega" : "Entregar"); b.type = "button";
+  b.addEventListener("click", function(){ openEnt(id, info, b); });
+  row.appendChild(b);
+  if (st) row.appendChild(h("span","ent-tag " + st[0], st[1]));
+  return row;
+}
+function drawThumbs(){
+  var box = $("ent-thumbs"); box.innerHTML = "";
+  entUrls.forEach(function(u){ URL.revokeObjectURL(u); }); entUrls = [];
+  entImgs.forEach(function(im, k){
+    var t = h("div","thumb"), i = h("img"), u = URL.createObjectURL(im.blob); entUrls.push(u);
+    i.src = u; i.alt = im.name; t.appendChild(i);
+    var x = h("button",null,"×"); x.type = "button"; x.setAttribute("aria-label","Remover " + im.name);
+    x.addEventListener("click", function(){ entImgs.splice(k,1); drawThumbs(); });
+    t.appendChild(x); box.appendChild(t);
+  });
+}
+function openEnt(id, info, btn){
+  entId = id; entInfo = info; entBtn = btn;
+  var e = S.ent[id] || {};
+  $("ent-title").textContent = info.title; $("ent-kind").textContent = info.kind; $("ent-task").textContent = info.task;
+  $("ent-link").value = e.link || ""; $("ent-txt").value = e.txt || "";
+  var rv = $("ent-review"); rv.innerHTML = "";
+  if (CRITICAS[id]) rv.appendChild(reviewBox(CRITICAS[id]));
+  $("ent-ask").textContent = CRITICAS[id] ? "Pedir nova avaliação" : "Pedir avaliação ao diretor de criação";
+  entImgs = []; drawThumbs();
+  imgsGet(id).then(function(l){ if (entId === id){ entImgs = l.slice(); drawThumbs(); } });
+  $("entrega").returnValue = "";
+  $("entrega").showModal();
+}
+function addFiles(files){
+  var arr = Array.prototype.filter.call(files, function(f){ return /^image\//.test(f.type); });
+  if (!arr.length) return;
+  Promise.all(arr.map(shrink)).then(function(r){ r.forEach(function(x){ if (x) entImgs.push(x); }); drawThumbs(); });
+}
+function saveEnt(sent){
+  var id = entId, e = S.ent[id] || {};
+  e.txt = $("ent-txt").value; e.link = $("ent-link").value.trim(); e.n = entImgs.length;
+  if (sent) e.sent = todayStr();
+  S.ent[id] = e;
+  var ganho = 0, tem = e.n || e.link;
+  if (tem && entInfo.mark && !entInfo.mark.get()){ entInfo.mark.set(); ganho = entInfo.mark.xp(); }
+  return imgsSet(id, entImgs.slice()).catch(function(){ toast("Não deu para salvar as imagens neste navegador"); }).then(function(){
+    if (ganho) gain(ganho, entBtn, "entrega feita"); else { save(); render(); }
+  });
+}
+$("ent-file").addEventListener("change", function(e){ addFiles(e.target.files); e.target.value = ""; });
+["dragenter","dragover"].forEach(function(ev){ $("ent-drop").addEventListener(ev, function(e){ e.preventDefault(); $("ent-drop").classList.add("on"); }); });
+["dragleave","drop"].forEach(function(ev){ $("ent-drop").addEventListener(ev, function(e){ e.preventDefault(); $("ent-drop").classList.remove("on"); }); });
+$("ent-drop").addEventListener("drop", function(e){ addFiles(e.dataTransfer.files); });
+$("entrega").addEventListener("close", function(){
+  if ($("entrega").returnValue === "save" && entId){ saveEnt(false).then(function(){ toast("Entrega salva"); }); }
+});
+$("ent-ask").addEventListener("click", function(){
+  if (!entImgs.length && !$("ent-link").value.trim()){ toast("Suba ao menos uma imagem ou um link"); return; }
+  var txt = $("ent-txt").value.trim(), link = $("ent-link").value.trim();
+  askClaude(entId, entInfo.task, "Minha defesa: " + (txt || "(sem defesa escrita)") + "\nImagens na entrega: " + entImgs.length, link, entImgs.length > 0);
+  saveEnt(true); $("entrega").close();
+});
+$("ent-dl").addEventListener("click", function(){
+  if (!entImgs.length){ toast("Nenhuma imagem nesta entrega"); return; }
+  entImgs.forEach(function(im, k){
+    setTimeout(function(){
+      var a = document.createElement("a"), u = URL.createObjectURL(im.blob);
+      a.href = u; a.download = entId + "-" + (k+1) + "-" + im.name; a.click(); setTimeout(function(){ URL.revokeObjectURL(u); }, 1500);
+    }, k*250);
+  });
+});
+
 var fichaIdx = -1, fichaBtn = null;
 function openFicha(i, btn){
   fichaIdx = i; fichaBtn = btn;
@@ -664,34 +886,18 @@ function openFicha(i, btn){
     lab.appendChild(ta); body.appendChild(lab);
   });
 
-  var review = REVIEWS[i];
-  if (review){
-    var box = h("section","review");
-    var head = h("div","review-head");
-    var titleWrap = h("div");
-    titleWrap.appendChild(h("div","review-eyebrow","Crítica do diretor criativo · " + review.date));
-    titleWrap.appendChild(h("p","review-summary",review.summary));
-    head.appendChild(titleWrap);
-    var grade = h("div","review-grade",review.grade);
-    grade.appendChild(h("small",null," / 10"));
-    head.appendChild(grade);
-    box.appendChild(head);
-    review.items.forEach(function(item){
-      var row = h("div","review-item");
-      var title = h("h4",null,item[0] + " ");
-      title.appendChild(h("span",null,item[1]));
-      row.appendChild(title);
-      row.appendChild(h("p",null,item[2]));
-      box.appendChild(row);
-    });
-    var next = h("div","review-next");
-    next.appendChild(h("strong",null,"Próximo passo: "));
-    next.appendChild(document.createTextNode(review.next));
-    box.appendChild(next);
-    body.appendChild(box);
-  }
-  var sv = h("button","btn","Salvar ficha"); sv.type = "submit"; sv.value = "save"; body.appendChild(sv);
-  body.appendChild(h("p","notice","Dá para salvar pela metade e voltar depois. A ficha só vale XP quando as 7 respostas estiverem preenchidas."));
+  if (REVIEWS[i]) body.appendChild(reviewBox(REVIEWS[i]));
+  var acts = h("div","ent-actions");
+  var sv = h("button","btn","Salvar ficha"); sv.type = "submit"; sv.value = "save"; acts.appendChild(sv);
+  var ask = h("button","btn sec", REVIEWS[i] ? "Pedir nova avaliação" : "Pedir avaliação ao diretor de criação"); ask.type = "button";
+  ask.addEventListener("click", function(){
+    var linhas = [];
+    body.querySelectorAll("textarea").forEach(function(ta){ linhas.push("- " + FICHA[ta.dataset.k][0] + ": " + (ta.value.trim() || "(em branco)")); });
+    askClaude("ficha-" + i, "Ficha de análise da campanha " + CAMPS[i][0] + " (" + CAMPS[i][1] + ")",
+      "Minhas respostas:\n" + linhas.join("\n"), "", false);
+  });
+  acts.appendChild(ask); body.appendChild(acts);
+  body.appendChild(h("p","notice","Dá para salvar pela metade e voltar depois. A ficha só vale XP quando as 7 respostas estiverem preenchidas. Cada crítica recebida dá XP de bônus: nota × 10."));
   $("ficha").returnValue = "";
   $("ficha").showModal();
 }
@@ -807,6 +1013,11 @@ function renderCraft(){
         gain(cb.checked ? XP.craft + bonus : 0, lab, bonus ? "domina " + tr[0].toLowerCase() + "!" : dr[0].toLowerCase());
       });
       c.appendChild(lab);
+      c.appendChild(entRow("craft-" + k, {
+        kind: "Craft · " + tr[0], title: dr[0], task: "Craft de " + tr[0].toLowerCase() + ", treino " + dr[0] + ": " + dr[1],
+        mark: {get: function(){ return !!S.craft[k]; }, set: function(){ S.craft[k] = true; },
+               xp: function(){ return XP.craft + (trackCount(t) === total ? XP.track : 0); }}
+      }));
     });
     var ref = h("div","craft-ref"); ref.appendChild(ytLink(tr[3])); c.appendChild(ref);
     box.appendChild(c);
