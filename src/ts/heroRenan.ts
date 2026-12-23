@@ -205,7 +205,7 @@ export function initHeroRenan() {
   BASE.forEach((row, y) => [...row].forEach((ch, x) => {
     if (ch !== '.') parts.push({ hx: OX + x, hy: OY + y, x: OX + x, y: OY + y, vx: 0, vy: 0, cor: COR[ch] });
   }));
-  let estado: 'parado' | 'boom' | 'volta' = 'parado', boomEm = 0, voltaEm = 0, booms = 0;
+  let estado: 'parado' | 'boom' | 'volta' | 'sai' | 'fora' = 'parado', boomEm = 0, voltaEm = 0, booms = 0, saiEm = 0, doPulo = false;
   let joiaAte = 0, piscaAte = 0, proxPisca = 2500;
   let dormindo = false, ultimaAtividade = performance.now();
   let acao: Acao | null = null, acaoAte = 0, proxAcao = 12000 + Math.random() * 8000, ultimaAcao: Acao | null = null;
@@ -272,6 +272,7 @@ export function initHeroRenan() {
       }
       return;
     }
+    if (estado === 'fora') return;
     for (const p of parts) { ctx.fillStyle = p.cor; ctx.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); }
   }
 
@@ -283,13 +284,19 @@ export function initHeroRenan() {
         if (p.x < 0 || p.x > CW - 1) { p.vx *= -0.6; p.x = Math.max(0, Math.min(CW - 1, p.x)); }
       }
       if (t - boomEm > 1500) { estado = 'volta'; voltaEm = t; parts.forEach((p) => { p.vx = p.x; p.vy = p.y; }); }
+    } else if (estado === 'sai') {
+      // pula para fora do nome: os pixels sobem e somem; a cabeça cai lá no canto
+      for (const p of parts) { p.vy += 90 * dt; p.x += p.vx * dt; p.y += p.vy * dt; }
+      if (t - saiEm > 650) { estado = 'fora'; document.dispatchEvent(new CustomEvent('renan:pulou')); }
+    } else if (estado === 'fora') {
+      // fora do hero: nada a fazer
     } else if (estado === 'volta') {
       const k = Math.min(1, (t - voltaEm) / 750), e = 1 - Math.pow(1 - k, 3);
       parts.forEach((p, i) => {
         const atraso = Math.min(1, Math.max(0, e * 1.3 - (i % 7) * 0.04));
         p.x = p.vx + (p.hx - p.vx) * atraso; p.y = p.vy + (p.hy - p.vy) * atraso;
       });
-      if (k >= 1) { estado = 'parado'; joiaAte = t + 1400; dizer(POS_BOOM[(booms - 1) % POS_BOOM.length]); proxFala = t + 6500; }
+      if (k >= 1) { estado = 'parado'; joiaAte = t + 1400; dizer(doPulo ? 'Voltei! Senti falta das pernas.' : POS_BOOM[(booms - 1) % POS_BOOM.length]); doPulo = false; proxFala = t + 6500; }
     } else if (dormindo) {
       // cochilando: nada de falas nem poses até alguém mexer
     } else if (t - ultimaAtividade > 18000 && performance.now() - ultimaAtividade > 18000) {
@@ -339,7 +346,8 @@ export function initHeroRenan() {
     posicionar();
     box.classList.add('is-on');
     proxFala = performance.now() + 700;
-    if (reducedMotion) { desenhar(0); dizer(BOAS_VINDAS[0], 1e9); cv.addEventListener('click', () => dizer(proxima(), 1e9)); return; }
+    if (scrollY > 140) { estado = 'fora'; document.dispatchEvent(new CustomEvent('renan:pulou')); }
+    if (reducedMotion) { if (estado !== 'fora') { desenhar(0); dizer(BOAS_VINDAS[0], 1e9); } cv.addEventListener('click', () => dizer(proxima(), 1e9)); return; }
     ligar();
     new IntersectionObserver(([en]) => { if (en.isIntersecting) ligar(); else rodando = false; }).observe(h1);
   };
@@ -348,6 +356,25 @@ export function initHeroRenan() {
     else setTimeout(esperar, 200);
   };
   esperar();
+
+  // rolou para baixo: pula do nome e vira só a cabeça no canto. Voltou ao topo: o corpo se monta de novo
+  addEventListener('scroll', () => {
+    if (!box.classList.contains('is-on')) return;
+    const t = performance.now();
+    if (scrollY > 140 && (estado === 'parado' || estado === 'volta')) {
+      fala.classList.remove('is-on'); textoAte = 0;
+      if (reducedMotion) { estado = 'fora'; ctx.clearRect(0, 0, CW, CH); document.dispatchEvent(new CustomEvent('renan:pulou')); return; }
+      estado = 'sai'; saiEm = t;
+      for (const p of parts) { p.x = p.hx; p.y = p.hy; p.vx = (Math.random() - 0.5) * 30; p.vy = -110 - Math.random() * 70; }
+      ligar();
+    } else if (scrollY < 80 && (estado === 'fora' || estado === 'sai')) {
+      document.dispatchEvent(new CustomEvent('renan:voltou'));
+      if (reducedMotion) { estado = 'parado'; desenhar(0); return; }
+      estado = 'volta'; voltaEm = t; doPulo = true;
+      for (const p of parts) { p.vx = p.hx + (Math.random() - 0.5) * 24; p.vy = -8 - Math.random() * 10; }
+      ligar();
+    }
+  }, { passive: true });
   let rt = 0;
   addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(posicionar, 150); });
 }

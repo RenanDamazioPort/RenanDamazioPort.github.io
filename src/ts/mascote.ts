@@ -1,7 +1,7 @@
 import { finePointer, reducedMotion } from './env';
 
 /**
- * Mascote paleta: um bichinho de pixels que é uma paleta de cores viva.
+ * Mascote: a cabeça do mini Renan em pixel, que vira as formas dos cases (sempre de óculos e bigode).
  * - muda de forma sozinho (os pixels se remontam do centro para fora);
  * - cada projeto tem forma e paleta próprias (hover no card ou dentro do case);
  * - Sobre mim: vira coração; WhatsApp, LinkedIn e e-mail: cifrão; Instagram: retrato;
@@ -13,7 +13,7 @@ import { finePointer, reducedMotion } from './env';
 
 type RGB = [number, number, number];
 type Cell = { t: number; a: number; c?: RGB } | null;
-type Forma = { cells: Cell[]; ex: number; ey: number; pal: string[] | null };
+type Forma = { cells: Cell[]; ex: number; ey: number; pal: string[] | null; olhos?: [number, number][] };
 type Humor = 'normal' | 'feliz' | 'grana' | 'surpreso' | 'apaixonado' | 'piscando' | 'dormindo' | 'sonolento';
 
 const N = 20, C = 10;
@@ -75,32 +75,6 @@ function vestir(core: boolean[], ex: number, ey: number, pal: string[] | null, b
   return { cells, ex, ey, pal };
 }
 
-/** Forma livre: manchas + tufos + borda de pixels pálidos. Com seed, a forma é sempre a mesma. */
-function formaLivre(pal: string[] | null = null, seed?: number): Forma {
-  const prev = rnd;
-  if (seed !== undefined) rnd = rng(seed);
-  const blobs: { x: number; y: number; r: number }[] = [], spikes: { a: number; len: number; w: number }[] = [], core: boolean[] = [];
-  const nb = 3 + Math.floor(rnd() * 3);
-  for (let k = 0; k < nb; k++) blobs.push({ x: C + (rnd() - 0.5) * 8, y: C + (rnd() - 0.5) * 7, r: 2.8 + rnd() * 2.8 });
-  const ns = 1 + Math.floor(rnd() * 4);
-  for (let k = 0; k < ns; k++) spikes.push({ a: -Math.PI / 2 + (rnd() - 0.5) * Math.PI * 1.6, len: 7 + rnd() * 3.5, w: 0.7 + rnd() * 0.6 });
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    let f = 0;
-    for (const b of blobs) f += Math.exp(-((x + 0.5 - b.x) ** 2 + (y + 0.5 - b.y) ** 2) / (b.r * b.r));
-    for (const s of spikes) {
-      const px = x + 0.5 - C, py = y + 0.5 - C;
-      const along = px * Math.cos(s.a) + py * Math.sin(s.a);
-      const across = Math.abs(-px * Math.sin(s.a) + py * Math.cos(s.a));
-      if (along > 0 && along < s.len && across < s.w * (1 - (along / s.len) * 0.5)) f += 1;
-    }
-    core.push(f > 0.62);
-  }
-  const ey = 9 + Math.floor(rnd() * 2), ex = C + Math.round((rnd() - 0.5) * 2);
-  for (let x = ex - 4; x <= ex + 4; x++) for (let y = ey - 2; y <= ey + 2; y++) core[y * N + x] = true;
-  const f = vestir(core, ex, ey, pal, true);
-  rnd = prev;
-  return f;
-}
 function mapa(rows: string[], ox: number, oy: number) {
   const core = Array<boolean>(N * N).fill(false);
   rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === '#') core[(y + oy) * N + x + ox] = true; }));
@@ -136,43 +110,7 @@ function retrato(pal: string[]): Forma {
   return vestir(core, C, 9, pal, false, extra);
 }
 
-/** Criaturas originais (chama, broto, gota, raio, nuvem, casco): blocadas, estilo minimalista. */
-function criatura(dentro: (x: number, y: number) => boolean, ex: number, ey: number, pal: string[] | null): Forma {
-  const core: boolean[] = [];
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) core.push(dentro(x + 0.5, y + 0.5));
-  for (let x = ex - 4; x <= ex + 4; x++) for (let y = ey - 2; y <= ey + 2; y++) core[y * N + x] = true;
-  return vestir(core, ex, ey, pal, true);
-}
 const dist = (x: number, y: number, cx: number, cy: number) => Math.hypot(x - cx, y - cy);
-const CRIATURAS: ((pal: string[] | null) => Forma)[] = [
-  // chama: corpo redondo e três línguas de fogo para cima
-  (p) => criatura((x, y) => dist(x, y, 10, 13) < 5.6
-    || (y < 13 && y > 2 && Math.abs(x - 10) < (y - 2) * 0.42)
-    || (y < 12 && y > 5 && Math.abs(x - 5.5) < (y - 5) * 0.3)
-    || (y < 12 && y > 4 && Math.abs(x - 14.5) < (y - 4) * 0.3), 10, 13, p),
-  // broto: bolota com duas folhas e um caule
-  (p) => criatura((x, y) => dist(x, y, 10, 13.5) < 5.4
-    || (Math.abs(x - 10) < 0.6 && y > 5 && y < 9)
-    || ((x - 7) ** 2 / 9 + (y - 5.5) ** 2 / 2.6 < 1) || ((x - 13) ** 2 / 9 + (y - 4.5) ** 2 / 2.6 < 1), 10, 13, p),
-  // gota d'água
-  (p) => criatura((x, y) => dist(x, y, 10, 12.5) < 5.6 || (y < 12.5 && y > 2 && Math.abs(x - 10) < (y - 2) * 0.55), 10, 13, p),
-  // raio
-  (p) => criatura((x, y) => {
-    const r = Math.floor(y), c = Math.floor(x);
-    return (r >= 1 && r <= 9 && c >= 9 - Math.floor(r / 3) && c <= 14 - Math.floor(r / 3))
-      || (r >= 8 && r <= 11 && c >= 4 && c <= 15)
-      || (r >= 11 && r <= 18 && c >= 6 + Math.floor((r - 11) / 3) && c <= 10 + Math.floor((r - 11) / 2));
-  }, 10, 10, p),
-  // nuvem
-  (p) => criatura((x, y) => (dist(x, y, 6, 11) < 3.6 || dist(x, y, 10.5, 8.5) < 4.6 || dist(x, y, 14.5, 11) < 3.6
-    || (y > 10 && y < 14.5 && x > 3 && x < 17.5)), 10, 11, p),
-  // casco: cúpula, patinhas e cabeça
-  (p) => criatura((x, y) => (y < 12.5 && (x - 9.5) ** 2 / 49 + (y - 12.5) ** 2 / 36 < 1)
-    || (y >= 12.5 && y < 14 && x > 2.5 && x < 16.5)
-    || (y >= 14 && y < 16 && (Math.abs(x - 5) < 1.2 || Math.abs(x - 14) < 1.2))
-    || dist(x, y, 17.5, 11.5) < 1.9, 9, 10, p),
-];
-
 function play(pal: string[]): Forma {
   const core: boolean[] = [];
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
@@ -182,6 +120,54 @@ function play(pal: string[]): Forma {
   return vestir(core, 8, 9, pal, true);
 }
 
+
+// ---------- cabeça do mini Renan (forma base fora dos cases). Óculos e bigode vêm do rosto, desenhado por cima.
+/** A cabeça igualzinha à do mini Renan da abertura, em 2x. */
+const CABECA = [
+  '....cccccccccccc....',
+  '....cccccccccccc....',
+  '..ccrrrrrrrrrrrrcc..',
+  '..ccrrrrrrrrrrrrcc..',
+  '..cccccccccccccccc..',
+  '..cccccccccccccccc..',
+  'rrrrrrrrrrrrrrrrrrrr',
+  'rrrrrrrrrrrrrrrrrrrr',
+  '..ssssssssssssssss..',
+  '..ssssssssssssssss..',
+  'sskkkkkkkkkkkkkkkkss',
+  'sskkkkkkkkkkkkkkkkss',
+  'sskkwwkksssskkwwkkss',
+  'sskkwwkksssskkwwkkss',
+  '..sskkkkkkkkkkkkss..',
+  '..sskkkkkkkkkkkkss..',
+  '....sssskkkkssss....',
+  '....sssskkkkssss....',
+  '......ssssssss......',
+  '......ssssssss......',
+]
+const COR_CABECA: Record<string, RGB> = { c: [240, 230, 208], r: [200, 48, 30], s: [248, 176, 112], k: [16, 12, 10], w: [252, 252, 252] };
+const OLHOS_CABECA: [number, number][] = [[4, 12], [14, 12]];   // as lentes brancas (2x2) da cabeça
+/** Sem paleta: cores reais. Com paleta: o boné e a pele pintam com as cores (e ele culpa o Negroni). */
+function cabeca(pal: string[] | null): Forma {
+  const core = Array<boolean>(N * N).fill(false), extra: Record<number, Cell> = {};
+  const dir = rnd() * Math.PI * 2;
+  CABECA.forEach((r, y) => [...r].forEach((ch, x) => {
+    if (ch === '.') return;
+    const i = y * N + x;
+    if (!pal || ch === 'k' || ch === 'w') extra[i] = { t: 0, a: 1, c: COR_CABECA[ch] };
+    else extra[i] = { t: ch === 'r' ? 0.9 : ch === 'c' ? 0.1 + tDiag(x, y, dir) * 0.3 : tDiag(x, y, dir) * 0.8 + 0.1, a: 1 };
+  }));
+  const f = vestir(core, C, 12, pal ?? RENAN, false, extra);
+  f.olhos = OLHOS_CABECA;
+  return f;
+}
+const PALETAS_LOUCAS = [...Object.values(PROJETOS).map((p) => p.pal), RENAN, ESPECIAIS.coracao, ESPECIAIS.cifrao];
+const PIADAS_COR = [
+  'Eita, esse Negroni tava mais forte do que eu pensei. 🍸',
+  'Acho que o café de hoje não era só café.',
+  'Calma, é só uma fase. Fase de cor.',
+  'Mudei de paleta. O briefing mudou de novo.',
+];
 
 // ---------- formas dos cases (cada projeto vira um objeto do próprio case)
 type CorFixa = Record<string, RGB>;
@@ -359,7 +345,7 @@ export function initMascote() {
   const ctx = cv.getContext('2d')!;
 
   // ---------- estado
-  let fundoCase = false, livre = formaLivre(null);
+  let fundoCase = false, livre = cabeca(null);
   let atual = casa ? FORMAS_CASE[slug](casa.pal, false) : livre, alvo = atual, troca = -1e9, atrasos: number[] = [], pulo = 0;
   let especial: Especial | null = null, projeto: string | null = null, naSobre = false;
   const agora = () => performance.now();
@@ -505,9 +491,10 @@ export function initMascote() {
   let dormiu = false;
   function acordou() {
     if (casa) return;
-    livre = Math.random() < 0.55 ? CRIATURAS[Math.floor(Math.random() * CRIATURAS.length)](null) : formaLivre(null);
+    // acorda com outra cor (às vezes volta ao normal) e culpa o drink
+    livre = Math.random() < 0.3 ? cabeca(null) : cabeca(PALETAS_LOUCAS[Math.floor(Math.random() * PALETAS_LOUCAS.length)]);
     if (!especial && !projeto && !naSobre) morfar(livre);
-    dizer('bocejo… 🥱', 1600);
+    dizer(livre.pal === RENAN ? 'bocejo… 🥱 voltei ao normal.' : PIADAS_COR[Math.floor(Math.random() * PIADAS_COR.length)], 3200);
   }
 
   function humor(t: number): Humor {
@@ -523,7 +510,7 @@ export function initMascote() {
   }
 
   // ---------- desenho
-  let visivel = true;
+  let visivel = true, avisouCor = false;
   document.addEventListener('visibilitychange', () => { visivel = !document.hidden; if (visivel) requestAnimationFrame(desenha); });
   function desenha(t: number) {
     if (t - troca > 900 && alvo !== atual) atual = alvo;
@@ -533,6 +520,8 @@ export function initMascote() {
     if (h === 'dormindo') dormiu = true;
     else if (dormiu) { dormiu = false; acordou(); }
     const parado = !reducedMotion && t - ultimoMov > 7000;
+    if (parado && !avisouCor && !casa && h !== 'dormindo') { avisouCor = true; if (Math.random() < 0.5) dizer(PIADAS_COR[Math.floor(Math.random() * PIADAS_COR.length)], 3200); }
+    if (!parado) avisouCor = false;
     const fase = Math.floor(t / 140) / 40;
     ctx.clearRect(0, 0, M, M);
     pulo *= 0.9;
@@ -572,13 +561,35 @@ export function initMascote() {
     const px = baixo ? 1 : finePointer ? (mx < 0.3 ? 0 : mx > 0.7 ? 2 : 1) : olharX;
     const py = baixo || (finePointer && my > 0.7) ? 1 : 0;
     const eyX = espalha > 0.3 ? Math.round(Math.sin(t / 40) * espalha) : 0;
+    if (forma.olhos) {
+      // a cabeça já tem óculos, bigode e cavanhaque: só mexe as pupilas nas lentes
+      const fecha = h === 'piscando' || h === 'dormindo' || h === 'sonolento';
+      for (const [x0, y0] of forma.olhos) {
+        ctx.fillStyle = '#fcfcfc'; ctx.fillRect(x0 + P + eyX, y0 + oy + P, 2, 2);
+        ctx.fillStyle = '#100c0a';
+        if (fecha) ctx.fillRect(x0 + P + eyX, y0 + oy + P + (h === 'sonolento' ? 0 : 0), 2, h === 'sonolento' ? 1 : 2);
+        else if (h === 'surpreso') { /* olho arregalado: lente toda branca */ }
+        else ctx.fillRect(x0 + P + eyX + (px === 2 ? 1 : 0), y0 + oy + P + py, 1, 1);
+      }
+    } else {
+    // rosto do Renan em qualquer forma: óculos (a expressão fica dentro das lentes) e bigode com cavanhaque
+    const PRETO_O = '#100c0a', VIDRO = '#cfe3ea';
+    const topo = ey + sp.dy - 1, base = ey + sp.dy + sp.rows.length;
+    ctx.fillStyle = PRETO_O;
+    ctx.fillRect(forma.ex - 4 + P + eyX, topo + P, 9, base - topo + 1);
     for (const x0 of [forma.ex - 3, forma.ex + 1]) {
       sp.rows.forEach((r, dy) => [...r].forEach((ch, dx) => {
-        if (ch === '.') return;
-        ctx.fillStyle = ch === 'W' ? '#ffffff' : '#0a0a09';
+        ctx.fillStyle = ch === 'W' ? '#ffffff' : ch === 'K' ? PRETO_O : VIDRO;
         ctx.fillRect(x0 + dx + P + eyX, ey + sp.dy + dy + P, 1, 1);
       }));
-      if (h === 'normal') { ctx.fillStyle = '#0a0a09'; ctx.fillRect(x0 + px + P, ey + py + P, 1, 1); }
+      if (h === 'normal') { ctx.fillStyle = PRETO_O; ctx.fillRect(x0 + px + P + eyX, ey + py + P, 1, 1); }
+    }
+    ctx.fillStyle = PRETO_O;
+    const by = ey + 4 + P;
+    ctx.fillRect(forma.ex - 2 + P, by, 5, 1);                 // bigode: em cima e as pontas caindo
+    ctx.fillRect(forma.ex - 3 + P, by + 1, 3, 1); ctx.fillRect(forma.ex + 1 + P, by + 1, 3, 1);
+    ctx.fillRect(forma.ex - 1 + P, by + 3, 3, 1);             // cavanhaque
+    ctx.fillRect(forma.ex + P, by + 4, 1, 1);
     }
     if (h === 'dormindo') {
       const k = Math.floor(t / 600) % 3;
@@ -600,6 +611,17 @@ export function initMascote() {
   }
   requestAnimationFrame(desenha);
   if (!finePointer) btn.classList.add('is-touch');
+  // na home: a cabeça só aparece depois que o mini Renan do hero pula para cá
   const hero = document.querySelector('[data-hero-mascote]');
-  if (hero) new IntersectionObserver(([en]) => btn.classList.toggle('is-away', en.isIntersecting), { threshold: 0.2 }).observe(hero);
+  if (hero) {
+    btn.classList.add('is-away');
+    document.addEventListener('renan:pulou', () => {
+      btn.classList.remove('is-away');
+      if (reducedMotion) return;
+      btn.classList.remove('is-caindo'); void btn.offsetWidth; btn.classList.add('is-caindo');
+      sustoAte = agora() + 700;
+      setTimeout(() => { felizAte = agora() + 1800; dizer('Cheguei! Deixei o corpo lá em cima. 👋', 2600); }, 650);
+    });
+    document.addEventListener('renan:voltou', () => btn.classList.add('is-away'));
+  }
 }

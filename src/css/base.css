@@ -177,6 +177,8 @@ html:not(.first-visit) .preloader{display:none}
 .mascote-paleta button:hover i{transform:translateY(-3px)}
 .mascote-paleta button:focus-visible i{outline:2px solid var(--acid);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.mascote,.mascote-paleta,.mascote-fala{transition:none}}
+.mascote.is-caindo canvas{animation:cabecaCai .75s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes cabecaCai{0%{transform:translateY(-70vh) rotate(-200deg)}70%{transform:translateY(6%) rotate(8deg)}100%{transform:none}}
 .mascote.is-away{opacity:0!important;pointer-events:none;transform:translateY(16px) scale(.9)!important}
 .mascote[data-pos="bl"] .mascote-fala,.mascote[data-pos="ml"] .mascote-fala{left:10%;transform:translateY(6px)}
 .mascote[data-pos="bl"] .mascote-fala.is-on,.mascote[data-pos="ml"] .mascote-fala.is-on{transform:none}
