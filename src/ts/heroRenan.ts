@@ -206,7 +206,7 @@ export function initHeroRenan() {
   let estado: 'parado' | 'boom' | 'volta' = 'parado', boomEm = 0, voltaEm = 0, booms = 0;
   let joiaAte = 0, piscaAte = 0, proxPisca = 2500;
   let dormindo = false, ultimaAtividade = performance.now();
-  let acao: Acao | null = null, acaoAte = 0, proxAcao = 9000, ultimaAcao: Acao | null = null;
+  let acao: Acao | null = null, acaoAte = 0, proxAcao = 12000 + Math.random() * 8000, ultimaAcao: Acao | null = null;
   const CHAO = OY + SH;
 
   function explodir(t: number) {
@@ -293,18 +293,19 @@ export function initHeroRenan() {
     } else if (t - ultimaAtividade > 18000 && performance.now() - ultimaAtividade > 18000) {
       dormindo = true; acao = null; joiaAte = 0; fala.classList.remove('is-on'); textoAte = 0;
     } else {
-      if (acao && t > acaoAte) { acao = null; proxAcao = t + 3500 + Math.random() * 4000; }
+      // intervalo bem variado entre uma pose e outra: às vezes logo, às vezes ele fica um tempão só parado
+      if (acao && t > acaoAte) { acao = null; proxAcao = t + (Math.random() < 0.3 ? 6000 + Math.random() * 6000 : 14000 + Math.random() * 16000); }
       if (!acao && t > proxAcao && t > joiaAte) {
         const op = (Object.keys(DURA) as Acao[]).filter((a) => a !== ultimaAcao);
         acao = ultimaAcao = op[Math.floor(Math.random() * op.length)];
-        acaoAte = t + DURA[acao];
+        acaoAte = t + DURA[acao] * (0.8 + Math.random() * 0.7);
         const fs = FALA_ACAO[acao];
         if (fs && Math.random() < 0.55) { dizer(fs[Math.floor(Math.random() * fs.length)]); proxFala = Math.max(proxFala, t + 5500); }
       }
       if (t > proxPisca) { piscaAte = t + 140; proxPisca = t + 2500 + Math.random() * 3000; }
       if (t > proxFala) {
         if (roteiro < BOAS_VINDAS.length) { dizer(BOAS_VINDAS[roteiro]); if (roteiro === 0) joiaAte = t + 2200; roteiro++; proxFala = t + 4600; }
-        else { dizer(proxima()); if (!acao && Math.random() < 0.35) joiaAte = t + 1500; proxFala = t + 5200 + Math.random() * 2500; }
+        else { dizer(proxima()); if (!acao && Math.random() < 0.35) joiaAte = t + 1500; proxFala = t + 7000 + Math.random() * 7000; }
       }
     }
     // texto digitando / sumindo
