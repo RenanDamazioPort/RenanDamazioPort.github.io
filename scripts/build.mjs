@@ -17,6 +17,9 @@ const builds = [
     outdir: 'dist',
     format: 'esm',
     target: ['es2020'],
+    // o avatar 3D (three.js) vira um arquivo separado, baixado só quando aparece
+    splitting: true,
+    chunkNames: 'chunks/[name]-[hash]',
   },
   {
     ...common,
@@ -32,6 +35,7 @@ const PAGES = ['index.html', 'sobre', 'nubank', 'tercera-juventud', 'verao-premi
 function stampVersions() {
   const hashes = {};
   for (const f of readdirSync('dist')) {
+    if (!statSync(join('dist', f)).isFile()) continue; // pula dist/chunks
     hashes[f] = createHash('sha1').update(readFileSync(join('dist', f))).digest('hex').slice(0, 8);
   }
   for (const p of PAGES) {

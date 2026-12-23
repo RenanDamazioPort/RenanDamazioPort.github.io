@@ -166,3 +166,12 @@ main{display:block}
   .about-photo{position:relative;top:0;max-width:420px}
   .contact-mail{margin-left:0;width:100%;margin-top:14px}
 }
+
+/* ---------- Avatar 3D (seção Sobre) ---------- */
+.about-avatar{background:radial-gradient(60% 50% at 50% 42%,rgba(215,255,63,.10),transparent 70%),var(--bg-2);touch-action:pan-y;cursor:grab;user-select:none}
+.about-avatar.is-dragging{cursor:grabbing}
+.about-avatar .avatar-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 60%;transition:opacity .6s var(--ease)}
+.about-avatar.is-3d .avatar-poster{opacity:0}
+.about-avatar .avatar-canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.avatar-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);margin:0;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(10,10,9,.6);color:var(--muted);white-space:nowrap;opacity:0;transition:opacity .5s .4s}
+.about-avatar.is-3d .avatar-hint{opacity:1}

@@ -1,7 +1,22 @@
 import { $, $$, finePointer, reducedMotion } from '../env';
 
+/** Avatar 3D: só baixa o three.js e o modelo quando a seção chega perto da tela. */
+function lazyAvatar() {
+  const host = $('[data-avatar]');
+  if (!host) return;
+  const io = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) return;
+    io.disconnect();
+    import('../avatar')
+      .then(({ mountAvatar }) => mountAvatar(host))
+      .catch((err) => { console.warn('Avatar 3D indisponível', err); });
+  }, { rootMargin: '600px 0px' });
+  io.observe(host);
+}
+
 /** Home: card "em construção", inclinação da imagem no hover e índice com prévia. */
 export function initHome() {
+  lazyAvatar();
   $$('.work-card.is-coming').forEach((card) => {
     let timer = 0;
     card.addEventListener('click', (e) => {
