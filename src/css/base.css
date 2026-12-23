@@ -154,3 +154,11 @@ html:not(.first-visit) .preloader{display:none}
   .js [data-split] .w>i,.js [data-reveal],.js [data-clip],.js [data-clip] img{transform:none;opacity:1;clip-path:none}
 }
 .is-arriving .curtain{transform:translateY(0)}
+
+/* ---------- mascote paleta (fixo no canto, em todas as páginas) */
+.mascote{position:fixed;right:var(--pad);bottom:22px;z-index:80;width:clamp(64px,6.6vw,100px);aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;opacity:0;transform:translateY(16px) scale(.9);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.is-ready .mascote{opacity:1;transform:none}
+.mascote canvas{display:block;width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(10,10,9,.28))}
+.mascote:focus-visible{outline:2px solid var(--acid);outline-offset:6px;border-radius:6px}
+.mascote.is-touch{width:56px;bottom:14px}
+@media (prefers-reduced-motion:reduce){.mascote{transition:none}}

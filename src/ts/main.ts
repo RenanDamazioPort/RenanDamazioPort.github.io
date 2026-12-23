@@ -8,6 +8,7 @@ import { splitText } from './split';
 import { initLinkTransitions, playEnter, runPreloader } from './transitions';
 import { initHome } from './pages/home';
 import { initCase } from './pages/case';
+import { initMascote } from './mascote';
 
 /** Ponto de entrada único do site (carregado com defer em todas as páginas). */
 async function boot() {
@@ -23,6 +24,7 @@ async function boot() {
   initScrubText();
   initCounters();
   initLinkTransitions();
+  initMascote();
   if (page === 'home') initHome();
   else initCase();
 
