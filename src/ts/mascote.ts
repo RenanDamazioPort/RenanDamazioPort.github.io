@@ -182,6 +182,153 @@ function play(pal: string[]): Forma {
   return vestir(core, 8, 9, pal, true);
 }
 
+
+// ---------- formas dos cases (cada projeto vira um objeto do próprio case)
+type CorFixa = Record<string, RGB>;
+/** Desenha a partir de linhas: '#' corpo (gradiente), letras = cor fixa, '.' vazio. t por linha dá o claro/escuro. */
+function icone(rows: string[], ox: number, oy: number, ex: number, ey: number, pal: string[], fixas: CorFixa = {}, tCorpo?: (x: number, y: number) => number): Forma {
+  const core = Array<boolean>(N * N).fill(false), extra: Record<number, Cell> = {};
+  const dir = rnd() * Math.PI * 2;
+  rows.forEach((r, y) => [...r].forEach((ch, x) => {
+    const gx = x + ox, gy = y + oy;
+    if (gx < 0 || gx >= N || gy < 0 || gy >= N || ch === '.') return;
+    const i = gy * N + gx;
+    if (ch === '#') { core[i] = true; if (tCorpo) extra[i] = { t: tCorpo(gx, gy), a: 1 }; else extra[i] = { t: tDiag(gx, gy, dir), a: 1 }; }
+    else if (ch === '-') extra[i] = { t: 0.08, a: 1 };          // parte clara da paleta
+    else if (ch === '=') extra[i] = { t: 0.92, a: 1 };          // parte escura da paleta
+    else if (ch === ':') extra[i] = { t: 0.1, a: 0.45 };        // vapor / brilho
+    else if (fixas[ch]) extra[i] = { t: 0, a: 1, c: fixas[ch] };
+  }));
+  return vestir(core, ex, ey, pal, false, extra);
+}
+const CREME: RGB = [246, 241, 230], PRETO: RGB = [18, 18, 16];
+function campo(dentro: (x: number, y: number) => number, ex: number, ey: number, pal: string[]): Forma {
+  // dentro() devolve 0 (vazio), 1 (corpo) ou 2 (claro)
+  const core = Array<boolean>(N * N).fill(false), extra: Record<number, Cell> = {};
+  const dir = rnd() * Math.PI * 2;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const v = dentro(x + 0.5, y + 0.5), i = y * N + x;
+    if (v === 1) core[i] = true;
+    if (v === 2) extra[i] = { t: 0.05 + rnd() * 0.08, a: 1 };
+    if (v === 3) extra[i] = { t: 0, a: 1, c: PRETO };
+  }
+  for (let i = 0; i < N * N; i++) if (core[i] && !(i in extra)) extra[i] = { t: tDiag(i % N, Math.floor(i / N), dir), a: 1 };
+  return vestir(core, ex, ey, pal, true, extra);
+}
+const tenis = (pal: string[]) => icone([
+  '.######.............',
+  '########............',
+  '#########.=.=.......',
+  '##########=.=.=.....',
+  '###########=.=.=###.',
+  '####################',
+  '####WWW#######WWW###',
+  '######WWWWWWWW######',
+  'WWWWWWWWWWWWWWWWWWWW',
+  'KWKWKWKWKWKWKWKWKWKW',
+], 0, 6, 5, 9, pal, { W: CREME, K: PRETO });
+const celular = (pal: string[]) => icone([
+  '...============.....',
+  '..==============..##',
+  '..==----------==.###',
+  '..==----------==..#.',
+  '..==----------==....',
+  '..==----------==....',
+  '..==----------==....',
+  '..==----------==....',
+  '..==----------==....',
+  '..==----------==....',
+  '..==----------==....',
+  '..==----------==....',
+  '..==----------==....',
+  '..==----------==....',
+  '..======-=======....',
+  '...============.....',
+], 1, 2, 10, 8, pal);
+const xicara = (pal: string[]) => icone([
+  '.....:...:...:......',
+  '......:...:...:.....',
+  '.....:...:...:......',
+  '....................',
+  '.##############.....',
+  '.##############===..',
+  '.##############..==.',
+  '..############...==.',
+  '..############..==..',
+  '...##########===....',
+  '....########........',
+  '==================..',
+  '.================...',
+], 1, 4, 8, 10, pal);
+const pomada = (pal: string[]) => icone([
+  '...==============...',
+  '..================..',
+  '..================..',
+  '...==============...',
+  '..################..',
+  '.##################.',
+  '.##################.',
+  '.##################.',
+  '.#WWWWWWWWWWWWWWWW#.',
+  '.#WWWKKKKWWKKKKWWW#.',
+  '.#WWWWWWWWWWWWWWWW#.',
+  '.##################.',
+  '..################..',
+], 0, 4, 10, 10, pal, { W: CREME, K: PRETO });
+const garrafa = (pal: string[]) => icone([
+  '........====........',
+  '........====........',
+  '........####........',
+  '........####........',
+  '........####........',
+  '.......######.......',
+  '.....##########.....',
+  '....############....',
+  '....############....',
+  '....############....',
+  '....############....',
+  '....WWWWWWWWWWWW....',
+  '....WRRRRRRRRRRW....',
+  '....WWWWWWWWWWWW....',
+  '....############....',
+  '....############....',
+  '.....##########.....',
+], 0, 2, 10, 10, pal, { W: CREME, R: [214, 40, 32] });
+const cachorro = (pal: string[]) => campo((x, y) => {
+  if (dist(x, y, 10, 15) < 2.9 && y > 13) return dist(x, y, 10, 14.2) < 1.2 ? 3 : 2;   // focinho e nariz
+  if (dist(x, y, 10, 10.5) < 6) return 1;
+  if ((x - 3.6) ** 2 / 4 + (y - 10) ** 2 / 25 < 1 || (x - 16.4) ** 2 / 4 + (y - 10) ** 2 / 25 < 1) return 1;  // orelhas caídas
+  return 0;
+}, 10, 10, pal);
+const sol = (pal: string[]) => campo((x, y) => {
+  const d = dist(x, y, 10, 10);
+  if (d < 5.6) return 1;
+  const a = Math.atan2(y - 10, x - 10), k = Math.abs(Math.sin(a * 4));
+  return d > 6.8 && d < 9.6 && k < 0.28 ? 2 : 0;                   // oito raios
+}, 10, 10, pal);
+const floco = (pal: string[]) => campo((x, y) => {
+  const dx = x - 10, dy = y - 10, d = Math.hypot(dx, dy);
+  if (d < 4.4) return 1;
+  if (d > 9.5) return 0;
+  const a = Math.atan2(dy, dx);
+  for (let k = 0; k < 6; k++) {
+    const ang = (k * Math.PI) / 3 + Math.PI / 6;
+    const along = dx * Math.cos(ang) + dy * Math.sin(ang), across = Math.abs(-dx * Math.sin(ang) + dy * Math.cos(ang));
+    if (along > 0 && across < 0.8) return 2;                       // braço
+    if (along > 4.5 && along < 8 && Math.abs(across - (along - 4.5) * 0.9) < 0.6) return 2;   // galhinhos
+  }
+  return a > 99 ? 1 : 0;
+}, 10, 10, pal);
+const FORMAS_CASE: Record<string, (pal: string[], fundo: boolean) => Forma> = {
+  'nubank': (p) => celular(p),
+  'tercera-juventud': (p) => xicara(p),
+  'verao-premiado': (p, fundo) => (fundo ? floco(['#ffffff', '#dff3ff', '#a9dcff', '#5ab4f0', '#2f7bff', '#1238b8']) : sol(p)),
+  'vans-rpg': (p) => tenis(p),
+  'keune': (p) => pomada(p),
+  'adote-um-nivel-avancado': (p) => cachorro(p),
+  'ia-3d': (p) => garrafa(p),
+};
+
 export function initMascote() {
   if (document.querySelector('.mascote')) return;
   const slug = location.pathname.split('/').filter(Boolean)[0] ?? '';
@@ -212,7 +359,8 @@ export function initMascote() {
   const ctx = cv.getContext('2d')!;
 
   // ---------- estado
-  let atual = formaLivre(null, casa?.seed), alvo = atual, troca = -1e9, atrasos: number[] = [], pulo = 0;
+  let fundoCase = false, livre = formaLivre(null);
+  let atual = casa ? FORMAS_CASE[slug](casa.pal, false) : livre, alvo = atual, troca = -1e9, atrasos: number[] = [], pulo = 0;
   let especial: Especial | null = null, projeto: string | null = null, naSobre = false;
   const agora = () => performance.now();
   function morfar(f: Forma) {
@@ -225,8 +373,9 @@ export function initMascote() {
     if (especial === 'play') return play(projeto ? PROJETOS[projeto].pal : PAL_BASE);
     if (especial === 'cifrao') return cifrao();
     if (especial === 'coracao' || (!projeto && naSobre)) return coracao();
-    if (projeto) return formaLivre(PROJETOS[projeto].pal, PROJETOS[projeto].seed);
-    return formaLivre(null);
+    if (projeto) return FORMAS_CASE[projeto](PROJETOS[projeto].pal, false);
+    if (casa) return FORMAS_CASE[slug](casa.pal, fundoCase);
+    return livre;
   }
   const atualizar = () => morfar(formaDoEstado());
 
@@ -234,7 +383,12 @@ export function initMascote() {
   let ultimoMov = agora(), piscaAte = 0, proxPisca = agora() + 2500, sobreEle = false, sustoAte = 0, olhaBaixoAte = 0, lastY = scrollY;
   let olharX = 1, proxOlhar = agora() + 3000, felizAte = 0;
   const acordar = () => { ultimoMov = agora(); };
-  addEventListener('pointermove', acordar, { passive: true });
+  let mx = 0.5, my = 0.5;
+  addEventListener('pointermove', (e) => {
+    const r = cv.getBoundingClientRect();
+    mx = (e.clientX - r.left) / r.width; my = (e.clientY - r.top) / r.height;
+    acordar();
+  }, { passive: true });
   addEventListener('touchstart', acordar, { passive: true });
 
   // (2) rolagem: rápido demais, ele se desmancha e se segura; parou, se recompõe; no fim da página, confete
@@ -256,6 +410,11 @@ export function initMascote() {
     lastT = t;
     if (dy > 4) olhaBaixoAte = t + 650;
     lastY = scrollY; acordar();
+    if (casa) {
+      const prog = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      const f = prog > 0.5;
+      if (f !== fundoCase) { fundoCase = f; if (!especial && !projeto) atualizar(); }
+    }
     const fim = innerHeight + scrollY >= document.documentElement.scrollHeight - 8;
     if (fim && t - festaEm > 9000 && !reducedMotion) festa();
   }, { passive: true });
@@ -366,12 +525,14 @@ export function initMascote() {
     }, { threshold: 0.35 }).observe(sobre);
   }
 
-  // troca de forma sozinho
-  if (!reducedMotion) setInterval(() => {
-    if (especial || projeto || naSobre || document.hidden || agora() - ultimoMov > 7000) return;
-    const pal = casa ? casa.pal : null;
-    morfar(Math.random() < 0.55 ? CRIATURAS[Math.floor(Math.random() * CRIATURAS.length)](pal) : formaLivre(pal));
-  }, 4200);
+  // troca de forma só quando ele dorme e acorda (fora dos cases, que têm a forma do projeto)
+  let dormiu = false;
+  function acordou() {
+    if (casa) return;
+    livre = Math.random() < 0.55 ? CRIATURAS[Math.floor(Math.random() * CRIATURAS.length)](null) : formaLivre(null);
+    if (!especial && !projeto && !naSobre) morfar(livre);
+    dizer('bocejo… 🥱', 1600);
+  }
 
   function humor(t: number): Humor {
     if (t - ultimoMov > 14000) return 'dormindo';
@@ -393,6 +554,8 @@ export function initMascote() {
     if (t > proxPisca) { piscaAte = t + 130; proxPisca = t + 2200 + Math.random() * 3800; }
     const forma = t - troca >= 420 ? alvo : atual;
     const h = humor(t);
+    if (h === 'dormindo') dormiu = true;
+    else if (dormiu) { dormiu = false; acordou(); }
     const parado = !reducedMotion && t - ultimoMov > 7000;
     const fase = Math.floor(t / 140) / 40;
     ctx.clearRect(0, 0, M, M);
@@ -428,9 +591,10 @@ export function initMascote() {
     // olhos
     const sp = OLHOS[h], ey = forma.ey + oy;
     const baixo = t < olhaBaixoAte;
-    if (t > proxOlhar) { olharX = [0, 1, 1, 2][Math.floor(Math.random() * 4)]; proxOlhar = t + 1800 + Math.random() * 3200; }
-    const px = baixo ? 1 : olharX;   // olha em volta sozinho, não segue o mouse
-    const py = baixo ? 1 : 0;
+    // segue o mouse; no celular (sem mouse) olha em volta sozinho
+    if (!finePointer && t > proxOlhar) { olharX = [0, 1, 1, 2][Math.floor(Math.random() * 4)]; proxOlhar = t + 1800 + Math.random() * 3200; }
+    const px = baixo ? 1 : finePointer ? (mx < 0.3 ? 0 : mx > 0.7 ? 2 : 1) : olharX;
+    const py = baixo || (finePointer && my > 0.7) ? 1 : 0;
     const eyX = espalha > 0.3 ? Math.round(Math.sin(t / 40) * espalha) : 0;
     for (const x0 of [forma.ex - 3, forma.ex + 1]) {
       sp.rows.forEach((r, dy) => [...r].forEach((ch, dx) => {
