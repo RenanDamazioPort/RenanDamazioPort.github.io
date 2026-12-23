@@ -33,8 +33,8 @@ const ESPECIAIS = {
   coracao: ['#ffd1e0', '#ff8fb8', '#ff4f8b', '#ff2a4d', '#c4122f', '#7a0a1e'],
   cifrao: ['#f4ffb0', '#c8f560', '#5ed66e', '#1fae5b', '#0f7a45', '#0a4a2c'],
 };
-type Especial = 'coracao' | 'cifrao' | 'retrato';
-const HUMOR_ESPECIAL: Record<Especial, Humor> = { coracao: 'apaixonado', cifrao: 'grana', retrato: 'feliz' };
+type Especial = 'coracao' | 'cifrao' | 'retrato' | 'play';
+const HUMOR_ESPECIAL: Record<Especial, Humor> = { coracao: 'apaixonado', cifrao: 'grana', retrato: 'feliz', play: 'surpreso' };
 
 // olhos: 3 px de largura cada; W branco, K preto; dy = deslocamento em relação à linha dos olhos
 const OLHOS: Record<Humor, { dy: number; rows: string[] }> = {
@@ -173,6 +173,15 @@ const CRIATURAS: ((pal: string[] | null) => Forma)[] = [
     || dist(x, y, 17.5, 11.5) < 1.9, 9, 10, p),
 ];
 
+function play(pal: string[]): Forma {
+  const core: boolean[] = [];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const px = x + 0.5, py = y + 0.5;
+    core.push(px > 3 && px < 18 && Math.abs(py - C) < (18 - px) * 0.62);
+  }
+  return vestir(core, 8, 9, pal, true);
+}
+
 export function initMascote() {
   if (document.querySelector('.mascote')) return;
   const slug = location.pathname.split('/').filter(Boolean)[0] ?? '';
@@ -202,6 +211,7 @@ export function initMascote() {
   }
   function formaDoEstado(): Forma {
     if (especial === 'retrato') return retrato(projeto ? PROJETOS[projeto].pal : PAL_BASE);
+    if (especial === 'play') return play(projeto ? PROJETOS[projeto].pal : PAL_BASE);
     if (especial === 'cifrao') return cifrao();
     if (especial === 'coracao' || (!projeto && naSobre)) return coracao();
     if (projeto) return formaLivre(PROJETOS[projeto].pal, PROJETOS[projeto].seed);
@@ -244,7 +254,7 @@ export function initMascote() {
   };
   document.addEventListener('pointerover', (e) => {
     const el = e.target as Element;
-    const esp = tipoDoLink(el.closest('a'));
+    const esp = el.closest('video, iframe, [data-video]') ? 'play' : tipoDoLink(el.closest('a'));
     const proj = projetoDoCard(el.closest('.work-card, .work-index a'));
     if (esp !== especial || (!esp && proj !== projeto)) {
       especial = esp; projeto = esp ? projeto : proj;
