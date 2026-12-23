@@ -191,13 +191,24 @@ export function initMascote() {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'mascote';
-  btn.setAttribute('aria-label', 'Mascote do portfólio: clique para ele mudar de forma');
-  btn.dataset.cursor = 'Me clica';
+  btn.setAttribute('aria-label', 'Mascote do portfólio: clique para ver a paleta de cores dele');
+  btn.dataset.cursor = finePointer ? 'Me pega' : 'Ver paleta';
+  btn.dataset.pos = 'br';
   const cv = document.createElement('canvas');
-  cv.width = N; cv.height = N;
+  const M = N + 8, P = 4;   // sobra de 4 px em volta para os pixels se espalharem e o confete
+  cv.width = M; cv.height = M;
   cv.setAttribute('aria-hidden', 'true');
   btn.appendChild(cv);
+  const fala = document.createElement('span');
+  fala.className = 'mascote-fala mono';
+  fala.setAttribute('role', 'status');
+  btn.appendChild(fala);
   document.body.appendChild(btn);
+  let falaT = 0;
+  function dizer(txt: string, ms = 2600) {
+    fala.textContent = txt; fala.classList.add('is-on');
+    clearTimeout(falaT); falaT = window.setTimeout(() => fala.classList.remove('is-on'), ms);
+  }
   const ctx = cv.getContext('2d')!;
 
   // ---------- estado
@@ -220,24 +231,104 @@ export function initMascote() {
   const atualizar = () => morfar(formaDoEstado());
 
   // ---------- entrada
-  let mx = 0.5, my = 0.5, ultimoMov = agora(), piscaAte = 0, proxPisca = agora() + 2500, sobreEle = false, sustoAte = 0, olhaBaixoAte = 0, lastY = scrollY;
+  let ultimoMov = agora(), piscaAte = 0, proxPisca = agora() + 2500, sobreEle = false, sustoAte = 0, olhaBaixoAte = 0, lastY = scrollY;
+  let olharX = 1, proxOlhar = agora() + 3000, felizAte = 0;
   const acordar = () => { ultimoMov = agora(); };
-  addEventListener('pointermove', (e) => {
-    const r = cv.getBoundingClientRect();
-    mx = (e.clientX - r.left) / r.width; my = (e.clientY - r.top) / r.height;
-    acordar();
-  }, { passive: true });
-  addEventListener('scroll', () => {
-    if (scrollY > lastY + 4) olhaBaixoAte = agora() + 650;
-    lastY = scrollY; acordar();
-  }, { passive: true });
+  addEventListener('pointermove', acordar, { passive: true });
   addEventListener('touchstart', acordar, { passive: true });
-  btn.addEventListener('pointerenter', () => { sobreEle = true; });
-  btn.addEventListener('pointerleave', () => { sobreEle = false; });
-  btn.addEventListener('click', () => {
-    sustoAte = agora() + 450; acordar();
-    setTimeout(() => { if (!especial) morfar(projeto ? formaLivre(PROJETOS[projeto].pal) : naSobre ? coracao() : formaLivre(null)); }, 380);
+
+  // (2) rolagem: rápido demais, ele se desmancha e se segura; parou, se recompõe; no fim da página, confete
+  let vel = 0, lastT = agora(), espalha = 0, festaEm = -1e9;
+  type Confete = { x: number; y: number; vx: number; vy: number; cor: string; vida: number };
+  let confetes: Confete[] = [];
+  function festa() {
+    festaEm = agora(); felizAte = festaEm + 2600; pulo = 1.4;
+    const pal = palAtual();
+    confetes = Array.from({ length: 46 }, () => {
+      const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.4, v = 0.25 + Math.random() * 0.45;
+      return { x: P + C, y: P + 8, vx: Math.cos(a) * v, vy: Math.sin(a) * v, cor: pal[Math.floor(Math.random() * pal.length)], vida: 1 };
+    });
+    dizer('chegou no fim! 🎉');
+  }
+  addEventListener('scroll', () => {
+    const t = agora(), dy = scrollY - lastY;
+    vel = Math.max(vel, Math.abs(dy) / Math.max(16, t - lastT));
+    lastT = t;
+    if (dy > 4) olhaBaixoAte = t + 650;
+    lastY = scrollY; acordar();
+    const fim = innerHeight + scrollY >= document.documentElement.scrollHeight - 8;
+    if (fim && t - festaEm > 9000 && !reducedMotion) festa();
+  }, { passive: true });
+
+  // (3) brincar de pegar: foge duas vezes, na terceira se deixa pegar
+  const POS = ['br', 'bl', 'ml', 'mr'];
+  let tentativas = 0, pego = !finePointer, fugindo = false, espalhaFuga = 0, soltaT = 0;
+  function fugir() {
+    fugindo = true; espalhaFuga = 1; sustoAte = agora() + 700;
+    setTimeout(() => {
+      const atualPos = btn.dataset.pos;
+      const opcoes = POS.filter((p) => p !== atualPos);
+      btn.dataset.pos = opcoes[Math.floor(Math.random() * opcoes.length)];
+      espalhaFuga = 0.999;                    // reaparece desmontado e se monta de novo
+      setTimeout(() => { fugindo = false; }, 500);
+    }, 320);
+  }
+  btn.addEventListener('pointerenter', () => {
+    sobreEle = true; acordar();
+    if (pego || fugindo || reducedMotion) return;
+    tentativas++;
+    if (tentativas < 3) { fugir(); dizer(tentativas === 1 ? 'opa!' : 'quase! 😜', 1200); return; }
+    pego = true; felizAte = agora() + 2500; pulo = 1;
+    btn.dataset.cursor = 'Ver paleta';
+    dizer('ok, você venceu 👋 me clica');
+    clearTimeout(soltaT);
+    soltaT = window.setTimeout(() => { pego = false; tentativas = 0; btn.dataset.cursor = 'Me pega'; }, 30000);
   });
+  btn.addEventListener('pointerleave', () => { sobreEle = false; });
+
+  // (5) clique: mostra a paleta de agora com os HEX, e copia a cor clicada
+  const painel = document.createElement('div');
+  painel.className = 'mascote-paleta';
+  painel.hidden = true;
+  document.body.appendChild(painel);
+  let painelT = 0;
+  function palAtual() { return alvo.pal ?? (projeto ? PROJETOS[projeto].pal : PAL_BASE); }
+  function fecharPainel() { painel.classList.remove('is-on'); setTimeout(() => { painel.hidden = true; }, 300); }
+  function abrirPainel() {
+    const pal = palAtual();
+    painel.innerHTML = '<p class="mono">Paleta de agora · clique para copiar</p><div></div>';
+    const linha = painel.querySelector('div')!;
+    pal.forEach((cor) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mono';
+      b.style.setProperty('--c', cor);
+      b.innerHTML = `<i></i><span>${cor.toUpperCase()}</span>`;
+      b.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        try { await navigator.clipboard.writeText(cor.toUpperCase()); } catch { /* sem permissão: só mostra */ }
+        b.querySelector('span')!.textContent = 'copiado!';
+        setTimeout(() => { b.querySelector('span')!.textContent = cor.toUpperCase(); }, 1200);
+        felizAte = agora() + 900;
+      });
+      linha.appendChild(b);
+    });
+    const r = btn.getBoundingClientRect();
+    painel.hidden = false;
+    const w = painel.offsetWidth, h = painel.offsetHeight;
+    painel.style.left = `${Math.min(innerWidth - w - 12, Math.max(12, r.left + r.width / 2 - w / 2))}px`;
+    painel.style.top = `${r.top > h + 24 ? r.top - h - 10 : r.bottom + 10}px`;
+    requestAnimationFrame(() => painel.classList.add('is-on'));
+    clearTimeout(painelT); painelT = window.setTimeout(fecharPainel, 12000);
+  }
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation(); acordar();
+    if (!pego) return;
+    pulo = 1; felizAte = agora() + 900;
+    if (painel.hidden) abrirPainel(); else fecharPainel();
+  });
+  document.addEventListener('click', (e) => { if (!painel.hidden && !painel.contains(e.target as Node)) fecharPainel(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !painel.hidden) fecharPainel(); });
 
   // links e cards que transformam
   const tipoDoLink = (a: HTMLAnchorElement | null): Especial | null => {
@@ -284,7 +375,8 @@ export function initMascote() {
 
   function humor(t: number): Humor {
     if (t - ultimoMov > 14000) return 'dormindo';
-    if (t < sustoAte) return 'surpreso';
+    if (t < sustoAte || espalha > 0.25) return 'surpreso';
+    if (t < felizAte) return 'feliz';
     if (t < piscaAte) return 'piscando';
     if (especial) return HUMOR_ESPECIAL[especial];
     if (naSobre && !projeto) return 'apaixonado';
@@ -303,8 +395,12 @@ export function initMascote() {
     const h = humor(t);
     const parado = !reducedMotion && t - ultimoMov > 7000;
     const fase = Math.floor(t / 140) / 40;
-    ctx.clearRect(0, 0, N, N);
+    ctx.clearRect(0, 0, M, M);
     pulo *= 0.9;
+    vel *= 0.86;
+    const alvoEsp = reducedMotion ? 0 : Math.max(Math.min(1, Math.max(0, (vel - 1.4) / 2.6)), espalhaFuga);
+    espalha += (alvoEsp - espalha) * (alvoEsp > espalha ? 0.35 : 0.12);
+    if (espalhaFuga > 0 && espalhaFuga < 1) espalhaFuga = Math.max(0, espalhaFuga - 0.06);
     const oy = reducedMotion ? 0 : Math.round(Math.sin(t / 700) * (h === 'dormindo' ? 0.5 : 0.25) - pulo * 1.2);
     for (let i = 0; i < N * N; i++) {
       const novo = t - troca >= (atrasos[i] ?? 0);
@@ -320,27 +416,45 @@ export function initMascote() {
       const col = c.c ?? grad(pal, tt);
       ctx.globalAlpha = c.a;
       ctx.fillStyle = `rgb(${col})`;
-      ctx.fillRect(i % N, Math.floor(i / N) + oy, 1, 1);
+      let qx = i % N, qy = Math.floor(i / N) + oy;
+      if (espalha > 0.02) {
+        const nx = Math.sin(i * 12.9898) * 43758.5453 % 1, ny = Math.sin(i * 78.233) * 12543.21 % 1;
+        qx += Math.round(((qx - C) * 0.35 + nx * 4) * espalha);
+        qy += Math.round(((qy - C) * 0.35 + ny * 4 - 2) * espalha);
+      }
+      ctx.fillRect(qx + P, qy + P, 1, 1);
     }
     ctx.globalAlpha = 1;
     // olhos
     const sp = OLHOS[h], ey = forma.ey + oy;
     const baixo = t < olhaBaixoAte;
-    const px = baixo ? 1 : mx < 0.3 ? 0 : mx > 0.7 ? 2 : 1;
-    const py = baixo || my > 0.7 ? 1 : 0;
+    if (t > proxOlhar) { olharX = [0, 1, 1, 2][Math.floor(Math.random() * 4)]; proxOlhar = t + 1800 + Math.random() * 3200; }
+    const px = baixo ? 1 : olharX;   // olha em volta sozinho, não segue o mouse
+    const py = baixo ? 1 : 0;
+    const eyX = espalha > 0.3 ? Math.round(Math.sin(t / 40) * espalha) : 0;
     for (const x0 of [forma.ex - 3, forma.ex + 1]) {
       sp.rows.forEach((r, dy) => [...r].forEach((ch, dx) => {
         if (ch === '.') return;
         ctx.fillStyle = ch === 'W' ? '#ffffff' : '#0a0a09';
-        ctx.fillRect(x0 + dx, ey + sp.dy + dy, 1, 1);
+        ctx.fillRect(x0 + dx + P + eyX, ey + sp.dy + dy + P, 1, 1);
       }));
-      if (h === 'normal') { ctx.fillStyle = '#0a0a09'; ctx.fillRect(x0 + px, ey + py, 1, 1); }
+      if (h === 'normal') { ctx.fillStyle = '#0a0a09'; ctx.fillRect(x0 + px + P, ey + py + P, 1, 1); }
     }
     if (h === 'dormindo') {
       const k = Math.floor(t / 600) % 3;
       ctx.fillStyle = 'rgba(160,160,150,.9)';
-      ctx.fillRect(forma.ex + 6, 5 - k, 1, 1);
-      if (k > 0) ctx.fillRect(forma.ex + 7, 4 - k, 1, 1);
+      ctx.fillRect(forma.ex + 6 + P, 5 - k + P, 1, 1);
+      if (k > 0) ctx.fillRect(forma.ex + 7 + P, 4 - k + P, 1, 1);
+    }
+    if (confetes.length) {
+      confetes = confetes.filter((q) => q.vida > 0);
+      for (const q of confetes) {
+        q.x += q.vx; q.y += q.vy; q.vy += 0.018; q.vida -= 0.012;
+        ctx.globalAlpha = Math.min(1, q.vida * 2);
+        ctx.fillStyle = q.cor;
+        ctx.fillRect(Math.round(q.x), Math.round(q.y), 1, 1);
+      }
+      ctx.globalAlpha = 1;
     }
     if (visivel) requestAnimationFrame(desenha);
   }
