@@ -338,8 +338,8 @@ export function initMascote() {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'mascote';
-  btn.setAttribute('aria-label', 'Mascote do portfólio: clique para ver a paleta de cores dele');
-  btn.dataset.cursor = finePointer ? 'Me pega' : 'Ver paleta';
+  btn.setAttribute('aria-label', 'Mascote do portfólio: pegue ele e clique para jogar');
+  btn.dataset.cursor = finePointer ? 'Me pega' : '';
   btn.dataset.pos = 'br';
   const cv = document.createElement('canvas');
   const M = N + 8, P = 4;   // sobra de 4 px em volta para os pixels se espalharem e o confete
@@ -419,75 +419,51 @@ export function initMascote() {
     if (fim && t - festaEm > 9000 && !reducedMotion) festa();
   }, { passive: true });
 
-  // (3) brincar de pegar: foge duas vezes, na terceira se deixa pegar
+  // (3) brincar de pegar: foge quando o mouse chega perto; só se rende depois de várias tentativas
   const POS = ['br', 'bl', 'ml', 'mr'];
-  let tentativas = 0, pego = !finePointer, fugindo = false, espalhaFuga = 0, soltaT = 0;
+  const PRECISA = finePointer ? 5 : 3;
+  const FRASES = ['opa!', 'quase! 😜', 'tá lento, hein', 'nem vem 🙃', 'tá bom, tá bom…'];
+  let tentativas = 0, pego = false, fugindo = false, espalhaFuga = 0, soltaT = 0, ultimaFuga = 0;
   function fugir() {
-    fugindo = true; espalhaFuga = 1; sustoAte = agora() + 700;
+    fugindo = true; espalhaFuga = 1; sustoAte = agora() + 700; ultimaFuga = agora();
     setTimeout(() => {
       const atualPos = btn.dataset.pos;
       const opcoes = POS.filter((p) => p !== atualPos);
       btn.dataset.pos = opcoes[Math.floor(Math.random() * opcoes.length)];
       espalhaFuga = 0.999;                    // reaparece desmontado e se monta de novo
-      setTimeout(() => { fugindo = false; }, 500);
-    }, 320);
+      setTimeout(() => { fugindo = false; }, 420);
+    }, 240);
   }
-  btn.addEventListener('pointerenter', () => {
-    sobreEle = true; acordar();
+  function tentar() {
     if (pego || fugindo || reducedMotion) return;
     tentativas++;
-    if (tentativas < 3) { fugir(); dizer(tentativas === 1 ? 'opa!' : 'quase! 😜', 1200); return; }
+    if (tentativas < PRECISA) { fugir(); dizer(FRASES[Math.min(FRASES.length - 1, tentativas - 1)], 1100); return; }
     pego = true; felizAte = agora() + 2500; pulo = 1;
-    btn.dataset.cursor = 'Ver paleta';
-    dizer('ok, você venceu 👋 me clica');
+    btn.dataset.cursor = 'Jogar';
+    dizer(finePointer ? 'ok, você venceu 👋 me clica pra jogar' : 'ok, venceu 👋 toca de novo pra jogar');
     clearTimeout(soltaT);
-    soltaT = window.setTimeout(() => { pego = false; tentativas = 0; btn.dataset.cursor = 'Me pega'; }, 30000);
-  });
+    // fica parado só um tempinho; depois volta a fugir
+    soltaT = window.setTimeout(() => { pego = false; tentativas = 0; btn.dataset.cursor = finePointer ? 'Me pega' : ''; dizer('fui! 🏃', 1200); }, 12000);
+  }
+  if (reducedMotion) pego = true;
+  // foge já quando o mouse se aproxima, não só quando encosta
+  addEventListener('pointermove', (e) => {
+    if (!finePointer || pego || fugindo || btn.classList.contains('is-away') || agora() - ultimaFuga < 650) return;
+    const r = btn.getBoundingClientRect();
+    const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+    if (d < r.width * 0.85) tentar();
+  }, { passive: true });
+  btn.addEventListener('pointerenter', () => { sobreEle = true; acordar(); if (finePointer) tentar(); });
   btn.addEventListener('pointerleave', () => { sobreEle = false; });
 
-  // (5) clique: mostra a paleta de agora com os HEX, e copia a cor clicada
-  const painel = document.createElement('div');
-  painel.className = 'mascote-paleta';
-  painel.hidden = true;
-  document.body.appendChild(painel);
-  let painelT = 0;
-  function palAtual() { return alvo.pal ?? (projeto ? PROJETOS[projeto].pal : PAL_BASE); }
-  function fecharPainel() { painel.classList.remove('is-on'); setTimeout(() => { painel.hidden = true; }, 300); }
-  function abrirPainel() {
-    const pal = palAtual();
-    painel.innerHTML = '<p class="mono">Paleta de agora · clique para copiar</p><div></div>';
-    const linha = painel.querySelector('div')!;
-    pal.forEach((cor) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'mono';
-      b.style.setProperty('--c', cor);
-      b.innerHTML = `<i></i><span>${cor.toUpperCase()}</span>`;
-      b.addEventListener('click', async (e) => {
-        e.stopPropagation();
-        try { await navigator.clipboard.writeText(cor.toUpperCase()); } catch { /* sem permissão: só mostra */ }
-        b.querySelector('span')!.textContent = 'copiado!';
-        setTimeout(() => { b.querySelector('span')!.textContent = cor.toUpperCase(); }, 1200);
-        felizAte = agora() + 900;
-      });
-      linha.appendChild(b);
-    });
-    const r = btn.getBoundingClientRect();
-    painel.hidden = false;
-    const w = painel.offsetWidth, h = painel.offsetHeight;
-    painel.style.left = `${Math.min(innerWidth - w - 12, Math.max(12, r.left + r.width / 2 - w / 2))}px`;
-    painel.style.top = `${r.top > h + 24 ? r.top - h - 10 : r.bottom + 10}px`;
-    requestAnimationFrame(() => painel.classList.add('is-on'));
-    clearTimeout(painelT); painelT = window.setTimeout(fecharPainel, 12000);
-  }
+  // (5) clique depois de pego: abre o joguinho "Abdução de vacas" pilotado por ele
+  const palAtual = () => alvo.pal ?? (projeto ? PROJETOS[projeto].pal : PAL_BASE);
   btn.addEventListener('click', (e) => {
     e.stopPropagation(); acordar();
-    if (!pego) return;
+    if (!pego) { tentar(); return; }
     pulo = 1; felizAte = agora() + 900;
-    if (painel.hidden) abrirPainel(); else fecharPainel();
+    import('./jogo').then((m) => m.abrirJogo(palAtual()));
   });
-  document.addEventListener('click', (e) => { if (!painel.hidden && !painel.contains(e.target as Node)) fecharPainel(); });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !painel.hidden) fecharPainel(); });
 
   // links e cards que transformam
   const tipoDoLink = (a: HTMLAnchorElement | null): Especial | null => {
