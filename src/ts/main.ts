@@ -10,6 +10,7 @@ import { initHome } from './pages/home';
 import { initCase } from './pages/case';
 import { initMascote } from './mascote';
 import { initHeroRenan } from './heroRenan';
+import { initCartas } from './cartas';
 
 /** Ponto de entrada único do site (carregado com defer em todas as páginas). */
 async function boot() {
@@ -27,6 +28,7 @@ async function boot() {
   initLinkTransitions();
   initMascote();
   initHeroRenan();
+  initCartas();
   if (page === 'home') initHome();
   else initCase();
 
