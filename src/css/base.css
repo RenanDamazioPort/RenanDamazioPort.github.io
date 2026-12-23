@@ -162,3 +162,4 @@ html:not(.first-visit) .preloader{display:none}
 .mascote:focus-visible{outline:2px solid var(--acid);outline-offset:6px;border-radius:6px}
 .mascote.is-touch{width:56px;bottom:14px}
 @media (prefers-reduced-motion:reduce){.mascote{transition:none}}
+.mascote.is-away{opacity:0!important;pointer-events:none;transform:translateY(16px) scale(.9)!important}
