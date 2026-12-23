@@ -27,7 +27,7 @@ const builds = [
   },
 ];
 
-const PAGES = ['index.html', 'sobre', 'nubank', 'tercera-juventud', 'verao-premiado', 'vans-rpg', 'keune', 'adote-um-nivel-avancado'];
+const PAGES = ['index.html', 'sobre', 'nubank', 'tercera-juventud', 'verao-premiado', 'vans-rpg', 'keune', 'adote-um-nivel-avancado', 'ia-3d'];
 
 function stampVersions() {
   const hashes = {};
