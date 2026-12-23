@@ -6,7 +6,6 @@
  *  - a cabeça acompanha o mouse
  *  - sorri quando o mouse passa por cima (e uma vez quando aparece na tela)
  *  - olha para baixo enquanto a página rola para baixo
- *  - arrastar gira o avatar em 360°, e ele volta de frente sozinho
  *
  * O GLB vem do Blender com: ossos "root", "neck", "head"; morph "smile" no rosto;
  * morphs "blink_L" / "blink_R" nas pálpebras.
@@ -22,8 +21,6 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 type MorphTarget = { mesh: Mesh; index: number };
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const damp = (current: number, target: number, lambda: number, dt: number) =>
-  MathUtils.lerp(current, target, 1 - Math.exp(-lambda * dt));
 
 export async function mountAvatar(host: HTMLElement): Promise<void> {
   const src = host.dataset.avatar;
@@ -53,7 +50,7 @@ export async function mountAvatar(host: HTMLElement): Promise<void> {
   const gltf = await loader.loadAsync(src);
   const model = gltf.scene;
 
-  // pivô para girar em 360° em volta do centro da cabeça
+  // grupo de apoio (respiração)
   const spin = new Group();
   spin.add(model);
   scene.add(spin);
@@ -129,7 +126,6 @@ export async function mountAvatar(host: HTMLElement): Promise<void> {
     smileTarget: 0,
     blinkT: -1, nextBlink: 1.4, blinkCooldown: 0, prevYawTarget: 0,
     lookTarget: 0,                     // olhar para baixo pela rolagem
-    spin: 0, spinVel: 0, dragging: false, lastX: 0,
     t: 0,
   };
 
@@ -147,23 +143,10 @@ export async function mountAvatar(host: HTMLElement): Promise<void> {
     state.pointerX = MathUtils.clamp(((e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2)), -1, 1);
     state.pointerY = MathUtils.clamp(((e.clientY - (r.top + r.height * 0.4)) / (window.innerHeight / 2)), -1, 1);
     state.lastPointer = state.t;
-    if (state.dragging) {
-      const dx = e.clientX - state.lastX;
-      state.lastX = e.clientX;
-      state.spinVel = dx * 0.012;
-      state.spin += state.spinVel;
-    }
   }, { passive: true });
 
   host.addEventListener('pointerenter', () => { state.smileTarget = 1; });
   host.addEventListener('pointerleave', () => { state.smileTarget = 0; });
-  host.addEventListener('pointerdown', (e) => {
-    state.dragging = true; state.lastX = e.clientX; host.setPointerCapture(e.pointerId); host.classList.add('is-dragging');
-  });
-  const endDrag = () => { state.dragging = false; host.classList.remove('is-dragging'); };
-  host.addEventListener('pointerup', endDrag);
-  host.addEventListener('pointercancel', endDrag);
-
   // olhar para baixo enquanto rola para baixo
   let lastY = scrollY, scrollTimer = 0;
   window.addEventListener('scroll', () => {
@@ -217,7 +200,7 @@ export async function mountAvatar(host: HTMLElement): Promise<void> {
     // ---- alvo do olhar: mouse, ou vagando se o mouse parou há mais de 2,5 s
     const idle = state.t - state.lastPointer > 2.5 || state.lastPointer === 0;
     const idleMix = idle ? 1 : 0;
-    let yawT = state.dragging ? 0 : MathUtils.lerp(state.pointerX * 24, wander(state.t, 1.3) * 9, idleMix);
+    let yawT = MathUtils.lerp(state.pointerX * 24, wander(state.t, 1.3) * 9, idleMix);
     let pitchT = MathUtils.lerp(state.pointerY * 11, wander(state.t, 4.2) * 4, idleMix);
 
     // ---- rolagem: olha para baixo
@@ -262,16 +245,6 @@ export async function mountAvatar(host: HTMLElement): Promise<void> {
       head.quaternion.copy(rest.head).multiply(q.setFromEuler(e));
     }
 
-    // ---- giro 360°: inércia e volta para a frente
-    if (!state.dragging) {
-      state.spinVel *= Math.pow(0.04, dt);
-      state.spin += state.spinVel;
-      if (Math.abs(state.spinVel) < 0.01) {
-        const target = Math.round(state.spin / (Math.PI * 2)) * Math.PI * 2;
-        state.spin = damp(state.spin, target, 2.2, dt);
-      }
-    }
-    spin.rotation.y = state.spin;
     spin.position.y = breath * 0.0025;
   }
 

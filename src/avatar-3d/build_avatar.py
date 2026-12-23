@@ -78,9 +78,9 @@ def rounded_rect(cx, cz, w, h, r, seg=6):
 def build_glasses():
     PLANE_Y = -0.242      # frente da armação
     DEPTH = 0.024         # espessura da armação (em y)
-    RIM = 0.027           # largura do aro visto de frente
-    LZ, LH = 0.128, 0.128  # centro e altura das lentes
-    lenses = [(-0.100, 0.164), (0.094, 0.164)]   # (centro x, largura)
+    RIM = 0.025           # largura do aro visto de frente
+    LZ, LH = 0.128, 0.118  # centro e altura das lentes
+    lenses = [(-0.101, 0.170), (0.095, 0.170)]   # (centro x, largura)
     WRAP = math.radians(7)
 
     bm = bmesh.new()
@@ -88,9 +88,9 @@ def build_glasses():
     for idx, (lx, lw) in enumerate(lenses):
         # cantos quase retos; o canto de baixo do lado do nariz é mais cavado
         if idx == 0:   # lente do lado -X: nariz fica à direita (inf_dir)
-            r_out, r_in = (0.024, 0.024, 0.022, 0.042), (0.011, 0.011, 0.010, 0.028)
+            r_out, r_in = (0.028, 0.028, 0.026, 0.044), (0.014, 0.014, 0.013, 0.030)
         else:          # lente do lado +X: nariz fica à esquerda (inf_esq)
-            r_out, r_in = (0.024, 0.024, 0.042, 0.022), (0.011, 0.011, 0.028, 0.010)
+            r_out, r_in = (0.028, 0.028, 0.044, 0.026), (0.014, 0.014, 0.030, 0.013)
         outer = rounded_rect(lx, LZ, lw, LH, r_out)
         inner = rounded_rect(lx, LZ, lw - 2 * RIM, LH - 2 * RIM, r_in)
         # aro: anel entre contorno externo e interno, extrudado em y
@@ -134,7 +134,7 @@ def build_glasses():
             bm.faces.new([vs[i] for i in f])
     inner_l = lenses[0][0] + lenses[0][1] / 2 - RIM * 0.5
     inner_r = lenses[1][0] - lenses[1][1] / 2 + RIM * 0.5
-    box((inner_l, PLANE_Y + 0.003), (inner_r, PLANE_Y + 0.003), LZ + 0.030, 0.012)
+    box((inner_l, PLANE_Y + 0.003), (inner_r, PLANE_Y + 0.003), LZ + 0.022, 0.014)
 
     # hastes: da quina externa superior até atrás da orelha
     def temple(sign):
@@ -156,8 +156,12 @@ def build_glasses():
                                               a - side_v + up, b_ - side_v + up, b_ + side_v + up, a + side_v + up]]
             for f in [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]:
                 bm.faces.new([vs[i] for i in f])
-    temple(-1)
-    temple(1)
+    temple_starts = {}
+    for sg in (-1, 1):
+        lx, lw = lenses[0] if sg < 0 else lenses[1]
+        pivot_x = lx - sg * lw / 2
+        p = Matrix.Rotation(-sg * WRAP, 3, 'Z') @ Vector((lx + sg * lw / 2 - pivot_x, 0, 0))
+        temple_starts[sg] = Vector((pivot_x + p.x - sg * 0.006, PLANE_Y + p.y + DEPTH * 0.7, LZ + LH / 2 - 0.018))
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     frame_me = bpy.data.meshes.new('Oculos_Armacao')
@@ -173,9 +177,66 @@ def build_glasses():
     lens = bpy.data.objects.new('Oculos_Lentes', lens_me)
     bpy.context.scene.collection.objects.link(lens)
     lens_me.materials.append(mat_lens())
+    frame.data['temple_starts'] = {str(k): list(v) for k, v in temple_starts.items()}
     return frame, lens
 
 frame, lens = build_glasses()
+
+def side_x(sg, y, z, default):
+    h = bvh.ray_cast(Vector((sg * 1.0, y, z)), Vector((-sg, 0, 0)))
+    return abs(h[0].x) if h[0] is not None else default
+
+def build_temples(frame):
+    """Hastes como curva arredondada: rente à cabeça, apoiadas no alto da orelha e descendo por trás dela."""
+    starts = {int(k): Vector(v) for k, v in frame.data['temple_starts'].items()}
+    objs = []
+    for sg in (-1, 1):
+        st = starts[sg]
+        zr = 0.176                                         # altura da haste: logo acima da orelha
+        pts = [st,
+               Vector((sg * (side_x(sg, -0.10, zr, 0.16) + 0.010), -0.10, zr + 0.004)),
+               Vector((sg * (side_x(sg, -0.02, zr, 0.19) + 0.009), -0.02, zr)),
+               Vector((sg * (side_x(sg, 0.06, 0.185, 0.21) + 0.007), 0.06, zr - 0.004)),   # sobre a raiz da orelha
+               Vector((sg * (side_x(sg, 0.115, 0.17, 0.21) + 0.006), 0.115, 0.158)),       # começa a descer atrás da orelha
+               Vector((sg * (side_x(sg, 0.135, 0.12, 0.20) + 0.004), 0.135, 0.118)),
+               Vector((sg * (side_x(sg, 0.13, 0.08, 0.19) + 0.003), 0.128, 0.082))]        # ponta encostada atrás da orelha
+        cu = bpy.data.curves.new(f'Haste_{sg}', 'CURVE'); cu.dimensions = '3D'
+        sp = cu.splines.new('BEZIER'); sp.bezier_points.add(len(pts) - 1)
+        for bp, p in zip(sp.bezier_points, pts):
+            bp.co = p; bp.handle_left_type = bp.handle_right_type = 'AUTO'
+        cu.bevel_depth = 0.0078; cu.bevel_resolution = 3; cu.resolution_u = 10
+        cu.use_fill_caps = True
+        ob = bpy.data.objects.new(f'Haste_{sg}', cu)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.scale = (1, 1, 1)
+        bpy.context.view_layer.objects.active = ob
+        for o in bpy.context.selected_objects: o.select_set(False)
+        ob.select_set(True)
+        bpy.ops.object.convert(target='MESH')
+        ob.data.materials.clear(); ob.data.materials.append(frame.data.materials[0])
+        for poly in ob.data.polygons: poly.use_smooth = True
+        objs.append(ob)
+    # rebites prateados nos cantos de cima, na frente
+    mat = bpy.data.materials.new('Oculos_Rebite'); mat.use_nodes = True
+    bsdf = mat.node_tree.nodes['Principled BSDF']
+    bsdf.inputs['Base Color'].default_value = (0.75, 0.75, 0.78, 1); bsdf.inputs['Metallic'].default_value = 1.0
+    bsdf.inputs['Roughness'].default_value = 0.25
+    for sg in (-1, 1):
+        st = starts[sg]
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.0042, depth=0.004, vertices=16,
+                                            location=(st.x - sg * 0.010, st.y - 0.0183, st.z + 0.002), rotation=(math.radians(90), 0, 0))
+        rv = bpy.context.active_object; rv.name = f'Rebite_{sg}'
+        rv.data.materials.append(mat)
+        objs.append(rv)
+    # junta hastes e rebites na armação
+    for o in bpy.context.selected_objects: o.select_set(False)
+    for o in objs: o.select_set(True)
+    frame.select_set(True); bpy.context.view_layer.objects.active = frame
+    bpy.ops.object.modifier_apply(modifier='bevel')
+    bpy.ops.object.join()
+    return frame
+
+frame = build_temples(frame)
 
 # ---------------------------------------------------------------- pálpebras (piscar)
 def skin_uv_at(x, z):
