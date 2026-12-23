@@ -42,19 +42,23 @@ const JOIA = [
 ];
 const COR: Record<string, string> = {
   c: '#f0e6d0', r: '#c8301e', s: '#f8b070', k: '#100c0a', w: '#fcfcfc', b: '#2848d8',
-  L: '#9fe8ff', l: '#4fc3ff', P: '#f6efdc', T: '#b8ad95', R: '#a8322a', M: '#e8e0d0', G: '#ff6b5a', H: '#4fb8ff', v: '#bdbdbd', D: '#3a3a40',
+  L: '#9fe8ff', l: '#4fc3ff', P: '#f6efdc', T: '#b8ad95', R: '#a8322a', M: '#e8e0d0', G: '#ff6b5a', H: '#4fb8ff', v: '#bdbdbd', D: '#3a3a40', Y: '#f2c94c', Q: '#dfeef2', O: '#e8571c', o: '#f5a623', F: '#ffffff',
 };
 
 // ---------- poses do dia a dia: só trocam algumas linhas do boneco
-type Acao = 'celular' | 'livro' | 'portatil' | 'cafe' | 'olhar';
-const DURA: Record<Acao, number> = { celular: 4800, livro: 5200, portatil: 5200, cafe: 3200, olhar: 2600 };
+type Acao = 'celular' | 'livro' | 'portatil' | 'cafe' | 'olhar' | 'bloco' | 'negroni' | 'selfie' | 'bone';
+const DURA: Record<Acao, number> = { celular: 4800, livro: 5200, portatil: 5200, cafe: 3200, olhar: 2600, bloco: 5000, negroni: 3400, selfie: 3000, bone: 2600 };
 const FALA_ACAO: Partial<Record<Acao, string[]>> = {
   celular: ['Só respondendo o cliente. É rapidinho. (Não é.)', 'Salvando referência número 4.382.'],
   livro: ['Lendo sobre tipografia. De novo. Por prazer.', 'Spoiler: o designer morre no final. De prazo.'],
   portatil: ['Só mais uma fase e eu volto pro layout.', 'Pausa estratégica. Criatividade também carrega.'],
   cafe: ['Terceiro café. E ainda nem é meio-dia.'],
+  bloco: ['Rabiscando uma ideia antes que ela fuja.', 'Todo KV começa feio num guardanapo.'],
+  negroni: ['Saúde! Esse aqui é o modelo da tatuagem. 🍸', 'Gin, Campari e vermute. A paleta perfeita.'],
+  selfie: ['Cara de quem entregou no prazo. 📸', 'Essa vai pro Instagram. Talvez.'],
+  bone: ['Boné no ângulo certo. Agora sim dá pra trabalhar.'],
 };
-function pose(a: Acao, t: number): string[] {
+export function pose(a: Acao, t: number): string[] {
   const r = BASE.slice();
   const f = Math.floor(t / 220) % 2;
   if (a === 'celular') {
@@ -84,6 +88,41 @@ function pose(a: Acao, t: number): string[] {
     const v = Math.floor(t / 350) % 2;
     r[4] = '..ssssssss' + (v ? '.v' : 'v.');
     r[3] = '.rrrrrrrrrr' + (v ? '.' : 'v');
+  } else if (a === 'bloco') {
+    r[10] = f ? '..wPPPPYww..' : '..wPPPYwww..';
+    r[11] = f ? '.wsPTTPswww.' : '.wsPPTTswww.';
+    r[6] = '.skkksskkks.';
+  } else if (a === 'negroni') {
+    r[5] = '.skkkkkkkks..o';
+    r[6] = '.skwksskwks.QOQ';
+    r[7] = '..skkkkkks..QOQ';
+    r[8] = '...ssssss....Q';
+    r[9] = '....skks....ss';
+    r[10] = '..wwwwwwwwwss';
+    r[11] = '.wwwwwwwwww.';
+    r[12] = 'swwwwwwwwww.';
+  } else if (a === 'selfie') {
+    const flash = Math.floor(t / 120) % 12 === 6;
+    r[4] = '..ssssssss..' + (flash ? 'FFF' : '');
+    r[5] = '.skkkkkkkks.' + (flash ? 'FFF' : 'DD');
+    r[6] = '.skkwsskkws.' + (flash ? 'FFF' : 'DD');
+    r[7] = '..skkkkkks..DD';
+    r[8] = '...ssssss...ss';
+    r[9] = '....skks...s';
+    r[10] = '..wwwwwwwws.';
+    r[11] = '.wwwwwwwwww.';
+    r[12] = 'swwwwwwwwww.';
+  } else if (a === 'bone') {
+    const m = Math.floor(t / 260) % 2;       // ajeita o boné de um lado pro outro
+    if (m) { r[0] = '....cccccc..'; r[1] = '...crrrrrrc.'; r[2] = '...cccccccc.'; }
+    r[3] = '.rrrrrrrrrss';
+    r[4] = '..ssssssss.s';
+    r[5] = '.skkkkkkkkss';
+    r[7] = '..skkkkkks.s';
+    r[8] = '...ssssss..s';
+    r[9] = '....skks...s';
+    r[10] = '..wwwwwwwwws';
+    r[12] = 'swwwwwwwwww.';
   } else {
     r[6] = Math.floor(t / 1300) % 2 ? '.skkwsskkws.' : '.swkksswkks.';
   }
@@ -166,6 +205,7 @@ export function initHeroRenan() {
   }));
   let estado: 'parado' | 'boom' | 'volta' = 'parado', boomEm = 0, voltaEm = 0, booms = 0;
   let joiaAte = 0, piscaAte = 0, proxPisca = 2500;
+  let dormindo = false, ultimaAtividade = performance.now();
   let acao: Acao | null = null, acaoAte = 0, proxAcao = 9000, ultimaAcao: Acao | null = null;
   const CHAO = OY + SH;
 
@@ -203,7 +243,8 @@ export function initHeroRenan() {
     if (estado === 'parado') {
       const joia = t < joiaAte;
       const pisca = t < piscaAte;
-      const spr = joia ? JOIA : acao && t < acaoAte ? pose(acao, t) : BASE;
+      let spr = joia ? JOIA : acao && t < acaoAte ? pose(acao, t) : BASE;
+      if (dormindo) { spr = BASE.slice(); spr[6] = '.skkksskkks.'; spr[7] = '..skkkkkks..'; }
       // sombrinha no chão
       ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(OX + 2, CHAO, SW - 4, 1);
       spr.forEach((row, y) => [...row].forEach((ch, x) => {
@@ -212,6 +253,21 @@ export function initHeroRenan() {
         if (pisca && c === 'w' && y === 6) c = 'k';   // pisca: a lente fecha
         ctx.fillStyle = COR[c]; ctx.fillRect(OX + x, OY + y, 1, 1);
       }));
+      if (dormindo) {
+        // zzz subindo e sumindo
+        for (let i = 0; i < 3; i++) {
+          const k = ((t / 1800) + i / 3) % 1, tam = i === 2 ? 3 : 2;
+          const zx = Math.round(OX + 11 + k * 8), zy = Math.round(OY + 4 - k * 18);
+          ctx.globalAlpha = 1 - k; ctx.fillStyle = '#ffffff';
+          const w = 4; void tam;                   // Z de pixel: barra, diagonal, barra
+          ctx.fillRect(zx, zy, w, 1);
+          ctx.fillRect(zx + 3, zy + 1, 1, 1);
+          ctx.fillRect(zx + 2, zy + 2, 1, 1);
+          ctx.fillRect(zx + 1, zy + 3, 1, 1);
+          ctx.fillRect(zx, zy + 4, w, 1);
+          ctx.globalAlpha = 1;
+        }
+      }
       return;
     }
     for (const p of parts) { ctx.fillStyle = p.cor; ctx.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); }
@@ -232,6 +288,10 @@ export function initHeroRenan() {
         p.x = p.vx + (p.hx - p.vx) * atraso; p.y = p.vy + (p.hy - p.vy) * atraso;
       });
       if (k >= 1) { estado = 'parado'; joiaAte = t + 1400; dizer(POS_BOOM[(booms - 1) % POS_BOOM.length]); proxFala = t + 6500; }
+    } else if (dormindo) {
+      // cochilando: nada de falas nem poses até alguém mexer
+    } else if (t - ultimaAtividade > 18000 && performance.now() - ultimaAtividade > 18000) {
+      dormindo = true; acao = null; joiaAte = 0; fala.classList.remove('is-on'); textoAte = 0;
     } else {
       if (acao && t > acaoAte) { acao = null; proxAcao = t + 3500 + Math.random() * 4000; }
       if (!acao && t > proxAcao && t > joiaAte) {
@@ -264,6 +324,12 @@ export function initHeroRenan() {
 
   const boom = () => explodir(performance.now());
   cv.addEventListener('click', boom);
+  const ACORDOU = ['Hã? Eu? Dormindo? Imagina. Tava pensando no conceito.', 'Não tava dormindo. Tava renderizando.', 'Cinco minutinhos… ah, oi! Tudo certo por aqui.'];
+  const mexeu = () => {
+    ultimaAtividade = performance.now();
+    if (dormindo) { dormindo = false; dizer(ACORDOU[Math.floor(Math.random() * ACORDOU.length)]); proxFala = performance.now() + 6000; proxAcao = performance.now() + 5000; }
+  };
+  ['pointermove', 'pointerdown', 'scroll', 'keydown', 'touchstart'].forEach((ev) => addEventListener(ev, mexeu, { passive: true }));
   cv.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); boom(); } });
 
   const comecar = () => {
