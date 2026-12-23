@@ -75,11 +75,15 @@ figcaption{margin-top:10px;color:var(--muted)}
 .s-stats dt{color:var(--muted)}
 .s-stats dd{margin:14px 0 0;font:850 clamp(44px,5vw,92px)/.9 var(--display);letter-spacing:-.05em;white-space:nowrap}
 .s-stats p{margin:14px 0 0;color:var(--fg-2);font-size:15px;line-height:1.5}
+.s-refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,80px) clamp(16px,2vw,32px)}
+.s-refs h3{margin:18px 0 8px;font:800 clamp(24px,2.1vw,36px)/1.05 var(--display);letter-spacing:-.035em}
+.s-refs p{margin:0 0 14px;max-width:52ch;color:var(--fg-2);font-size:clamp(16px,1.2vw,19px);line-height:1.5}
+.s-refs a{border-bottom:1px solid currentColor;color:var(--acid)}
 .s-end{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:end}
 .s-end .a-note{margin:0;line-height:1.7}
 .s-end .a-note a{border-bottom:1px solid currentColor}
 @media (max-width:900px){
-  .s-top,.s-end{grid-template-columns:minmax(0,1fr)}
+  .s-top,.s-end,.s-refs{grid-template-columns:minmax(0,1fr)}
   .cmp{justify-self:center;width:min(100%,380px)}
   .s-step>.mono{padding:0}
   .a-meta{grid-template-columns:1fr 1fr}
@@ -169,19 +173,49 @@ figcaption{margin-top:10px;color:var(--muted)}
     </li>
     <li class="s-step">
       <span class="mono">06</span>
-      <div><h3>Luz e câmera</h3><p>Vista de fora, a cena é um estúdio. As molduras amarelas são as luzes, a pirâmide laranja é a câmera e a linha pontilhada é o caminho da garrafa.</p><p>No canto dá para ver o que a câmera está filmando naquele momento.</p></div>
+      <div><h3>Luz e câmera</h3><p>O roteiro dos movimentos é meu: começar com a garrafa de longe no fundo branco, trazer a roda para a tela, mergulhar na gota, voltar e derrubar a garrafa na mesa.</p><p>Vista de fora, a cena é um estúdio. As molduras amarelas são as luzes, a pirâmide laranja é a câmera e a linha pontilhada é o caminho da garrafa. No canto, o que a câmera está filmando.</p><blockquote><span class="mono">O que eu pedi</span>Enquanto ela forma o círculo, ela vai vindo pra tela.</blockquote></div>
       <figure><video src="/assets/ia-3d/camera-de-fora.mp4" poster="/assets/ia-3d/camera-de-fora.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Cena vista de fora no Blender, com câmera, luzes e o caminho da garrafa"></video><figcaption class="mono">A cena vista de fora</figcaption></figure>
     </li>
     <li class="s-step">
       <span class="mono">07</span>
-      <div><h3>Som e render</h3><p>A trilha é um baião, também feito por código, com as batidas no tempo dos movimentos: o mergulho na gota, a parada, a queda e o pouso.</p><p>Depois foi deixar o Blender renderizar os quadros no meu computador, com uma GTX 1650.</p><blockquote><span class="mono">O que eu pedi</span>Coloca um som que combine com a marca.</blockquote></div>
+      <div><h3>Som e render</h3><p>Pedi uma música com a cara da marca, e a resposta foi um baião, de Pernambuco como a Pitú. Amei na primeira versão. Ele também foi feito por código, com as batidas no tempo dos movimentos: o mergulho na gota, a parada, a queda e o pouso.</p><p>Depois foi deixar o Blender renderizar os quadros no meu computador, com uma GTX 1650.</p><blockquote><span class="mono">O que eu pedi</span>Coloca um som que combine com a marca.</blockquote></div>
       <figure><img src="/assets/ia-3d/camadas.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Garrafa dividida ao meio: aramado do Blender à esquerda e imagem final à direita"><figcaption class="mono">Metade código, metade imagem final</figcaption></figure>
     </li>
     </ol>
   </section>
 
+  <section class="a-sec" aria-labelledby="referencias">
+    <header class="a-sec-head"><span class="mono">(02)</span><h2 id="referencias">Referências</h2><p>Eu queria a mesa o mais realista possível e um bar de verdade atrás. Estas são as imagens que usei na cena, com o print e o link de onde cada uma veio.</p></header>
+    <div class="s-refs">
+      <article>
+        <figure><img src="/assets/ia-3d/ref-bar.webp" width="1160" height="652" loading="lazy" decoding="async" alt="Print da página do Poly Haven com a foto 360 graus de um bar com balcão de madeira"><figcaption class="mono">Print · Poly Haven</figcaption></figure>
+        <h3>O bar</h3>
+        <p>Foto em 360 graus de um bar real. Aparece desfocada no fundo e também ilumina a garrafa e o copo.</p>
+        <a class="mono" href="https://polyhaven.com/a/warm_bar" target="_blank" rel="noopener">Greg Zaal e Jarod Guest ↗</a>
+      </article>
+      <article>
+        <figure><img src="/assets/ia-3d/ref-mesa.webp" width="1160" height="652" loading="lazy" decoding="async" alt="Print da página do Poly Haven com a textura de uma mesa de madeira gasta"><figcaption class="mono">Print · Poly Haven</figcaption></figure>
+        <h3>A mesa</h3>
+        <p>Madeira gasta fotografada de perto, com o relevo e o brilho dela.</p>
+        <a class="mono" href="https://polyhaven.com/a/wood_table_worn" target="_blank" rel="noopener">Dimitrios Savva e Rico Cilliers ↗</a>
+      </article>
+      <article>
+        <figure><img src="/assets/ia-3d/ref-limao.webp" width="1160" height="652" loading="lazy" decoding="async" alt="Print da página do Poly Haven com um limão escaneado em 3D"><figcaption class="mono">Print · Poly Haven</figcaption></figure>
+        <h3>A casca do limão</h3>
+        <p>Limão escaneado em 3D. Ficou um pouco mais verde para combinar com a caipirinha.</p>
+        <a class="mono" href="https://polyhaven.com/a/food_lime_01" target="_blank" rel="noopener">Oliver Harries ↗</a>
+      </article>
+      <article>
+        <figure><img src="/assets/ia-3d/ref-polpa.webp" width="1160" height="652" loading="lazy" decoding="async" alt="Print da página do Pexels com fatias de limão vistas de cima"><figcaption class="mono">Print · Pexels</figcaption></figure>
+        <h3>A polpa do limão</h3>
+        <p>Fatias fotografadas de cima, que viraram a parte de dentro dos limões.</p>
+        <a class="mono" href="https://www.pexels.com/photo/7954806/" target="_blank" rel="noopener">Tamanna Rumee ↗</a>
+      </article>
+    </div>
+  </section>
+
   <section class="a-sec" aria-labelledby="numeros">
-    <header class="a-sec-head"><span class="mono">(02)</span><h2 id="numeros">Quanto custou em tokens</h2><p>Token é o pedacinho de texto que a IA lê e escreve. É assim que se mede o uso. Somei o registro da conversa, do link de referência ao vídeo pronto.</p></header>
+    <header class="a-sec-head"><span class="mono">(03)</span><h2 id="numeros">Quanto custou em tokens</h2><p>Token é o pedacinho de texto que a IA lê e escreve. É assim que se mede o uso. Somei o registro da conversa, do link de referência ao vídeo pronto.</p></header>
     <dl class="s-stats">
       <div><dt class="mono">Do pedido ao vídeo</dt><dd>~3 h</dd><p>Contando as correções e o tempo de render.</p></div>
       <div><dt class="mono">Quadros no vídeo</dt><dd>477</dd><p>20 segundos, 24 quadros por segundo.</p></div>
@@ -191,7 +225,7 @@ figcaption{margin-top:10px;color:var(--muted)}
   </section>
 
   <section class="a-sec" aria-labelledby="final">
-    <header class="a-sec-head"><span class="mono">(03)</span><h2 id="final">O que ficou</h2><p>O que mais fez diferença foi o olhar: saber o que pedir, o que cortar e quando refazer.</p></header>
+    <header class="a-sec-head"><span class="mono">(04)</span><h2 id="final">O que ficou</h2><p>O que mais fez diferença foi o olhar: saber o que pedir, o que cortar e quando refazer.</p></header>
     <div class="s-end">
       <p class="a-lede">IA é ferramenta, não atalho.</p>
       <p class="a-note mono">Projeto pessoal, sem vínculo com a marca Pitú. Texturas, bar e limão escaneado: <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> (CC0). Foto dos limões: Tamanna Rumee, Pexels. Beba com moderação.</p>
