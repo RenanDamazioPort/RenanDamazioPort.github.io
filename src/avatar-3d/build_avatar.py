@@ -63,29 +63,36 @@ def mat_lens():
 
 # ---------------------------------------------------------------- óculos
 def rounded_rect(cx, cz, w, h, r, seg=6):
-    """Pontos (x, z) de um retângulo arredondado, sentido anti-horário."""
+    """Pontos (x, z) de um retângulo arredondado, anti-horário.
+    r pode ser um número ou (sup_dir, sup_esq, inf_esq, inf_dir)."""
+    rs = r if isinstance(r, (tuple, list)) else (r, r, r, r)
     pts = []
-    corners = [(cx + w / 2 - r, cz + h / 2 - r, 0), (cx - w / 2 + r, cz + h / 2 - r, 90),
-               (cx - w / 2 + r, cz - h / 2 + r, 180), (cx + w / 2 - r, cz - h / 2 + r, 270)]
-    for (x0, z0, a0) in corners:
+    corners = [(cx + w / 2 - rs[0], cz + h / 2 - rs[0], 0, rs[0]), (cx - w / 2 + rs[1], cz + h / 2 - rs[1], 90, rs[1]),
+               (cx - w / 2 + rs[2], cz - h / 2 + rs[2], 180, rs[2]), (cx + w / 2 - rs[3], cz - h / 2 + rs[3], 270, rs[3])]
+    for (x0, z0, a0, rr) in corners:
         for i in range(seg + 1):
             a = math.radians(a0 + 90 * i / seg)
-            pts.append((x0 + r * math.cos(a), z0 + r * math.sin(a)))
+            pts.append((x0 + rr * math.cos(a), z0 + rr * math.sin(a)))
     return pts
 
 def build_glasses():
-    PLANE_Y = -0.238      # frente da armação
-    DEPTH = 0.020         # espessura da armação (em y)
-    RIM = 0.022           # largura do aro visto de frente
-    LZ, LH = 0.130, 0.100  # centro e altura das lentes
-    lenses = [(-0.108, 0.150), (0.100, 0.150)]   # (centro x, largura)
-    WRAP = math.radians(9)
+    PLANE_Y = -0.242      # frente da armação
+    DEPTH = 0.024         # espessura da armação (em y)
+    RIM = 0.027           # largura do aro visto de frente
+    LZ, LH = 0.128, 0.128  # centro e altura das lentes
+    lenses = [(-0.100, 0.164), (0.094, 0.164)]   # (centro x, largura)
+    WRAP = math.radians(7)
 
     bm = bmesh.new()
     lens_bm = bmesh.new()
     for idx, (lx, lw) in enumerate(lenses):
-        outer = rounded_rect(lx, LZ, lw, LH, 0.030)
-        inner = rounded_rect(lx, LZ, lw - 2 * RIM, LH - 2 * RIM, 0.016)
+        # cantos quase retos; o canto de baixo do lado do nariz é mais cavado
+        if idx == 0:   # lente do lado -X: nariz fica à direita (inf_dir)
+            r_out, r_in = (0.024, 0.024, 0.022, 0.042), (0.011, 0.011, 0.010, 0.028)
+        else:          # lente do lado +X: nariz fica à esquerda (inf_esq)
+            r_out, r_in = (0.024, 0.024, 0.042, 0.022), (0.011, 0.011, 0.028, 0.010)
+        outer = rounded_rect(lx, LZ, lw, LH, r_out)
+        inner = rounded_rect(lx, LZ, lw - 2 * RIM, LH - 2 * RIM, r_in)
         # aro: anel entre contorno externo e interno, extrudado em y
         def ring_verts(pts, y):
             return [bm.verts.new((x, y, z)) for x, z in pts]
@@ -127,7 +134,7 @@ def build_glasses():
             bm.faces.new([vs[i] for i in f])
     inner_l = lenses[0][0] + lenses[0][1] / 2 - RIM * 0.5
     inner_r = lenses[1][0] - lenses[1][1] / 2 + RIM * 0.5
-    box((inner_l, PLANE_Y + 0.004), (inner_r, PLANE_Y + 0.004), LZ + 0.018, 0.009)
+    box((inner_l, PLANE_Y + 0.003), (inner_r, PLANE_Y + 0.003), LZ + 0.030, 0.012)
 
     # hastes: da quina externa superior até atrás da orelha
     def temple(sign):
@@ -137,10 +144,10 @@ def build_glasses():
         pivot_x = lx - sign * lw / 2
         p = Vector((outer_x - pivot_x, 0, 0))
         p = Matrix.Rotation(-sign * WRAP, 3, 'Z') @ p
-        start = Vector((pivot_x + p.x, PLANE_Y + p.y + DEPTH * 0.6, LZ + LH / 2 - 0.016))
-        mid = Vector((sign * 0.228, 0.045, LZ + 0.030))
+        start = Vector((pivot_x + p.x, PLANE_Y + p.y + DEPTH * 0.6, LZ + LH / 2 - 0.020))
+        mid = Vector((sign * 0.232, 0.045, LZ + 0.034))
         end = Vector((sign * 0.222, 0.085, LZ - 0.035))
-        T, HZ = 0.008, 0.007
+        T, HZ = 0.011, 0.010
         for a, b_ in ((start, mid), (mid, end)):
             d = (b_ - a).normalized()
             side_v = d.cross(Vector((0, 0, 1))).normalized() * T
@@ -160,7 +167,7 @@ def build_glasses():
     frame_me.materials.append(mat_plastic())
     for p in frame_me.polygons:
         p.use_smooth = True
-    bev = frame.modifiers.new('bevel', 'BEVEL'); bev.width = 0.0025; bev.segments = 2; bev.limit_method = 'ANGLE'
+    bev = frame.modifiers.new('bevel', 'BEVEL'); bev.width = 0.0038; bev.segments = 3; bev.limit_method = 'ANGLE'
     lens_me = bpy.data.meshes.new('Oculos_Lentes')
     lens_bm.to_mesh(lens_me); lens_bm.free()
     lens = bpy.data.objects.new('Oculos_Lentes', lens_me)

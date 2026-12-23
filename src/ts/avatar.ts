@@ -106,12 +106,29 @@ export async function mountAvatar(host: HTMLElement): Promise<void> {
   host.classList.add('is-3d');
 
   // ---------------------------------------------------------------- estado
+  /** Mola de 2ª ordem (frequência em Hz, amortecimento ζ): acelera, passa um pouco e assenta. */
+  class Spring {
+    x = 0; v = 0;
+    constructor(public f: number, public z: number) {}
+    step(target: number, dt: number) {
+      const w = 2 * Math.PI * this.f;
+      const a = w * w * (target - this.x) - 2 * this.z * w * this.v;
+      this.v += a * dt;
+      this.x += this.v * dt;
+      return this.x;
+    }
+  }
+  const sp = {
+    neckYaw: new Spring(2.6, 0.9), neckPitch: new Spring(2.6, 0.9),
+    headYaw: new Spring(1.9, 0.62), headPitch: new Spring(1.9, 0.62),   // cabeça atrasa e passa um pouco
+    smile: new Spring(2.4, 0.85), look: new Spring(2.0, 0.9),
+  };
   const state = {
     pointerX: 0, pointerY: 0,          // -1..1 relativo ao avatar
-    yaw: 0, pitch: 0,                  // cabeça (graus)
-    smile: 0, smileTarget: 0,
-    blink: 0, blinkT: -1, nextBlink: 1.2,
-    look: 0, lookTarget: 0,            // olhar para baixo pela rolagem
+    lastPointer: 0,                    // quando o mouse mexeu pela última vez
+    smileTarget: 0,
+    blinkT: -1, nextBlink: 1.4, blinkCooldown: 0, prevYawTarget: 0,
+    lookTarget: 0,                     // olhar para baixo pela rolagem
     spin: 0, spinVel: 0, dragging: false, lastX: 0,
     t: 0,
   };
@@ -129,6 +146,7 @@ export async function mountAvatar(host: HTMLElement): Promise<void> {
     const r = host.getBoundingClientRect();
     state.pointerX = MathUtils.clamp(((e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2)), -1, 1);
     state.pointerY = MathUtils.clamp(((e.clientY - (r.top + r.height * 0.4)) / (window.innerHeight / 2)), -1, 1);
+    state.lastPointer = state.t;
     if (state.dragging) {
       const dx = e.clientX - state.lastX;
       state.lastX = e.clientX;
@@ -174,48 +192,77 @@ export async function mountAvatar(host: HTMLElement): Promise<void> {
   const e = new Euler();
   let raf = 0, last = 0;
 
+  // curvas de piscar: fecha rápido (ease-in), segura, abre mais devagar (ease-out)
+  const CLOSE = 0.055, HOLD = 0.035, OPEN = 0.15;
+  const blinkCurve = (t: number) => {
+    if (t < CLOSE) { const k = t / CLOSE; return k * k; }
+    if (t < CLOSE + HOLD) return 1;
+    const k = Math.min(1, (t - CLOSE - HOLD) / OPEN);
+    return 1 - (1 - (1 - k) * (1 - k));
+  };
+  const triggerBlink = (double = false) => {
+    if (state.blinkT >= 0) return;
+    state.blinkT = 0;
+    state.nextBlink = double ? 0.26 : 2.0 + Math.random() * 4.2;
+    state.blinkCooldown = 0.6;
+  };
+  // ruído suave (soma de senos) para o olhar vagar quando o mouse para
+  const wander = (t: number, seed: number) =>
+    Math.sin(t * 0.31 + seed) * 0.6 + Math.sin(t * 0.17 + seed * 2.1) * 0.3 + Math.sin(t * 0.73 + seed * 0.7) * 0.1;
+
   function update(dt: number) {
     state.t += dt;
+    state.blinkCooldown -= dt;
 
-    // piscar: fecha em 70 ms, abre em 110 ms
+    // ---- alvo do olhar: mouse, ou vagando se o mouse parou há mais de 2,5 s
+    const idle = state.t - state.lastPointer > 2.5 || state.lastPointer === 0;
+    const idleMix = idle ? 1 : 0;
+    let yawT = state.dragging ? 0 : MathUtils.lerp(state.pointerX * 24, wander(state.t, 1.3) * 9, idleMix);
+    let pitchT = MathUtils.lerp(state.pointerY * 11, wander(state.t, 4.2) * 4, idleMix);
+
+    // ---- rolagem: olha para baixo
+    const look = sp.look.step(state.lookTarget, dt);
+    pitchT += look * 17;
+
+    // ---- piscar: aleatório, duplo às vezes, e ao virar a cabeça rápido
     state.nextBlink -= dt;
-    if (state.blinkT < 0 && state.nextBlink <= 0) {
-      state.blinkT = 0;
-      state.nextBlink = Math.random() < 0.18 ? 0.32 : 2.2 + Math.random() * 3.8;
-    }
+    if (state.nextBlink <= 0) triggerBlink(Math.random() < 0.15);
+    if (Math.abs(yawT - state.prevYawTarget) > 16 * dt * 10 && state.blinkCooldown <= 0 && Math.random() < 0.5) triggerBlink();
+    state.prevYawTarget = yawT;
     let blink = 0;
     if (state.blinkT >= 0) {
       state.blinkT += dt;
-      const t = state.blinkT;
-      blink = t < 0.07 ? t / 0.07 : t < 0.18 ? 1 - (t - 0.07) / 0.11 : 0;
-      if (t >= 0.18) state.blinkT = -1;
+      blink = blinkCurve(state.blinkT);
+      if (state.blinkT >= CLOSE + HOLD + OPEN) state.blinkT = -1;
     }
 
-    state.smile = damp(state.smile, state.smileTarget, 7, dt);
-    state.look = damp(state.look, state.lookTarget, state.lookTarget > state.look ? 9 : 4, dt);
-
-    // olhar para baixo também baixa as pálpebras um pouco
-    const lids = Math.max(blink, state.look * 0.42);
+    // ---- sorriso: bochechas sobem e os olhos apertam um pouco
+    const smile = MathUtils.clamp(sp.smile.step(state.smileTarget, dt), 0, 1.05);
+    setMorph('smile', Math.min(1, smile));
+    const lids = Math.max(blink, look * 0.42, smile * 0.2);
     setMorph('blink_L', lids);
-    setMorph('blink_R', lids);
-    setMorph('smile', state.smile);
+    setMorph('blink_R', Math.min(1, lids * (blink > 0 ? 1 : 0.97)));
 
-    // cabeça: segue o mouse + olha para baixo + respiração leve
-    const breath = Math.sin(state.t * 1.6) * 0.8;
-    const yawT = state.dragging ? 0 : state.pointerX * 22;
-    const pitchT = state.pointerY * 10 + state.look * 16;
-    state.yaw = damp(state.yaw, yawT, 5, dt);
-    state.pitch = damp(state.pitch, pitchT, 5, dt);
-    if (head) {
-      e.set(MathUtils.degToRad(-state.pitch * 0.75), MathUtils.degToRad(state.yaw * 0.75), MathUtils.degToRad(Math.sin(state.t * 0.7) * 1.2));
-      head.quaternion.copy(rest.head).multiply(q.setFromEuler(e));
-    }
+    // ---- respiração lenta + micro movimentos
+    const breath = Math.sin(state.t * (Math.PI * 2 / 4.2));
+    const micro = wander(state.t * 3.1, 7.7) * 0.5;
+
+    // ---- pescoço leva, a cabeça acompanha com atraso (follow-through)
+    const nYaw = sp.neckYaw.step(yawT * 0.3, dt);
+    const nPitch = sp.neckPitch.step(pitchT * 0.3, dt);
+    const hYaw = sp.headYaw.step(yawT * 0.7, dt);
+    const hPitch = sp.headPitch.step(pitchT * 0.7, dt);
     if (neck) {
-      e.set(MathUtils.degToRad(-state.pitch * 0.25 + breath * 0.3), MathUtils.degToRad(state.yaw * 0.25), 0);
+      e.set(MathUtils.degToRad(-nPitch + breath * 0.6), MathUtils.degToRad(nYaw), 0);
       neck.quaternion.copy(rest.neck).multiply(q.setFromEuler(e));
     }
+    if (head) {
+      const tilt = -hYaw * 0.08 + Math.sin(state.t * 0.5) * 0.8;   // inclina de leve ao virar
+      e.set(MathUtils.degToRad(-hPitch + micro), MathUtils.degToRad(hYaw + micro * 0.6), MathUtils.degToRad(tilt));
+      head.quaternion.copy(rest.head).multiply(q.setFromEuler(e));
+    }
 
-    // giro 360°: inércia e volta para a frente
+    // ---- giro 360°: inércia e volta para a frente
     if (!state.dragging) {
       state.spinVel *= Math.pow(0.04, dt);
       state.spin += state.spinVel;
@@ -225,7 +272,7 @@ export async function mountAvatar(host: HTMLElement): Promise<void> {
       }
     }
     spin.rotation.y = state.spin;
-    spin.position.y = Math.sin(state.t * 1.6) * 0.002;
+    spin.position.y = breath * 0.0025;
   }
 
   function frame(now: number) {
