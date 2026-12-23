@@ -13,8 +13,8 @@ const BASE = [
   '.skkkkkkkks.',
   '.skwksskwks.',
   '..skkkkkks..',
-  '...ssssss...',
-  '....skks....',
+  '...sskkss...',
+  '....ssss....',
   '..wwwwwwww..',
   '.wwwwwwwwww.',
   'swwwwwwwwwws',
@@ -31,8 +31,8 @@ const JOIA = [
   '.skkkkkkkks.',
   '.skwksskwks.',
   '..skkkkkks..',
-  '...ssssss.s.',
-  '....skks.ss.',
+  '...sskkss.s.',
+  '....ssss.ss.',
   '..wwwwwwwws.',
   '.wwwwwwwwww.',
   'swwwwwwwwww.',
@@ -68,7 +68,7 @@ export function pose(a: Acao, t: number): string[] {
     r[6] = '.skkksskkks.';               // olhando para baixo, para a tela
   } else if (a === 'livro') {
     const vira = Math.floor(t / 300) % 6;  // de vez em quando vira a página
-    r[9] = vira === 1 ? '....skkPPP..' : vira === 2 ? '....PPPs....' : '....skks....';
+    r[9] = vira === 1 ? '....sssPPP..' : vira === 2 ? '....PPPs....' : '....ssss....';
     r[10] = '..RPPPPPPR..';
     r[11] = '.sRTTPPTTRs.';
     r[12] = '.wwRRRRRRww.';
@@ -82,7 +82,7 @@ export function pose(a: Acao, t: number): string[] {
   } else if (a === 'cafe') {
     r[7] = '..skkkkMMM..';
     r[8] = '...sssMMMs..';
-    r[9] = '....skks.s..';
+    r[9] = '....ssss.s..';
     r[10] = '..wwwwwwwws.';
     r[12] = 'swwwwwwwwww.';
     const v = Math.floor(t / 350) % 2;
@@ -96,8 +96,8 @@ export function pose(a: Acao, t: number): string[] {
     r[5] = '.skkkkkkkks..o';
     r[6] = '.skwksskwks.QOQ';
     r[7] = '..skkkkkks..QOQ';
-    r[8] = '...ssssss....Q';
-    r[9] = '....skks....ss';
+    r[8] = '...sskkss....Q';
+    r[9] = '....ssss....ss';
     r[10] = '..wwwwwwwwwss';
     r[11] = '.wwwwwwwwww.';
     r[12] = 'swwwwwwwwww.';
@@ -107,8 +107,8 @@ export function pose(a: Acao, t: number): string[] {
     r[5] = '.skkkkkkkks.' + (flash ? 'FFF' : 'DD');
     r[6] = '.skkwsskkws.' + (flash ? 'FFF' : 'DD');
     r[7] = '..skkkkkks..DD';
-    r[8] = '...ssssss...ss';
-    r[9] = '....skks...s';
+    r[8] = '...sskkss...ss';
+    r[9] = '....ssss...s';
     r[10] = '..wwwwwwwws.';
     r[11] = '.wwwwwwwwww.';
     r[12] = 'swwwwwwwwww.';
@@ -119,8 +119,8 @@ export function pose(a: Acao, t: number): string[] {
     r[4] = '..ssssssss.s';
     r[5] = '.skkkkkkkkss';
     r[7] = '..skkkkkks.s';
-    r[8] = '...ssssss..s';
-    r[9] = '....skks...s';
+    r[8] = '...sskkss..s';
+    r[9] = '....ssss...s';
     r[10] = '..wwwwwwwwws';
     r[12] = 'swwwwwwwwww.';
   } else {
