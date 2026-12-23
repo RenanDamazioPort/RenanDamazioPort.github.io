@@ -141,6 +141,8 @@ const FRASES = [
   'Vou tatuar um Negroni. Sim, o drink. Não, não tô bêbado.',
   'Meu tipo sanguíneo é espresso.',
   'Não é bigode. É identidade visual.',
+  'Isso embaixo do nariz? Bigode e cavanhaque. Em 8 bits é o que dá.',
+  'Não é mancha de café, é bigode. Tá, às vezes é os dois.',
   'Brief bom é igual café: curto e forte.',
   'Escolho a fonte antes de escolher o almoço.',
   'Cerveja gelada resolve quase tudo. O resto, um bom layout.',
