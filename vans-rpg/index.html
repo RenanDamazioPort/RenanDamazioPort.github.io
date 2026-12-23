@@ -584,14 +584,20 @@ video{display:block;width:100%;height:auto;object-fit:contain;background:#000}
 <figure class="shield reveal"><img loading="lazy" src="../assets/vans-rpg/escudo-frente.jpg" width="1920" height="1080" alt="Escudo do mestre visto de frente: caixa aberta com a arte do KV e o selo OFF THE MAP"><figcaption>Frente · o que a mesa vê</figcaption></figure>
 <figure class="shield reveal"><img loading="lazy" src="../assets/vans-rpg/escudo-costas.jpg?v=2" width="1672" height="941" alt="Escudo do mestre visto de costas: o lado do mestre com regras, tabelas e Sua cidade. Sua campanha."><figcaption>Costas · o lado do mestre, com as regras</figcaption></figure>
 </div>
+<h3 class="sub reveal" id="animacao">Da caixa ao escudo, em movimento</h3>
+<div class="copy reveal"><p>Refiz a caixa em 3D no Blender, a partir das fotos da caixa aberta e das artes do projeto. A tampa abre, as laterais saem, o papelão deita e as mesmas dobras montam o escudo. No fim, tudo volta a ser caixa.</p></div>
+<figure class="shot reveal" style="margin-bottom:14px"><video data-play="Ver a animação da caixa, 14 segundos" controls playsinline preload="none" width="1920" height="1080" poster="/assets/vans-rpg/caixa-3d-capa.jpg" aria-label="Animação 3D: a caixa OFF THE MAP abre, vira o escudo do mestre e volta a ser caixa"><source src="/assets/vans-rpg/caixa-3d-video.mp4" type="video/mp4">Seu navegador não reproduz este vídeo. <a href="/assets/vans-rpg/caixa-3d-video.mp4">Abrir a animação</a>.</video><figcaption>Caixa, escudo, caixa · Animação 3D · 14 s</figcaption></figure>
+<div class="shots">
+<div class="row2">
+<figure class="shot reveal"><img loading="lazy" src="../assets/vans-rpg/caixa-3d-abrindo.jpg" width="1600" height="900" alt="Caixa em 3D com a tampa aberta e as duas laterais puxadas para fora, com o kraft por dentro"><figcaption>Abrindo · primeiro a tampa, depois as laterais</figcaption></figure>
+<figure class="shot reveal"><img loading="lazy" src="../assets/vans-rpg/caixa-3d-aberta.jpg" width="1600" height="900" alt="Caixa em 3D aberta e deitada, com as abas e os encaixes em kraft"><figcaption>Aberta · as abas que montam o escudo</figcaption></figure>
+</div>
+</div>
 <h3 class="sub reveal">A carta que vem junto</h3>
 <div class="copy reveal"><p>Dentro da caixa vem o Arquivo do mestre: um envelope preto com a carta de boas-vindas, que abre a aventura no Distrito Zero.</p></div>
 <figure class="shot reveal"><img loading="lazy" src="../assets/vans-rpg/carta-arquivo-do-mestre.jpg" width="1600" height="900" alt="Envelope preto Arquivo do mestre, com o globo em vermelho, e a carta Bem-vindo, mestre, com o texto do Distrito Zero e prédios em vermelho e preto"><figcaption>Arquivo do mestre · envelope e carta de boas-vindas</figcaption></figure>
 <div class="gal reveal"><div class="gal-t"><h3>Mais do grupo</h3><p>Dois enquadramentos de baixo para cima.</p></div><div class="rows" style="--h:300px;max-width:600px"><figure class="vis-i reveal" style="--ar:0.799"><img loading="lazy" src="../assets/vans-rpg/expl-grupo-4.jpg" width="980" height="1227" alt="Os três heróis em contra-plongée"></figure><figure class="vis-i reveal" style="--ar:0.560"><img loading="lazy" src="../assets/vans-rpg/expl-grupo-5.jpg" width="980" height="1751" alt="Kitsune em primeiro plano, com Redline e drones ao fundo"></figure></div></div>
 </section>
-
-<div class="label reveal">EM DESENVOLVIMENTO</div>
-<div class="soon reveal"><b>PRÓXIMO PASSO</b><p>A caixa gira em oito vistas e abre até formar o escudo do mestre, em animação.</p></div>
 
 <section class="chap" id="bastidores">
 <header class="chap-h reveal"><span class="chap-n">06</span><h2>Bastidores</h2><p>O que ficou de fora também conta a história.</p></header>
@@ -607,8 +613,8 @@ video{display:block;width:100%;height:auto;object-fit:contain;background:#000}
 <div><small>PROJETO</small><p>OFF THE MAP — Vans Tabletop RPG. Conceito autoral, sem parceria oficial com a Vans.</p></div>
 <div><small>FUNÇÃO</small><p>Conceito, direção de arte, embalagem e sistema gráfico.</p></div>
 <div><small>IMAGEM E IA</small><p>Ilustrações e estudos gerados com IA (ChatGPT e Gemini) sob minha direção. Escolha, edição e montagem são minhas.</p></div>
-<div><small>FERRAMENTAS</small><p>Photoshop para mockups e montagem e IA generativa para imagem.</p></div>
-<div><small>ENTREGAS</small><p>Caixa e faca, escudo do mestre, fichas de personagem, ilustrações e GIF da caixa.</p></div>
+<div><small>FERRAMENTAS</small><p>Photoshop para mockups e montagem, IA generativa para imagem e Blender, com IA no processo, para a caixa em 3D.</p></div>
+<div><small>ENTREGAS</small><p>Caixa e faca, escudo do mestre, fichas de personagem, ilustrações, GIF e animação 3D da caixa.</p></div>
 <div><small>ANO</small><p>2026</p></div>
 </div>
 </section>
@@ -669,8 +675,8 @@ document.querySelectorAll('.chap').forEach(function(c){io.observe(c)});})();
 document.querySelectorAll('video').forEach(function(video){
 var shell=document.createElement('div');shell.className='film-player';
 video.parentNode.insertBefore(shell,video);shell.appendChild(video);
-var button=document.createElement('button');button.type='button';button.className='film-play';button.setAttribute('aria-label','Assistir ao filme OFF THE MAP, 36 segundos');
-button.innerHTML='<span class="film-play-icon" aria-hidden="true">▶</span><span>Assistir ao filme<small>OFF THE MAP · 36 S</small></span>';
+var button=document.createElement('button');button.type='button';button.className='film-play';button.setAttribute('aria-label',video.dataset.play||'Assistir ao filme OFF THE MAP, 36 segundos');
+button.innerHTML='<span class="film-play-icon" aria-hidden="true">▶</span><span>'+(video.dataset.play?'Ver a animação<small>CAIXA E ESCUDO · 14 S</small>':'Assistir ao filme<small>OFF THE MAP · 36 S</small>')+'</span>';
 shell.appendChild(button);
 button.addEventListener('click',function(){video.play().catch(function(){button.hidden=false})});
 video.addEventListener('play',function(){button.hidden=true});
