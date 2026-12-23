@@ -1,0 +1,228 @@
+/**
+ * Hero: mini Renan em pixel 8 bits (pequenininho, estilo NES), parado do lado do nome, dando joia e soltando frases.
+ * Clique nele: explode em pixels e se monta de novo.
+ */
+import { reducedMotion } from './env';
+
+const BASE = [
+  '...cccccc...',
+  '..crrrrrrc..',
+  '..cccccccc..',
+  '.rrrrrrrrrr.',
+  '..ssssssss..',
+  '.skkkkkkkks.',
+  '.skwksskwks.',
+  '..skkkkkks..',
+  '...ssssss...',
+  '....skks....',
+  '..wwwwwwww..',
+  '.wwwwwwwwww.',
+  'swwwwwwwwwws',
+  '..bbbbbbbb..',
+  '..bbb..bbb..',
+  '.kkk....kkk.',
+];
+const JOIA = [
+  '...cccccc...',
+  '..crrrrrrc..',
+  '..cccccccc..',
+  '.rrrrrrrrrr.',
+  '..ssssssss..',
+  '.skkkkkkkks.',
+  '.skwksskwks.',
+  '..skkkkkks..',
+  '...ssssss.s.',
+  '....skks.ss.',
+  '..wwwwwwwws.',
+  '.wwwwwwwwww.',
+  'swwwwwwwwww.',
+  '..bbbbbbbb..',
+  '..bbb..bbb..',
+  '.kkk....kkk.',
+];
+const COR: Record<string, string> = {
+  c: '#f0e6d0', r: '#c8301e', s: '#f8b070', k: '#100c0a', w: '#fcfcfc', b: '#2848d8',
+};
+const SW = 12, SH = BASE.length;          // tamanho do boneco
+const CW = 40, CH = 32;                    // área do canvas (sobra espaço para a explosão)
+const OX = (CW - SW) >> 1, OY = CH - SH - 2;
+
+const BOAS_VINDAS = [
+  'E aí! Bem-vindo ao meu portfólio 👋',
+  'Fica à vontade. Pode olhar tudo, só não mexe no kerning.',
+];
+const FRASES = [
+  'Café antes do briefing. Cerveja depois da aprovação.',
+  'Vou tatuar um Negroni. Sim, o drink. Não, não tô bêbado.',
+  'Meu tipo sanguíneo é espresso.',
+  'Não é bigode. É identidade visual.',
+  'Brief bom é igual café: curto e forte.',
+  'Escolho a fonte antes de escolher o almoço.',
+  'Cerveja gelada resolve quase tudo. O resto, um bom layout.',
+  'Já pedi pra subir o logo 2px. Duas vezes. Hoje.',
+  'Se eu sumir, procura no Pinterest.',
+  'Fica tranquilo, eu não sou um pop-up de cookies.',
+  'Ctrl+Z na vida real ainda não saiu. Tô aceitando proposta.',
+  'Moodboard tem mais foto de Negroni do que eu admito.',
+  'Clica em mim. Juro que não acontece nada. Quase nada.',
+];
+const POS_BOOM = [
+  'Tô bem, tô bem. Só me desmontei um pouquinho.',
+  'Isso foi meu lado mais experimental.',
+  'Pixel por pixel, igual layout bom.',
+  'De novo? Você gosta de ver o circo pegar fogo, hein.',
+  'Ok, essa foi a última. Mentira, pode clicar.',
+];
+
+type P = { hx: number; hy: number; x: number; y: number; vx: number; vy: number; cor: string };
+
+export function initHeroRenan() {
+  const alvo = document.querySelector<HTMLElement>('[data-hero-mascote]');
+  if (!alvo) return;
+  const h1: HTMLElement = alvo;
+  const box = document.createElement('div');
+  box.className = 'hero-renan';
+  const cv = document.createElement('canvas');
+  cv.width = CW; cv.height = CH;
+  cv.setAttribute('role', 'button');
+  cv.tabIndex = 0;
+  cv.setAttribute('aria-label', 'Mini Renan em pixel. Clique para ele explodir');
+  const fala = document.createElement('span');
+  fala.className = 'hero-renan-fala';
+  fala.setAttribute('aria-live', 'polite');
+  box.append(fala, cv);
+  h1.appendChild(box);
+  const ctx = cv.getContext('2d')!;
+
+  // ---------- posição: em pé do lado direito do RENAN (ou acima dele, se não couber)
+  function posicionar() {
+    const ws = Array.from(h1.querySelectorAll<HTMLElement>('.line-1 .w'));
+    const n = ws[ws.length - 1];
+    if (!n) return;
+    const hr = h1.getBoundingClientRect(), r = n.getBoundingClientRect();
+    const alturaBoneco = r.height * 0.62;
+    const escala = alturaBoneco / SH;
+    const w = CW * escala, h = CH * escala;
+    box.style.width = `${w}px`; box.style.height = `${h}px`;
+    let x = r.right - hr.left + escala * 2 - OX * escala;
+    let y = r.bottom - hr.top - h + 2 * escala;
+    if (x + (OX + SW + 2) * escala > hr.width) { x = hr.width - (OX + SW + 2) * escala; y = r.top - hr.top - h + 2 * escala; }
+    box.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  // ---------- partículas (um por pixel do boneco)
+  const parts: P[] = [];
+  BASE.forEach((row, y) => [...row].forEach((ch, x) => {
+    if (ch !== '.') parts.push({ hx: OX + x, hy: OY + y, x: OX + x, y: OY + y, vx: 0, vy: 0, cor: COR[ch] });
+  }));
+  let estado: 'parado' | 'boom' | 'volta' = 'parado', boomEm = 0, voltaEm = 0, booms = 0;
+  let joiaAte = 0, piscaAte = 0, proxPisca = 2500;
+  const CHAO = OY + SH;
+
+  function explodir(t: number) {
+    if (estado !== 'parado') return;
+    booms++;
+    if (reducedMotion) { dizer(POS_BOOM[(booms - 1) % POS_BOOM.length]); return; }
+    estado = 'boom'; boomEm = t;
+    for (const p of parts) {
+      const dx = p.hx - (OX + SW / 2), dy = p.hy - (OY + SH * 0.45);
+      const a = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.9, v = 25 + Math.random() * 55;
+      p.x = p.hx; p.y = p.hy; p.vx = Math.cos(a) * v; p.vy = Math.sin(a) * v - 35;
+    }
+    dizer('💥', 1200);
+  }
+
+  // ---------- fala com efeito de digitação
+  let texto = '', textoEm = 0, textoAte = 0;
+  function dizer(t: string, dura = 0) {
+    texto = t; textoEm = performance.now();
+    textoAte = textoEm + (dura || Math.max(3800, t.length * 85));
+    fala.classList.add('is-on');
+    if (reducedMotion) fala.textContent = t;
+  }
+  let fila: string[] = [];
+  const proxima = () => {
+    if (!fila.length) fila = FRASES.slice().sort(() => Math.random() - 0.5);
+    return fila.pop()!;
+  };
+  let roteiro = 0, proxFala = 0;
+
+  // ---------- desenho
+  function desenhar(t: number) {
+    ctx.clearRect(0, 0, CW, CH);
+    if (estado === 'parado') {
+      const joia = t < joiaAte;
+      const respira = Math.floor(t / 650) % 2;
+      const pisca = t < piscaAte;
+      const spr = joia ? JOIA : BASE;
+      // sombrinha no chão
+      ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(OX + 2, CHAO, SW - 4, 1);
+      spr.forEach((row, y) => [...row].forEach((ch, x) => {
+        if (ch === '.') return;
+        let c = ch;
+        if (pisca && c === 'w' && y === 6) c = 'k';   // pisca: a lente fecha
+        const dy = y < 10 && respira ? 1 : 0;   // a cabeça desce 1px: respiração
+        ctx.fillStyle = COR[c]; ctx.fillRect(OX + x, OY + y + dy, 1, 1);
+      }));
+      return;
+    }
+    for (const p of parts) { ctx.fillStyle = p.cor; ctx.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); }
+  }
+
+  function atualizar(t: number, dt: number) {
+    if (estado === 'boom') {
+      for (const p of parts) {
+        p.vy += 140 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.y > CHAO) { p.y = CHAO; p.vy *= -0.35; p.vx *= 0.7; }
+        if (p.x < 0 || p.x > CW - 1) { p.vx *= -0.6; p.x = Math.max(0, Math.min(CW - 1, p.x)); }
+      }
+      if (t - boomEm > 1500) { estado = 'volta'; voltaEm = t; parts.forEach((p) => { p.vx = p.x; p.vy = p.y; }); }
+    } else if (estado === 'volta') {
+      const k = Math.min(1, (t - voltaEm) / 750), e = 1 - Math.pow(1 - k, 3);
+      parts.forEach((p, i) => {
+        const atraso = Math.min(1, Math.max(0, e * 1.3 - (i % 7) * 0.04));
+        p.x = p.vx + (p.hx - p.vx) * atraso; p.y = p.vy + (p.hy - p.vy) * atraso;
+      });
+      if (k >= 1) { estado = 'parado'; joiaAte = t + 1400; dizer(POS_BOOM[(booms - 1) % POS_BOOM.length]); proxFala = t + 6500; }
+    } else {
+      if (t > proxPisca) { piscaAte = t + 140; proxPisca = t + 2500 + Math.random() * 3000; }
+      if (t > proxFala) {
+        if (roteiro < BOAS_VINDAS.length) { dizer(BOAS_VINDAS[roteiro]); if (roteiro === 0) joiaAte = t + 2200; roteiro++; proxFala = t + 4600; }
+        else { dizer(proxima()); if (Math.random() < 0.35) joiaAte = t + 1500; proxFala = t + 5200 + Math.random() * 2500; }
+      }
+    }
+    // texto digitando / sumindo
+    const agora = performance.now();
+    if (!reducedMotion) fala.textContent = texto.slice(0, Math.ceil((agora - textoEm) / 32));
+    if (agora > textoAte) fala.classList.remove('is-on');
+  }
+
+  let rodando = false, ultimo = 0;
+  function quadro(t: number) {
+    if (!rodando) return;
+    const dt = Math.min(0.04, (t - ultimo) / 1000 || 0.016); ultimo = t;
+    atualizar(t, dt); desenhar(t);
+    requestAnimationFrame(quadro);
+  }
+  const ligar = () => { if (!rodando) { rodando = true; ultimo = performance.now(); requestAnimationFrame(quadro); } };
+
+  const boom = () => explodir(performance.now());
+  cv.addEventListener('click', boom);
+  cv.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); boom(); } });
+
+  const comecar = () => {
+    posicionar();
+    box.classList.add('is-on');
+    proxFala = performance.now() + 700;
+    if (reducedMotion) { desenhar(0); dizer(BOAS_VINDAS[0], 1e9); cv.addEventListener('click', () => dizer(proxima(), 1e9)); return; }
+    ligar();
+    new IntersectionObserver(([en]) => { if (en.isIntersecting) ligar(); else rodando = false; }).observe(h1);
+  };
+  const esperar = () => {
+    if (document.documentElement.classList.contains('is-ready')) setTimeout(comecar, 1400);
+    else setTimeout(esperar, 200);
+  };
+  esperar();
+  let rt = 0;
+  addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(posicionar, 150); });
+}
