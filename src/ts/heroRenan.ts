@@ -42,7 +42,53 @@ const JOIA = [
 ];
 const COR: Record<string, string> = {
   c: '#f0e6d0', r: '#c8301e', s: '#f8b070', k: '#100c0a', w: '#fcfcfc', b: '#2848d8',
+  L: '#9fe8ff', l: '#4fc3ff', P: '#f6efdc', T: '#b8ad95', R: '#a8322a', M: '#e8e0d0', G: '#ff6b5a', H: '#4fb8ff', v: '#bdbdbd', D: '#3a3a40',
 };
+
+// ---------- poses do dia a dia: só trocam algumas linhas do boneco
+type Acao = 'celular' | 'livro' | 'portatil' | 'cafe' | 'olhar';
+const DURA: Record<Acao, number> = { celular: 4800, livro: 5200, portatil: 5200, cafe: 3200, olhar: 2600 };
+const FALA_ACAO: Partial<Record<Acao, string[]>> = {
+  celular: ['Só respondendo o cliente. É rapidinho. (Não é.)', 'Salvando referência número 4.382.'],
+  livro: ['Lendo sobre tipografia. De novo. Por prazer.', 'Spoiler: o designer morre no final. De prazo.'],
+  portatil: ['Só mais uma fase e eu volto pro layout.', 'Pausa estratégica. Criatividade também carrega.'],
+  cafe: ['Terceiro café. E ainda nem é meio-dia.'],
+};
+function pose(a: Acao, t: number): string[] {
+  const r = BASE.slice();
+  const f = Math.floor(t / 220) % 2;
+  if (a === 'celular') {
+    r[10] = f ? '..wwwLLwww..' : '..wwwllwww..';
+    r[11] = '.wwwsLLswww.';
+    r[12] = '.wwwwDDwwww.';
+    r[6] = '.skkksskkks.';               // olhando para baixo, para a tela
+  } else if (a === 'livro') {
+    const vira = Math.floor(t / 300) % 6;  // de vez em quando vira a página
+    r[9] = vira === 1 ? '....skkPPP..' : vira === 2 ? '....PPPs....' : '....skks....';
+    r[10] = '..RPPPPPPR..';
+    r[11] = '.sRTTPPTTRs.';
+    r[12] = '.wwRRRRRRww.';
+    r[6] = '.skkksskkks.';
+  } else if (a === 'portatil') {
+    const pt = 3 + (Math.floor(t / 160) % 6);   // bolinha andando na telinha
+    const tela = [...'GGDLLLLLLDHH']; tela[pt] = f ? 'w' : 'l';
+    r[11] = tela.join('');
+    r[12] = 'sGDDDDDDDDHs';
+    r[6] = '.skkksskkks.';
+  } else if (a === 'cafe') {
+    r[7] = '..skkkkMMM..';
+    r[8] = '...sssMMMs..';
+    r[9] = '....skks.s..';
+    r[10] = '..wwwwwwwws.';
+    r[12] = 'swwwwwwwwww.';
+    const v = Math.floor(t / 350) % 2;
+    r[4] = '..ssssssss' + (v ? '.v' : 'v.');
+    r[3] = '.rrrrrrrrrr' + (v ? '.' : 'v');
+  } else {
+    r[6] = Math.floor(t / 1300) % 2 ? '.skkwsskkws.' : '.swkksswkks.';
+  }
+  return r;
+}
 const SW = 12, SH = BASE.length;          // tamanho do boneco
 const CW = 40, CH = 32;                    // área do canvas (sobra espaço para a explosão)
 const OX = (CW - SW) >> 1, OY = CH - SH - 2;
@@ -108,6 +154,9 @@ export function initHeroRenan() {
     let y = r.bottom - hr.top - h + 2 * escala;
     if (x + (OX + SW + 2) * escala > hr.width) { x = hr.width - (OX + SW + 2) * escala; y = r.top - hr.top - h + 2 * escala; }
     box.style.transform = `translate(${x}px, ${y}px)`;
+    // balão à direita da cabeça; se não couber na tela, vai para a esquerda
+    const direita = hr.left + x + (OX + SW) * escala + 240;
+    box.dataset.lado = direita > innerWidth - 8 ? 'esq' : 'dir';
   }
 
   // ---------- partículas (um por pixel do boneco)
@@ -117,6 +166,7 @@ export function initHeroRenan() {
   }));
   let estado: 'parado' | 'boom' | 'volta' = 'parado', boomEm = 0, voltaEm = 0, booms = 0;
   let joiaAte = 0, piscaAte = 0, proxPisca = 2500;
+  let acao: Acao | null = null, acaoAte = 0, proxAcao = 9000, ultimaAcao: Acao | null = null;
   const CHAO = OY + SH;
 
   function explodir(t: number) {
@@ -153,7 +203,7 @@ export function initHeroRenan() {
     if (estado === 'parado') {
       const joia = t < joiaAte;
       const pisca = t < piscaAte;
-      const spr = joia ? JOIA : BASE;
+      const spr = joia ? JOIA : acao && t < acaoAte ? pose(acao, t) : BASE;
       // sombrinha no chão
       ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(OX + 2, CHAO, SW - 4, 1);
       spr.forEach((row, y) => [...row].forEach((ch, x) => {
@@ -183,10 +233,18 @@ export function initHeroRenan() {
       });
       if (k >= 1) { estado = 'parado'; joiaAte = t + 1400; dizer(POS_BOOM[(booms - 1) % POS_BOOM.length]); proxFala = t + 6500; }
     } else {
+      if (acao && t > acaoAte) { acao = null; proxAcao = t + 3500 + Math.random() * 4000; }
+      if (!acao && t > proxAcao && t > joiaAte) {
+        const op = (Object.keys(DURA) as Acao[]).filter((a) => a !== ultimaAcao);
+        acao = ultimaAcao = op[Math.floor(Math.random() * op.length)];
+        acaoAte = t + DURA[acao];
+        const fs = FALA_ACAO[acao];
+        if (fs && Math.random() < 0.55) { dizer(fs[Math.floor(Math.random() * fs.length)]); proxFala = Math.max(proxFala, t + 5500); }
+      }
       if (t > proxPisca) { piscaAte = t + 140; proxPisca = t + 2500 + Math.random() * 3000; }
       if (t > proxFala) {
         if (roteiro < BOAS_VINDAS.length) { dizer(BOAS_VINDAS[roteiro]); if (roteiro === 0) joiaAte = t + 2200; roteiro++; proxFala = t + 4600; }
-        else { dizer(proxima()); if (Math.random() < 0.35) joiaAte = t + 1500; proxFala = t + 5200 + Math.random() * 2500; }
+        else { dizer(proxima()); if (!acao && Math.random() < 0.35) joiaAte = t + 1500; proxFala = t + 5200 + Math.random() * 2500; }
       }
     }
     // texto digitando / sumindo
