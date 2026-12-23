@@ -152,7 +152,6 @@ export function initHeroRenan() {
     ctx.clearRect(0, 0, CW, CH);
     if (estado === 'parado') {
       const joia = t < joiaAte;
-      const respira = Math.floor(t / 650) % 2;
       const pisca = t < piscaAte;
       const spr = joia ? JOIA : BASE;
       // sombrinha no chão
@@ -161,8 +160,7 @@ export function initHeroRenan() {
         if (ch === '.') return;
         let c = ch;
         if (pisca && c === 'w' && y === 6) c = 'k';   // pisca: a lente fecha
-        const dy = y < 10 && respira ? 1 : 0;   // a cabeça desce 1px: respiração
-        ctx.fillStyle = COR[c]; ctx.fillRect(OX + x, OY + y + dy, 1, 1);
+        ctx.fillStyle = COR[c]; ctx.fillRect(OX + x, OY + y, 1, 1);
       }));
       return;
     }
