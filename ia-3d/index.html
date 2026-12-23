@@ -46,11 +46,11 @@ figcaption{margin-top:10px;color:var(--muted)}
 .a-sec-head h2{margin:0;font-size:clamp(40px,6vw,104px);line-height:.9;font-weight:800}
 .a-sec-head p{margin:0;color:var(--fg-2);font-size:clamp(16px,1.25vw,19px);line-height:1.5}
 .a-note{margin:24px 0 0;color:var(--muted)}
-.s-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,6vw,110px);align-items:center;margin-top:clamp(36px,5vw,72px)}
-.s-top .a-lede{margin-bottom:clamp(22px,2.4vw,38px)}
+.s-top{display:grid;grid-template-columns:minmax(0,1fr) min(46vh,440px,32vw) minmax(0,1fr);gap:clamp(28px,4.5vw,88px);align-items:center;margin-top:clamp(36px,5vw,72px)}
+.s-top .a-lede{margin:0;font-size:clamp(30px,3.7vw,72px)}
 .s-top p:not(.a-lede):not(.mono){margin:0 0 18px;max-width:58ch;font-size:clamp(17px,1.35vw,22px);line-height:1.5;color:var(--fg-2)}
 .s-hint{margin:26px 0 0;color:var(--muted)}
-.cmp{--x:50%;position:relative;justify-self:end;width:min(100%,46vh,440px);min-width:min(100%,300px);aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#111 url(/assets/ia-3d/poster.webp) center/cover;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cmp{--x:50%;position:relative;justify-self:center;width:100%;aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#111 url(/assets/ia-3d/poster.webp) center/cover;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .cmp canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 .cmp video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .cmp-bar{position:absolute;inset:0 auto 0 var(--x);width:2px;margin-left:-1px;background:var(--acid);pointer-events:none}
@@ -75,6 +75,13 @@ figcaption{margin-top:10px;color:var(--muted)}
 .s-stats dt{color:var(--muted)}
 .s-stats dd{margin:14px 0 0;font:850 clamp(44px,5vw,92px)/.9 var(--display);letter-spacing:-.05em;white-space:nowrap}
 .s-stats p{margin:14px 0 0;color:var(--fg-2);font-size:15px;line-height:1.5}
+.s-board{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1.1fr 1.4fr;gap:clamp(6px,.7vw,12px)}
+.s-board figure{margin:0;min-width:0;min-height:0;position:relative;overflow:hidden;border-radius:4px}
+.s-board figure:nth-child(1){grid-row:1/4;aspect-ratio:9/16}
+.s-board figure:nth-child(4){grid-column:2/4}
+.s-board img{display:block;width:100%;height:100%;object-fit:cover}
+.s-board figure:not(:first-child) img{position:absolute;inset:0}
+.s-step p.s-cap{margin:10px 0 0;font-size:11px;line-height:1.4;color:var(--muted)}
 .s-refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,80px) clamp(16px,2vw,32px)}
 .s-refs h3{margin:18px 0 8px;font:800 clamp(24px,2.1vw,36px)/1.05 var(--display);letter-spacing:-.035em}
 .s-refs p{margin:0 0 14px;max-width:52ch;color:var(--fg-2);font-size:clamp(16px,1.2vw,19px);line-height:1.5}
@@ -84,7 +91,13 @@ figcaption{margin-top:10px;color:var(--muted)}
 .s-end .a-note a{border-bottom:1px solid currentColor}
 @media (max-width:900px){
   .s-top,.s-end,.s-refs{grid-template-columns:minmax(0,1fr)}
-  .cmp{justify-self:center;width:min(100%,380px)}
+  .s-top .a-lede{font-size:clamp(36px,9.6vw,64px)}
+  .cmp{width:min(100%,380px)}
+  .s-board{grid-template-columns:1fr 1fr;grid-template-rows:none}
+  .s-board figure:nth-child(1){grid-row:auto;grid-column:1/3;aspect-ratio:4/5}
+  .s-board figure:nth-child(4){grid-column:1/3;aspect-ratio:16/9}
+  .s-board figure:nth-child(2),.s-board figure:nth-child(3){aspect-ratio:1}
+  .s-board figure:nth-child(5),.s-board figure:nth-child(6){aspect-ratio:4/5}
   .s-step>.mono{padding:0}
   .a-meta{grid-template-columns:1fr 1fr}
   .a-intro,.s-step,.s-stats{grid-template-columns:1fr}
@@ -128,18 +141,18 @@ figcaption{margin-top:10px;color:var(--muted)}
   </dl>
 
   <section class="s-top" aria-label="Antes e depois">
-    <div>
-      <p class="a-lede">Eu dirigi. O Claude escreveu o código. O Blender fez a imagem.</p>
-      <p>Eu queria testar até onde dá para levar IA + 3D sem abrir mão da direção. O resultado é um vídeo de 20 segundos, feito conversando.</p>
-      <p>Nada aqui saiu de um gerador de vídeo. É uma cena 3D de verdade, com garrafa, luz e câmera, e dá para ver por dentro dela.</p>
-      <p class="s-hint mono">Arraste a barra para ver como foi feito</p>
-    </div>
+    <p class="a-lede">Eu dirigi. O Claude escreveu o código. O Blender fez a imagem.</p>
     <div class="cmp" data-cmp tabindex="0" role="slider" aria-label="Comparar a cena no Blender com o vídeo final" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
       <video src="/assets/ia-3d/comparacao.mp4" muted loop playsinline preload="none"></video>
       <canvas width="720" height="1280"></canvas>
       <div class="cmp-bar"><span class="cmp-knob"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 1 7l5 5M16 2l5 5-5 5"/></svg></span></div>
       <span class="cmp-tag a mono">No Blender</span><span class="cmp-tag b mono">Vídeo final</span>
       <div class="cmp-ctl"><button type="button" class="mono" data-play>Tocar</button><button type="button" class="mono" data-sound>Ligar som</button></div>
+    </div>
+    <div class="s-aside">
+      <p>Eu queria testar até onde dá para levar IA + 3D sem abrir mão da direção. O resultado é um vídeo de 20 segundos, feito conversando.</p>
+      <p>Nada aqui saiu de um gerador de vídeo. É uma cena 3D de verdade, com garrafa, luz e câmera, e dá para ver por dentro dela.</p>
+      <p class="s-hint mono">Arraste a barra para ver como foi feito</p>
     </div>
   </section>
 
@@ -149,7 +162,17 @@ figcaption{margin-top:10px;color:var(--muted)}
     <li class="s-step">
       <span class="mono">01</span>
       <div><h3>Referência e foto</h3><p>Comecei com duas coisas: um vídeo de referência do Pinterest, com garrafas girando em espiral, e uma foto da garrafa da Pitú.</p><p>O pedido era simples: fazer essa rotação com a minha garrafa e terminar com ela parada na frente da tela.</p><blockquote><span class="mono">O que eu pedi</span>Não precisa fazer o vidro derretendo. Só de parecer uma garrafa de verdade eu já vou ficar feliz.</blockquote></div>
-      <figure style="max-width:360px"><img src="/assets/ia-3d/garrafa-final.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Garrafa de Pitú parada de frente num fundo claro"><figcaption class="mono">A garrafa parada, já renderizada</figcaption></figure>
+      <div>
+        <div class="s-board">
+          <figure><img src="/assets/ia-3d/garrafa-final.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Garrafa de Pitú parada de frente num fundo claro"></figure>
+          <figure><img src="/assets/ia-3d/ang-cima.webp" width="640" height="640" loading="lazy" decoding="async" alt="A garrafa vista por cima, com a tampa mais perto"></figure>
+          <figure><img src="/assets/ia-3d/ang-tampa.webp" width="640" height="640" loading="lazy" decoding="async" alt="Detalhe da tampa preta com o camarão vermelho"></figure>
+          <figure><img src="/assets/ia-3d/ang-deitada.webp" width="960" height="540" loading="lazy" decoding="async" alt="A garrafa inclinada, quase deitada"></figure>
+          <figure><img src="/assets/ia-3d/ang-rotulo.webp" width="640" height="800" loading="lazy" decoding="async" alt="O rótulo de perto, com gotas no vidro"></figure>
+          <figure><img src="/assets/ia-3d/ang-baixo.webp" width="540" height="800" loading="lazy" decoding="async" alt="A garrafa vista de baixo"></figure>
+        </div>
+        <p class="s-cap mono">A garrafa pronta, em vários ângulos</p>
+      </div>
     </li>
     <li class="s-step">
       <span class="mono">02</span>
