@@ -98,6 +98,10 @@ h2{font-size:clamp(32px,5vw,56px);line-height:1;letter-spacing:-.06em;font-weigh
 .item .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 .lnk{font:600 10px/1 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);border-bottom:1px solid #4e5a30;padding-bottom:3px}
 .lnk:hover{border-color:var(--lime)}
+.ver{display:inline-block;font:600 10.5px/1.25 'Space Grotesk',sans-serif;color:#b9bcb4;border:1px solid #3a3e3a;border-radius:4px;padding:7px 9px;text-decoration:none}
+.ver:hover,.ver:focus-visible{color:var(--lime);border-color:var(--lime)}.ver[hidden]{display:none}
+.vers{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 0 12px 29px}
+.vers.acoes{padding:0;margin-top:9px;gap:8px}.chk.auto .vers.acoes .btn{margin-top:0}
 .done-tag{font:600 10px/1 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
 .prio{display:inline-block;font:700 10px/1 'Space Grotesk';padding:4px 7px;border-radius:3px;background:#2a2c2c;color:var(--sub)}
 .prio.p1{background:var(--lime);color:#101111}
@@ -257,7 +261,7 @@ dialog::backdrop{background:rgba(5,6,6,.82);backdrop-filter:blur(3px)}
       <button class="btn full" id="checkin">Estudei hoje · +10 XP</button>
     </div>
   </div>
-  <div class="mission"><span class="micro">Missão agora</span><p id="mission">—</p><a class="btn sm sec" id="mission-go" href="#trilha">Ir</a></div>
+  <div class="mission"><span class="micro">Missão agora</span><p id="mission">—</p><a class="ver" id="mission-ver" target="_blank" rel="noopener" hidden>Ver campanha ↗</a><a class="btn sm sec" id="mission-go" href="#trilha">Ir</a></div>
 </div></div>
 
 <section id="painel"><div class="wrap">
@@ -400,6 +404,38 @@ var CAMPS = [
   ["Shot on iPhone", "Apple · TBWA\\Media Arts Lab", "Curadoria de imagem como campanha; o conteúdo é a prova", "shot on iphone campaign"],
   ["Outdoors minimalistas", "McDonald's · Leo Burnett e outras", "Marca tão forte que um fragmento basta", "mcdonalds minimalist billboards leo burnett"]
 ];
+/* onde ver cada campanha, na ordem de CAMPS (páginas que mostram a peça) */
+var CAMP_URL = [
+  "https://word-dept.squarespace.com/blog/volkswagen-press-advertising-copywriting-blog",
+  "https://www.techeblog.com/apple-1997-think-different-poster-campaign-bad-grammar/",
+  "https://www.dandad.org/work/d-ad-awards-archive/the-economist-posters",
+  "https://pophistorydig.com/topics/tag/u2-ipod-ad/",
+  "https://www.adsoftheworld.com/campaigns/real-beauty-sketches",
+  "https://www.adsoftheworld.com/media/film/nike_dream_crazy",
+  "https://www.ogilvy.com/work/moldy-whopper",
+  "https://www.itsnicethat.com/news/mother-london-kfc-advert-apology-230218",
+  "https://www.itsnicethat.com/features/spotify-wrapped-campaign-identity-2023-graphic-design-301123",
+  "https://www.adsoftheworld.com/campaigns/big-bang-red",
+  "https://www.macrumors.com/2015/06/23/apple-wins-grand-prix-shot-on/",
+  "https://www.creativeboom.com/inspiration/leo-burnett-teams-up-with-renowned-typographer-david-schwen-mcdonalds/"
+];
+/* links do "Alimentar" de cada semana: ["c", campanha], ["b", livro] ou ["y", nome, busca no YouTube] */
+var ALI_LINKS = [
+  [["b",1],["y","Art & Copy","art & copy documentary 2009"]],
+  [["b",0]],
+  [["c",0],["b",2]],
+  [["b",4],["c",2],["c",11]],
+  [["b",3],["y","Paula Scher","abstract the art of design paula scher"]],
+  [["b",5],["b",8]],
+  [["c",5],["c",10],["c",4]],
+  [["c",8],["c",6]],
+  [["b",11],["c",9],["y","W/Brasil","w/brasil comerciais washington olivetto"],["y","Africa","agência africa comercial premiado cannes"]],
+  [["y","Cases de Cannes","cannes lions social creator grand prix case film"]],
+  [["y","The Futur","the futur chris do presenting creative work"],["b",9]],
+  []
+];
+/* links de treinos de craft que pedem uma referência específica */
+var CRAFT_LINKS = {"0-0": ["Abrir KernType","https://type.method.ac"], "0-2": ["Ver pôsteres","https://www.google.com/search?udm=2&q=" + encodeURIComponent("Josef Müller-Brockmann poster")]};
 var FICHA = [
   ["Problema", "Qual era o desafio da marca?"],
   ["Público", "Para quem é, e o que essa pessoa pensava antes?"],
@@ -671,6 +707,19 @@ function $(id){ return document.getElementById(id); }
 function h(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
 function ytLink(q){ var a = h("a","lnk","Buscar no YouTube ↗"); a.href = "https://www.youtube.com/results?search_query="+encodeURIComponent(q); a.target="_blank"; a.rel="noopener"; return a; }
 
+function verLink(txt, url, dica){ var a = h("a","ver",txt + " ↗"); a.href = url; a.target = "_blank"; a.rel = "noopener"; if (dica) a.setAttribute("aria-label", txt + ": " + dica + " (abre em outra aba)"); return a; }
+function campLink(i, txt){ return verLink(txt || "Ver campanha", CAMP_URL[i], CAMPS[i][0]); }
+function bookUrl(i){ return "https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(BOOKS[i][1] + " " + BOOKS[i][2] + " livro"); }
+function aliLinks(i){
+  if (!ALI_LINKS[i].length) return null;
+  var d = h("div","vers");
+  ALI_LINKS[i].forEach(function(l){
+    d.appendChild(l[0] === "c" ? campLink(l[1], CAMPS[l[1]][0]) : l[0] === "b" ? verLink(BOOKS[l[1]][1], bookUrl(l[1]), "ver o livro")
+      : verLink(l[1], "https://www.youtube.com/results?search_query=" + encodeURIComponent(l[2]), "buscar no YouTube"));
+  });
+  return d;
+}
+
 function renderPlayer(){
   var x = totalXP(), l = levelOf(x), cur = LEVELS[l][0], nxt = LEVELS[l+1] ? LEVELS[l+1][0] : null;
   var coins = Math.max(0, x - S.spent), st = streak();
@@ -705,6 +754,7 @@ function renderMission(){
   if (!m){ m = "Trilha completa. Agora monte as 2 melhores entregas como case no portfólio."; go = "#premios"; }
   $("mission").textContent = m; $("mission-go").href = go;
   $("mission-go").textContent = missionCamp >= 0 ? "Abrir ficha" : "Ir";
+  $("mission-ver").hidden = missionCamp < 0; if (missionCamp >= 0) $("mission-ver").href = CAMP_URL[missionCamp];
 }
 var missionCamp = -1;
 $("mission-go").addEventListener("click", function(e){
@@ -742,7 +792,7 @@ function renderWeeks(){
     dsp.appendChild(document.createTextNode("Ficha de " + CAMPS[ci][0] + ": " + CAMPS[ci][2].charAt(0).toLowerCase() + CAMPS[ci][2].slice(1)));
     var fb = h("button","btn sm" + (dd ? " sec" : ""), dd ? "Ver ficha" : "Abrir ficha");
     fb.type = "button"; fb.addEventListener("click", function(){ openFicha(ci, fb); });
-    dsp.appendChild(fb);
+    var ac = h("div","vers acoes"); ac.appendChild(fb); ac.appendChild(campLink(ci)); dsp.appendChild(ac);
     dis.appendChild(dcb); dis.appendChild(dsp); dis.appendChild(h("span","xp","+"+XP.dis));
     c.appendChild(dis);
     [["ali","Alimentar",wk[1]],["pro","Produzir",wk[2]]].forEach(function(t){
@@ -755,6 +805,7 @@ function renderWeeks(){
         gain(cb.checked ? XP[t[0]] + bonus : 0, lab, bonus ? "semana " + (i+1) + " fechada!" : t[1].toLowerCase());
       });
       c.appendChild(lab);
+      if (t[0] === "ali"){ var al = aliLinks(i); if (al) c.appendChild(al); }
       if (t[0] === "pro") c.appendChild(entRow("pro-" + i, {
         kind: "Produzir · semana " + (i+1), title: wk[0], task: "Semana " + (i+1) + " (" + wk[0] + "): " + wk[2],
         mark: {get: function(){ return !!w.pro; }, set: function(){ w.pro = true; },
@@ -773,7 +824,7 @@ function renderCamps(){
     var row = h("div","row");
     var b = h("button","btn sm"+(done?" sec":""), done ? "Ver ficha" : "Abrir ficha · +" + XP.camp);
     b.addEventListener("click", function(){ openFicha(i, b); });
-    row.appendChild(b); row.appendChild(ytLink(cp[3]));
+    row.appendChild(b); row.appendChild(campLink(i)); row.appendChild(ytLink(cp[3]));
     if (done) row.appendChild(h("span","done-tag","✓ feita"));
     c.appendChild(row); box.appendChild(c);
   });
@@ -954,6 +1005,7 @@ function openFicha(i, btn){
   $("ficha-title").textContent = CAMPS[i][0];
   var body = $("ficha-body"); body.innerHTML = "";
   var data = S.camps[i] || {};
+  var ref = h("div","vers"); ref.style.padding = "0"; ref.appendChild(campLink(i)); ref.appendChild(verLink("Buscar vídeo", "https://www.youtube.com/results?search_query=" + encodeURIComponent(CAMPS[i][3]), CAMPS[i][0])); body.appendChild(ref);
   FICHA.forEach(function(f,k){
     var lab = h("label","field"); lab.appendChild(document.createTextNode(f[0]));
     lab.appendChild(h("span",null,f[1]));
@@ -1008,7 +1060,7 @@ function renderBooks(){
       seg.appendChild(b);
     });
     row.appendChild(seg);
-    var a = h("a","lnk","Onde comprar ↗"); a.href = "https://www.google.com/search?tbm=shop&q="+encodeURIComponent(bk[1]+" "+bk[2]+" livro"); a.target="_blank"; a.rel="noopener";
+    var a = h("a","lnk","Onde comprar ↗"); a.href = bookUrl(i); a.target="_blank"; a.rel="noopener";
     row.appendChild(a); c.appendChild(row); box.appendChild(c);
   });
 }
@@ -1088,6 +1140,7 @@ function renderCraft(){
         gain(cb.checked ? XP.craft + bonus : 0, lab, bonus ? "domina " + tr[0].toLowerCase() + "!" : dr[0].toLowerCase());
       });
       c.appendChild(lab);
+      if (CRAFT_LINKS[k]){ var cl = h("div","vers"); cl.appendChild(verLink(CRAFT_LINKS[k][0], CRAFT_LINKS[k][1])); c.appendChild(cl); }
       c.appendChild(entRow("craft-" + k, {
         kind: "Craft · " + tr[0], title: dr[0], task: "Craft de " + tr[0].toLowerCase() + ", treino " + dr[0] + ": " + dr[1],
         mark: {get: function(){ return !!S.craft[k]; }, set: function(){ S.craft[k] = true; },
