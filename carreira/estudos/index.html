@@ -219,6 +219,7 @@ dialog::backdrop{background:rgba(5,6,6,.82);backdrop-filter:blur(3px)}
   <link rel="icon" href="/assets/favicon/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+<script src="/carreira/sync.js?v=1"></script>
 </head>
 <body>
 
@@ -320,7 +321,8 @@ dialog::backdrop{background:rgba(5,6,6,.82);backdrop-filter:blur(3px)}
     <button class="btn sec sm" id="exp">Baixar backup do progresso</button>
     <label class="btn sec sm" style="display:inline-block">Restaurar backup<input type="file" id="imp" accept="application/json" hidden></label>
     <button class="btn sec sm" id="reset">Zerar tudo</button>
-    <span class="notice">O progresso fica salvo só neste navegador. Use o backup para levar para outro computador ou celular.</span>
+    <button class="btn sec sm" type="button" data-sync-link hidden>Conectar outro aparelho</button>
+    <span class="notice" data-sync-status aria-live="polite">O progresso fica salvo neste navegador.</span>
   </div>
 </div></section>
 
@@ -350,7 +352,7 @@ dialog::backdrop{background:rgba(5,6,6,.82);backdrop-filter:blur(3px)}
       <li>Anexe as imagens da peça na conversa e envie.</li>
       <li>A nota e a crítica voltam para esta tarefa. Cada crítica dá XP de bônus: nota × 10.</li>
     </ol>
-    <p class="notice">As imagens ficam salvas só neste navegador e não entram no backup do progresso.</p>
+    <p class="notice">As imagens sincronizam entre os aparelhos conectados, mas não entram no arquivo de backup.</p>
   </div>
 </form></dialog>
 
@@ -846,6 +848,13 @@ function imgsSet(id, list){
     tx.oncomplete = function(){ res(); }; tx.onerror = function(){ rej(tx.error); };
   }); });
 }
+function imgsIds(){
+  return db().then(function(d){ return new Promise(function(res){
+    var q = d.transaction("img").objectStore("img").getAllKeys();
+    q.onsuccess = function(){ res(q.result || []); }; q.onerror = function(){ res([]); };
+  }); }).catch(function(){ return []; });
+}
+if (window.CareerSync) CareerSync.imagens({get: imgsGet, set: imgsSet, ids: imgsIds});
 function shrink(file){
   return new Promise(function(res){
     var u = URL.createObjectURL(file), im = new Image();
@@ -912,7 +921,7 @@ function saveEnt(sent){
   S.ent[id] = e;
   var ganho = 0, tem = e.n || e.link;
   if (tem && entInfo.mark && !entInfo.mark.get()){ entInfo.mark.set(); ganho = entInfo.mark.xp(); }
-  return imgsSet(id, entImgs.slice()).catch(function(){ toast("Não deu para salvar as imagens neste navegador"); }).then(function(){
+  return imgsSet(id, entImgs.slice()).then(function(){ if (window.CareerSync) CareerSync.imagemMudou(id); }).catch(function(){ toast("Não deu para salvar as imagens neste navegador"); }).then(function(){
     if (ganho) gain(ganho, entBtn, "entrega feita"); else { save(); render(); }
   });
 }
@@ -1138,13 +1147,13 @@ $("imp").addEventListener("change", function(e){
   var f = e.target.files[0]; if (!f) return;
   f.text().then(function(t){
     var d = JSON.parse(t); if (!d || typeof d !== "object" || !Array.isArray(d.days)) throw 0;
-    if (!confirm("Substituir o progresso deste navegador pelo backup?")) return;
+    if (!confirm("Substituir o progresso pelo backup? Vale para todos os aparelhos conectados.")) return;
     S = Object.assign(blank(), d); save(); prevBadges = null; render(); toast("Backup restaurado");
   }).catch(function(){ alert("Esse arquivo não é um backup válido desta página."); });
   e.target.value = "";
 });
 $("reset").addEventListener("click", function(){
-  if (!confirm("Zerar todo o progresso, moedas e prêmios deste navegador? Não dá para desfazer (a não ser com um backup).")) return;
+  if (!confirm("Zerar todo o progresso, moedas e prêmios em todos os aparelhos conectados? Não dá para desfazer (a não ser com um backup).")) return;
   S = blank(); save(); prevBadges = null; render(); toast("Tudo zerado");
 });
 
